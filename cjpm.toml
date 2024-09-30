@@ -1,0 +1,14 @@
+[dependencies]
+  bandaid = { git = "https://gitcode.com/zhangyin_gitcode/bandaid.git" }
+
+[package]
+  cjc-version = "0.53.4"
+  compile-option = ""
+  description = "nothing here"
+  link-option = ""
+  name = "cjgrapht"
+  output-type = "static"
+  src-dir = ""
+  target-dir = ""
+  version = "1.0.0"
+  package-configuration = {}
