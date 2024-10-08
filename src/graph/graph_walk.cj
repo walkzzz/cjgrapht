@@ -64,33 +64,195 @@ public class GraphWalk<V, E> <: GraphPath<V, E> where E <: Equatable<E> & ToStri
         this.weight = weight
     }
 
-    public func getGraph():Graph<V, E>
-    {
+    public func getGraph(): Graph<V, E> {
         return graph;
     }
 
-    public func getStartVertex():?V
-    {
+    public func getStartVertex(): ?V {
         return startVertex;
     }
 
-    public func getEndVertex():?V
-    {
+    public func getEndVertex(): ?V {
         return endVertex;
     }
 
-    // public func getEdgeList():?ArrayList<E>
-    // {
-    //     return (edgeList != null ? edgeList : GraphPath.super.getEdgeList());
-    // }
+    public func getEdgeList(): ?ArrayList<E> {
+        if (edgeList.isSome()) {
+            return edgeList
+        } else {
+            var vertexList: ?ArrayList<V> = this.getVertexList();
+            if (vertexList.getOrThrow().size < 2) {
+                let a = ArrayList<E>();
+                return a
+            }
 
-    // public List<V> getVertexList()
-    // {
-    //     return (vertexList != null ? vertexList : GraphPath.super.getVertexList());
-    // }
+            var g: Graph<V, E> = this.getGraph();
+            var edgeList: ?ArrayList<E> = ArrayList<E>();
+            var vertexIterator: Iterator<V> = vertexList.getOrThrow().iterator();
+            var u: ?V = vertexIterator.next();
+            while (!vertexIterator.isEmpty()) {
+                var v: ?V = vertexIterator.next();
+                edgeList.getOrThrow().append(g.getEdge(u.getOrThrow(), v.getOrThrow()).getOrThrow());
+                u = v
+            }
+            return edgeList;
+        }
+    }
 
-    public func getWeight():Float64
-    {
+    public func getVertexList(): ?ArrayList<V> {
+        if (vertexList.isSome()) {
+            return vertexList
+        } else {
+            var edgeList: ?ArrayList<E> = this.getEdgeList();
+
+            if (edgeList.getOrThrow().isEmpty()) {
+                var startVertex: ?V = getStartVertex();
+                if (startVertex.isSome() && startVertex == getEndVertex()) {
+                    let a = ArrayList<V>(startVertex.getOrThrow());
+                    return a
+                } else {
+                    let a = ArrayList<V>();
+                    return a
+                }
+            }
+
+            var g: Graph<V, E> = this.getGraph();
+            var list: ?ArrayList<V> = ArrayList<V>();
+            var v: V = this.getStartVertex().getOrThrow();
+            list.getOrThrow().append(v);
+            for (e in edgeList.getOrThrow()) {
+                v = Graphs<V, E>.getOppositeVertex(g, e, v)
+                list.getOrThrow().append(v);
+            }
+            return list;
+        }
+    }
+
+    public func setWeight(weight: Float64): Unit {
+        this.weight = weight
+    }
+
+    public func getWeight(): Float64 {
         return weight;
+    }
+
+    public func getLength(): Int64 {
+        if (edgeList.isSome()) {
+            return edgeList.getOrThrow().size;
+        } else if (vertexList.isSome() && !vertexList.getOrThrow().isEmpty()) {
+            return vertexList.getOrThrow().size - 1;
+        } else {
+            return 0;
+        }
+    }
+
+    public func toString(): String {
+        if (vertexList.isSome()) {
+            return vertexList.toString();
+        } else {
+            return edgeList.toString();
+        }
+    }
+
+    public func reverse(walkWeightCalculator: (GraphWalk<V, E>) -> Float64): GraphWalk<V, E> {
+        var revVertexList: ?ArrayList<V> = None;
+        var revEdgeList: ?ArrayList<E> = None;
+        var revWeight: Float64 = 0.0;
+
+        if (vertexList.isSome()) {
+            revVertexList = Some(ArrayList<V>(this.vertexList.getOrThrow()))
+            revVertexList.getOrThrow().reverse();
+            if (graph.getType().isUndirected()) {
+                revWeight = this.weight
+            }
+
+            // Check validity of the path. If the path is invalid, then calculating its weight may
+            // result in an undefined exception.
+            // If an edgeList is provided, then this check can be postponed to the construction of
+            // the reversed edge list
+            if (!graph.getType().isUndirected() && edgeList.isNone()) {
+                for (i in 0..revVertexList.getOrThrow().size - 1) {
+                    var u: ?V = revVertexList.getOrThrow().get(i);
+                    var v: ?V = revVertexList.getOrThrow().get(i + 1);
+                    //u v 一定能被找到
+                    var edge: ?E = graph.getEdge(u.getOrThrow(), v.getOrThrow());
+                    if (edge.isNone()) {
+                        throw InvalidGraphWalkException(
+                            "this walk cannot be reversed. The graph does not contain a reverse arc for arc ${graph.getEdge(v.getOrThrow(), u.getOrThrow())}"
+                        );
+                    } else {
+                        revWeight += graph.getEdgeWeight(edge.getOrThrow())
+                    }
+                }
+            }
+        }
+
+        if (edgeList.isSome()) {
+            revEdgeList = Some(ArrayList<E>(this.edgeList.getOrThrow().size))
+
+            if (graph.getType().isUndirected()) {
+                revEdgeList.getOrThrow().appendAll(this.edgeList.getOrThrow());
+                revEdgeList.getOrThrow().reverse()
+                revWeight = this.weight
+            } else {
+                var listIterator: ArrayList<E> = this.edgeList.getOrThrow();
+                var index = listIterator.size - 1;
+                while (index >= 0) {
+                    var e: E = listIterator[index];
+                    var u: V = graph.getEdgeSource(e);
+                    var v: V = graph.getEdgeTarget(e);
+                    var revEdge: ?E = graph.getEdge(v, u);
+                    if (revEdge.isNone()) {
+                        throw InvalidGraphWalkException(
+                            "this walk cannot be reversed. The graph does not contain a reverse arc for arc ${e}");
+                    }
+                    revEdgeList.getOrThrow().append(revEdge.getOrThrow());
+                    revWeight += graph.getEdgeWeight(revEdge.getOrThrow())
+                    index -= 1
+                }
+            }
+        }
+        // Update weight of reversed walk
+        var gw: GraphWalk<V, E> = GraphWalk<V, E>(this.graph, this.endVertex, this.startVertex, revVertexList,
+            revEdgeList, 0.0);
+        gw.weight = walkWeightCalculator(gw)
+        return gw;
+    }
+
+    public func concat(extension: GraphWalk<V, E>, walkWeightCalculator: (GraphWalk<V, E>) -> Float64): GraphWalk<V, E> {
+        if (this.isEmpty()) {
+            throw IllegalArgumentException("An empty path cannot be extended");
+        }
+        if (!(this.endVertex == extension.getStartVertex())) {
+            throw IllegalArgumentException(
+                "This path can only be extended by another path if the end vertex of the orginal path and the start vertex of the extension are equal."
+            );
+        }
+
+        var concatVertexList: ?ArrayList<V> = None;
+        var concatEdgeList: ?ArrayList<E> = None;
+
+        if (vertexList.isSome()) {
+            concatVertexList = Some(ArrayList<V>(this.vertexList.getOrThrow()))
+            var vertexListExtension: ArrayList<V> = extension.getVertexList().getOrThrow();
+            for (i in 1..vertexListExtension.size) {
+                concatVertexList.getOrThrow().append(vertexListExtension[i])
+            }
+        }
+
+        if (edgeList.isSome()) {
+            concatEdgeList = ArrayList<E>(this.edgeList.getOrThrow())
+            concatEdgeList.getOrThrow().appendAll(extension.getEdgeList().getOrThrow());
+        }
+
+        var gw: GraphWalk<V, E> = GraphWalk<V, E>(this.graph, startVertex, extension.getEndVertex(), concatVertexList,
+            concatEdgeList, 0.0);
+        var weight = walkWeightCalculator(gw)
+        gw.setWeight(weight);
+        return gw;
+    }
+
+    public func isEmpty(): Bool {
+        return startVertex.isNone();
     }
 }
