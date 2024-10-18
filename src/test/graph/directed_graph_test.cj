@@ -48,6 +48,7 @@ public class DirectedGraphTest {
         var e3: ?DefaultEdge<String> = g.addEdge(v3, v1);
 
         var iter: Iterator<DefaultEdge<String>> = g.edgeSet().iterator();
+        //println(g.degreeOf(v1))
         @Expect(e1, iter.next())
         @Expect(e2, iter.next())
         @Expect(e3, iter.next())

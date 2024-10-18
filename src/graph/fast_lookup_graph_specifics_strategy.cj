@@ -21,7 +21,8 @@ public class FastLookupGraphSpecificsStrategy<V, E> <: GraphSpecificsStrategy<V,
                 return FastLookupDirectedSpecifics<V, E>(graph, HashMap<V, DirectedEdgeContainer<V, E>>(),
                     HashMap<Pair<V, V>, Set<E>>(), getEdgeSetFactory())
             } else {
-                throw Exception("Not implemented")
+                return FastLookupUndirectedSpecifics<V, E>(graph, HashMap<V, UndirectedEdgeContainer<V, E>>(),
+                    HashMap<UnorderedPair<V>, Set<E>>(), getEdgeSetFactory())
             }
         }
     }

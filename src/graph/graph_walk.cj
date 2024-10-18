@@ -2,7 +2,7 @@ package cjgrapht.graph
 
 import std.collection.*
 
-public class GraphWalk<V, E> <: GraphPath<V, E> where E <: Equatable<E> & ToString& Hashable,
+public class GraphWalk<V, E> <: GraphPath<V, E> where E <: Equatable<E> & ToString & Hashable,
     V <: Equatable<V> & ToString & Hashable {
     protected var graph: Graph<V, E>
 
@@ -44,7 +44,8 @@ public class GraphWalk<V, E> <: GraphPath<V, E> where E <: Equatable<E> & ToStri
         if (vertexList.isNone() && edgeList.isNone()) {
             throw IllegalArgumentException("Vertex list and edge list cannot both be null!");
         }
-        if (startVertex.isSome() && vertexList.isSome() && edgeList.isSome() && (edgeList.getOrThrow().size + 1)!=(vertexList.getOrThrow().size)) {
+        if (startVertex.isSome() && vertexList.isSome() && edgeList.isSome() && (edgeList.getOrThrow().size + 1) != (vertexList.
+            getOrThrow().size)) {
             throw IllegalArgumentException(
                 "VertexList and edgeList do not correspond to the same path (cardinality of vertexList +1 must equal the cardinality of the edgeList)"
             );
@@ -152,31 +153,34 @@ public class GraphWalk<V, E> <: GraphPath<V, E> where E <: Equatable<E> & ToStri
             return edgeList.toString();
         }
     }
-    //TODO
-    // public boolean equals(Object o)
-    // {
-    //     if (o == null || !(o instanceof GraphWalk))
-    //         return false;
-    //     else if (this == o)
-    //         return true;
-    //     @SuppressWarnings("unchecked") GraphWalk<V, E> other = (GraphWalk<V, E>) o;
-    //     if (this.isEmpty() && other.isEmpty())
-    //         return true;
+    public func equal(gw: GraphWalk<V, E>): Bool {
+        if (!(gw is GraphWalk<V, E>)) {
+            return false;
+        } else if (refEq(this, gw)) {
+            return true;
+        }
+        var other: GraphWalk<V, E> = gw;
+        if (this.isEmpty() && other.isEmpty()) {
+            return true;
+        }
 
-    //     if (this.isEmpty())
-    //         return false;
+        if (this.isEmpty()) {
+            return false;
+        }
 
-    //     if (!this.startVertex.equals(other.getStartVertex())
-    //         || !this.endVertex.equals(other.getEndVertex()))
-    //         return false;
-    //     // If this path is expressed as a vertex list, we may get away by comparing the other path's
-    //     // vertex list
-    //     // This only works if its vertexList identifies a unique path in the graph
-    //     if (this.edgeList == null && !other.getGraph().getType().isAllowingMultipleEdges())
-    //         return this.vertexList.equals(other.getVertexList());
-    //     else // Unlucky, we need to compare the edge lists,
-    //         return this.getEdgeList().equals(other.getEdgeList());
-    // }
+        if (!(this.startVertex == other.getStartVertex()) || !(this.endVertex == other.getEndVertex())) {
+            return false;
+        }
+        // If this path is expressed as a vertex list, we may get away by comparing the other path's
+        // vertex list
+        // This only works if its vertexList identifies a unique path in the graph
+        if (this.edgeList.isNone() && !other.getGraph().getType().isAllowingMultipleEdges()) {
+            return this.vertexList == other.getVertexList();
+        } else // Unlucky, we need to compare the edge lists,
+        {
+            return this.getEdgeList() == other.getEdgeList();
+        }
+    }
 
     public func reverse(walkWeightCalculator: (GraphWalk<V, E>) -> Float64): GraphWalk<V, E> {
         var revVertexList: ?ArrayList<V> = None;
@@ -300,7 +304,7 @@ public class GraphWalk<V, E> <: GraphPath<V, E> where E <: Equatable<E> & ToStri
 
             if (edgeList.isNone()) {
                 // Verify sequence
-                var it: Iterator<V> = vertexList.getOrThrow().iterator();
+                //var it: Iterator<V> = vertexList.getOrThrow().iterator();
                 for (i in 0..vertexList.getOrThrow().size - 1) {
                     var u = vertexList.getOrThrow()[i]
                     var v = vertexList.getOrThrow()[i + 1]
@@ -310,14 +314,6 @@ public class GraphWalk<V, E> <: GraphPath<V, E> where E <: Equatable<E> & ToStri
                         );
                     }
                 }
-                // for (v in it.skip(1)) {
-                //     if (graph.getEdge(u.getOrThrow(), v).isNone()) {
-                //         throw InvalidGraphWalkException(
-                //             "The vertexList does not constitute to a feasible path. Edge (${u},${v} does not exist in the graph."
-                //         );
-                //     }
-                //     u = v
-                // }
             }
         }
 
