@@ -5,17 +5,17 @@ import cjgrapht.util.*
 
 public class FastLookupUndirectedSpecifics<V, E> <: UndirectedSpecifics<V, E> where E <: Equatable<E> & ToString & Hashable,
     V <: Equatable<V> & ToString & Hashable {
-    protected let touchingVerticesToEdgeMap: Map<UnorderedPair<V>, Set<E>>
+    protected let touchingVerticesToEdgeMap: Map<IsomorphicUnorderedPair<V>, Set<E>>
 
     public FastLookupUndirectedSpecifics(graph: Graph<V, E>, vertexMap: Map<V, UndirectedEdgeContainer<V, E>>,
-        touchingVerticesToEdgeMap: Map<UnorderedPair<V>, Set<E>>, edgeSetFactory: EdgeSetFactory<V, E>) {
+        touchingVerticesToEdgeMap: Map<IsomorphicUnorderedPair<V>, Set<E>>, edgeSetFactory: EdgeSetFactory<V, E>) {
         super(graph, vertexMap, edgeSetFactory)
         this.touchingVerticesToEdgeMap = touchingVerticesToEdgeMap
     }
 
     public override func getAllEdges(sourceVertex: V, targetVertex: V): ?Set<E> {
         if (graph.containsVertex(sourceVertex) && super.graph.containsVertex(targetVertex)) {
-            let edges = touchingVerticesToEdgeMap.get(UnorderedPair(sourceVertex, targetVertex))
+            let edges = touchingVerticesToEdgeMap.get(IsomorphicUnorderedPair(sourceVertex, targetVertex))
             if (edges.isNone()) {
                 return HashSet<E>()
             }
@@ -29,7 +29,7 @@ public class FastLookupUndirectedSpecifics<V, E> <: UndirectedSpecifics<V, E> wh
     }
 
     public override func getEdge(sourceVertex: V, targetVertex: V): ?E {
-        let edges = touchingVerticesToEdgeMap.get(UnorderedPair(sourceVertex, targetVertex))
+        let edges = touchingVerticesToEdgeMap.get(IsomorphicUnorderedPair(sourceVertex, targetVertex))
         if (edges.isNone() || edges.getOrThrow().isEmpty()) {
             return None
         }
@@ -55,8 +55,7 @@ public class FastLookupUndirectedSpecifics<V, E> <: UndirectedSpecifics<V, E> wh
         return addEdgeToTouchingVertices(sourceVertex, targetVertex, e)
     }
 
-    public override func createEdgeToTouchingVerticesIfAbsent(sourceVertex: V, targetVertex: V,
-        edgeSupplier: () -> E): ?E {
+    public override func createEdgeToTouchingVerticesIfAbsent(sourceVertex: V, targetVertex: V, edgeSupplier: () -> E): ?E {
         let edge = getEdge(sourceVertex, targetVertex)
         if (edge.isSome()) {
             return edge
@@ -73,7 +72,7 @@ public class FastLookupUndirectedSpecifics<V, E> <: UndirectedSpecifics<V, E> wh
     }
 
     protected func addToIndex(sourceVertex: V, targetVertex: V, e: E) {
-        let vertexPair = UnorderedPair(sourceVertex, targetVertex)
+        let vertexPair = IsomorphicUnorderedPair(sourceVertex, targetVertex)
         let edgeSet = touchingVerticesToEdgeMap.get(vertexPair)
         if (edgeSet.isSome()) {
             edgeSet.getOrThrow().put(e)
@@ -85,7 +84,7 @@ public class FastLookupUndirectedSpecifics<V, E> <: UndirectedSpecifics<V, E> wh
     }
 
     protected func removeFromIndex(sourceVertex: V, targetVertex: V, e: E) {
-        let vertexPair = UnorderedPair(sourceVertex, targetVertex)
+        let vertexPair = IsomorphicUnorderedPair(sourceVertex, targetVertex)
         let edgeSet = touchingVerticesToEdgeMap.get(vertexPair)
         if (edgeSet.isSome()) {
             edgeSet.getOrThrow().remove(e)

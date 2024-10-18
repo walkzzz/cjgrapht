@@ -105,9 +105,8 @@ public class Graphs<V, E> where E <: Equatable<E> & ToString, V <: Equatable<V> 
         return neighbors;
     }
 
-    public static func testIncidence(g:Graph<V, E>, e:E, v:V):Bool
-    {
-        return (g.getEdgeSource(e)==(v)) || (g.getEdgeTarget(e)==(v));
+    public static func testIncidence(g: Graph<V, E>, e: E, v: V): Bool {
+        return (g.getEdgeSource(e) == v) || (g.getEdgeTarget(e) == v);
     }
 
     // TODO more functions to implement

@@ -19,10 +19,10 @@ public class FastLookupGraphSpecificsStrategy<V, E> <: GraphSpecificsStrategy<V,
         return {
             graph, `type` => if (`type`.isDirected()) {
                 return FastLookupDirectedSpecifics<V, E>(graph, HashMap<V, DirectedEdgeContainer<V, E>>(),
-                    HashMap<Pair<V, V>, Set<E>>(), getEdgeSetFactory())
+                    HashMap<IsomorphicPair<V>, Set<E>>(), getEdgeSetFactory())
             } else {
                 return FastLookupUndirectedSpecifics<V, E>(graph, HashMap<V, UndirectedEdgeContainer<V, E>>(),
-                    HashMap<UnorderedPair<V>, Set<E>>(), getEdgeSetFactory())
+                    HashMap<IsomorphicUnorderedPair<V>, Set<E>>(), getEdgeSetFactory())
             }
         }
     }

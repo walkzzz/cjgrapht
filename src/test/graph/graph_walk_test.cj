@@ -93,7 +93,7 @@ public class GraphWalkTest {
         var gw5 = GraphWalk<Int64, DefaultEdge<String>>(graph, ArrayList<Int64>([0]), 0.0);
         gw5.verify();
     }
-    
+
     @TestCase
     public func testEmptyPath(): Unit {
         var graph: Graph<Int64, DefaultEdge<String>> = SimpleGraph<Int64, DefaultEdge<String>>(
@@ -107,38 +107,38 @@ public class GraphWalkTest {
             @Expect(ArrayList<DefaultEdge<String>>(), path.getEdgeList())
             @Expect(path.isEmpty())
             var emptyWalk = GraphWalk<Int64, DefaultEdge<String>>.emptyWalk(graph)
-            @Expect(emptyWalk.equal(path))
+            @Expect(emptyWalk == path)
         }
     }
 
     //@TestCase
-    public func testNonSimplePath():Unit
-    {
+    public func testNonSimplePath(): Unit {
         //TODO
     }
 
     @TestCase
-    public func testReversePathUndirected():Unit
-    {
-        var graph:Graph<Int64, DefaultWeightedEdge<String>> =SimpleWeightedGraph<Int64, DefaultWeightedEdge<String>>({=>DefaultWeightedEdge<String>()});
-        Graphs.addAllVertices(graph, [0,1,2,3]);
+    public func testReversePathUndirected(): Unit {
+        var graph: Graph<Int64, DefaultWeightedEdge<String>> = SimpleWeightedGraph<Int64, DefaultWeightedEdge<String>>(
+            {=> DefaultWeightedEdge<String>()});
+        Graphs.addAllVertices(graph, [0, 1, 2, 3]);
 
-        var e1:DefaultWeightedEdge<String> = Graphs.addEdge(graph, 0, 1, 2.0).getOrThrow();
-        var e2:DefaultWeightedEdge<String> = Graphs.addEdge(graph, 1, 2, 3.0).getOrThrow();
-        var e3:DefaultWeightedEdge<String> = Graphs.addEdge(graph, 2, 3, 4.0).getOrThrow();
+        var e1: DefaultWeightedEdge<String> = Graphs.addEdge(graph, 0, 1, 2.0).getOrThrow();
+        var e2: DefaultWeightedEdge<String> = Graphs.addEdge(graph, 1, 2, 3.0).getOrThrow();
+        var e3: DefaultWeightedEdge<String> = Graphs.addEdge(graph, 2, 3, 4.0).getOrThrow();
 
-        let gw1:GraphWalk<Int64, DefaultWeightedEdge<String>> =
-            GraphWalk<Int64, DefaultWeightedEdge<String>>(graph, 0, 3, ArrayList<Int64>([0,1,2,3]), None, 9.0);
-        let gw2:GraphWalk<Int64, DefaultWeightedEdge<String>> =
-            GraphWalk<Int64, DefaultWeightedEdge<String>>(graph, 0, 3, None, ArrayList<DefaultWeightedEdge<String>>([e1, e2, e3]), 9.0);
+        let gw1: GraphWalk<Int64, DefaultWeightedEdge<String>> = GraphWalk<Int64, DefaultWeightedEdge<String>>(graph, 0,
+            3, ArrayList<Int64>([0, 1, 2, 3]), None, 9.0);
+        let gw2: GraphWalk<Int64, DefaultWeightedEdge<String>> = GraphWalk<Int64, DefaultWeightedEdge<String>>(graph, 0,
+            3, None, ArrayList<DefaultWeightedEdge<String>>([e1, e2, e3]), 9.0);
 
-        var rev1:GraphWalk<Int64, DefaultWeightedEdge<String>> = gw1.reverse{gw => gw1.getWeight()};
+        var rev1: GraphWalk<Int64, DefaultWeightedEdge<String>> = gw1.reverse({gw => gw1.getWeight()});
         rev1.verify();
-        var rev2:GraphWalk<Int64, DefaultWeightedEdge<String>> = gw2.reverse{gw => gw2.getWeight()};
+        var rev2: GraphWalk<Int64, DefaultWeightedEdge<String>> = gw2.reverse({gw => gw2.getWeight()});
         rev2.verify();
 
-        var revPath:GraphWalk<Int64, DefaultWeightedEdge<String>> =
-            GraphWalk<Int64, DefaultWeightedEdge<String>>(graph, 3, 0, None, ArrayList<DefaultWeightedEdge<String>>([e3, e2, e1]), 9.0);
+        var revPath: GraphWalk<Int64, DefaultWeightedEdge<String>> = GraphWalk<Int64, DefaultWeightedEdge<String>>(
+            graph, 3, 0, None, ArrayList<DefaultWeightedEdge<String>>([e3, e2, e1]), 9.0);
+
         //@Expect(revPath.equal(rev1));
         //@Expect(revPath.equal(rev2));
 
@@ -147,5 +147,4 @@ public class GraphWalkTest {
         //rev2 = gw2.reverse();
         //@Expect(9.0, gw2.getWeight());
     }
-    
 }

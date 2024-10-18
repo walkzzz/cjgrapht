@@ -3,6 +3,7 @@ package cjgrapht.test.graph
 import std.unittest.*
 import std.unittest.testmacro.*
 import cjgrapht.graph.*
+
 @Test
 public class AsUnmodifiableGraphTest {
     private var loop: ?DefaultWeightedEdge<String>
@@ -33,25 +34,24 @@ public class AsUnmodifiableGraphTest {
     //空值测试，仓颉默认不空
 
     @TestCase
-    public func testAddEdge():Unit
-    {
-        @ExpectThrows[UnsupportedException](unmodifiableGraph.addEdge(v3, v4));
-        var e34= DefaultWeightedEdge<String>();
-            e34.source = v3;
-            e34.target = v4;
-            e34.weight = 2.0;
+    public func testAddEdge(): Unit {
+        @ExpectThrows[UnsupportedException](unmodifiableGraph.addEdge(v3, v4))
+        var e34 = DefaultWeightedEdge<String>();
+        e34.source = v3
+        e34.target = v4
+        e34.weight = 2.0
         @ExpectThrows[UnsupportedException](
             unmodifiableGraph.addEdge(v3, v4, e34);
-        );
+        )
     }
     @TestCase
-    public func testAddVertex():Unit {
-        @ExpectThrows[UnsupportedException](unmodifiableGraph.addVertex());
-        @ExpectThrows[UnsupportedException](unmodifiableGraph.addVertex("v5"));
+    public func testAddVertex(): Unit {
+        @ExpectThrows[UnsupportedException](unmodifiableGraph.addVertex())
+        @ExpectThrows[UnsupportedException](unmodifiableGraph.addVertex("v5"))
     }
     @TestCase
-    public func testSetEdgeWeight():Unit {
-        @ExpectThrows[UnsupportedException](unmodifiableGraph.setEdgeWeight(v1, v2, 0.0));
-        @Expect(6.0, baseGraph.getEdgeWeight(e12.getOrThrow()));
+    public func testSetEdgeWeight(): Unit {
+        @ExpectThrows[UnsupportedException](unmodifiableGraph.setEdgeWeight(v1, v2, 0.0))
+        @Expect(6.0, baseGraph.getEdgeWeight(e12.getOrThrow()))
     }
 }

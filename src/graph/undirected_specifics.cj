@@ -153,7 +153,7 @@ public open class UndirectedSpecifics<V, E> <: Specifics<V, E> where E <: Equata
 
     public open func removeEdgeFromTouchingVertices(sourceVertex: V, targetVertex: V, e: E): Unit {
         getEdgeContainer(sourceVertex).removeEdge(e);
-        if (!(sourceVertex==targetVertex)) {
+        if (!(sourceVertex == targetVertex)) {
             getEdgeContainer(targetVertex).removeEdge(e);
         }
     }

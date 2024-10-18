@@ -4,8 +4,8 @@ public open class SimpleGraph<V, E> <: AbstractBaseGraph<V, E> where E <: Equata
     V <: Equatable<V> & ToString & Hashable {
     public SimpleGraph(edgeSupplier: () -> E) {
         super(None, edgeSupplier,
-            DefaultGraphType.builder().undirected().allowMultipleEdges(false).allowSelfLoops(false).weighted(false).build(
-        ));
+            DefaultGraphType.builder().undirected().allowMultipleEdges(false).allowSelfLoops(false).weighted(false).
+            build());
     }
 
     public init(vertexSupplier: ?() -> V, edgeSupplier: ?() -> E, weighted: Bool) {

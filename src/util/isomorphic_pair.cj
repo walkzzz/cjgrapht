@@ -1,14 +1,13 @@
 package cjgrapht.util
 
-public open class Pair<A, B> <: Equatable<Pair<A, B>> & Hashable where A <: Equatable<A> & Hashable,
-    B <: Equatable<B> & Hashable {
-    public Pair(let first: A, let second: B) {}
+public open class IsomorphicPair<T> <: Equatable<IsomorphicPair<T>> & Hashable where T <: Equatable<T> & Hashable {
+    public IsomorphicPair(let first: T, let second: T) {}
 
-    public open operator func ==(rhs: Pair<A, B>): Bool {
+    public operator func ==(rhs: IsomorphicPair<T>): Bool {
         return first == rhs.first && second == rhs.second
     }
 
-    public open operator func !=(rhs: Pair<A, B>): Bool {
+    public operator func !=(rhs: IsomorphicPair<T>): Bool {
         return !(this == rhs)
     }
 

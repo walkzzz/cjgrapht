@@ -9,46 +9,42 @@ public interface GraphPath<V, E> where E <: Equatable<E> & ToString, V <: Equata
 
     func getEndVertex(): ?V
 
-    func getEdgeList():? ArrayList<E> {
-        var vertexList:? ArrayList<V> = this.getVertexList();
-        if (vertexList.getOrThrow().size < 2) {
-            let a = ArrayList<E>();
-            return a
+    func getEdgeList(): ArrayList<E> {
+        let vertexList = this.getVertexList();
+        if (vertexList.size < 2) {
+            return ArrayList<E>()
         }
 
-        var g: Graph<V, E> = this.getGraph();
-        var edgeList:? ArrayList<E> = ArrayList<E>();
-        var vertexIterator: Iterator<V> = vertexList.getOrThrow().iterator();
-        var u: ?V = vertexIterator.next();
-        while (!vertexIterator.isEmpty()) {
-            var v: ?V = vertexIterator.next();
-            edgeList.getOrThrow().append(g.getEdge(u.getOrThrow(), v.getOrThrow()).getOrThrow());
+        let g = this.getGraph();
+        let edgeList = ArrayList<E>();
+        let vertexIterator: Iterator<V> = vertexList.iterator();
+        var u = vertexIterator.next().getOrThrow();
+        if (let Some(v) <- vertexIterator.next()) {
+            edgeList.append(g.getEdge(u, v).getOrThrow())
             u = v
         }
         return edgeList;
     }
 
-    func getVertexList():? ArrayList<V> {
-        var edgeList:? ArrayList<E> = this.getEdgeList();
+    func getVertexList(): ArrayList<V> {
+        let edgeList = this.getEdgeList();
 
-        if (edgeList.getOrThrow().isEmpty()) {
-            var startVertex: ?V = getStartVertex();
+        if (edgeList.isEmpty()) {
+            let startVertex = getStartVertex();
             if (startVertex.isSome() && startVertex == getEndVertex()) {
-                let a = ArrayList<V>(startVertex.getOrThrow());
-                return a
+                return ArrayList<V>(startVertex.getOrThrow())
             } else {
-                let a = ArrayList<V>();
-                return a
+                return ArrayList<V>();
             }
         }
 
-        var g: Graph<V, E> = this.getGraph();
-        var list:? ArrayList<V> = ArrayList<V>();
-        var v: V = this.getStartVertex().getOrThrow();
-        list.getOrThrow().append(v);
-        for (e in edgeList.getOrThrow()) {
+        let g = this.getGraph();
+        let list = ArrayList<V>();
+        var v = this.getStartVertex().getOrThrow();
+        list.append(v);
+        for (e in edgeList) {
             v = Graphs<V, E>.getOppositeVertex(g, e, v)
-            list.getOrThrow().append(v);
+            list.append(v);
         }
         return list;
     }
@@ -56,6 +52,6 @@ public interface GraphPath<V, E> where E <: Equatable<E> & ToString, V <: Equata
     func getWeight(): Float64
 
     func getLength(): Int64 {
-        return getEdgeList().getOrThrow().size;
+        return getEdgeList().size;
     }
 }

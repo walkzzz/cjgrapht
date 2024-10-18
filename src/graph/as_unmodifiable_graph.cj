@@ -54,11 +54,11 @@ public class AsUnmodifiableGraph<V, E> <: GraphDelegator<V, E> where E <: Equata
         return super.getType().asUnmodifiable()
     }
 
-    public override func setEdgeWeight(_:E, _:Float64) {
+    public override func setEdgeWeight(_: E, _: Float64) {
         throw UnsupportedException(UNMODIFIABLE);
     }
 
-    public override func setEdgeWeight(_:V, _:V, _:Float64) {
+    public override func setEdgeWeight(_: V, _: V, _: Float64) {
         throw UnsupportedException(UNMODIFIABLE);
     }
 }
