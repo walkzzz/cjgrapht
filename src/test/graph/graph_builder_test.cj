@@ -77,7 +77,7 @@ public class GraphBuilderTest {
         var g2: Graph<String, DefaultEdge<String>> = GraphBuilder<String, DefaultEdge<String>, Graph<String, DefaultEdge<String>>>(
             DefaultDirectedGraph<String, DefaultEdge<String>>({=> DefaultEdge<String>()})).addGraph(g1).removeVertex(v2).
             removeVertices(v4, v5).build();
-        @Expect(5, g1.vertexSet().size);
+        @Expect(5, g1.vertexSet().size)
         @Expect(2, g2.vertexSet().size)
         @Expect(1, g2.edgeSet().size)
         @Expect(g2.vertexSet().containsAll([v1,v3]))

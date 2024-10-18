@@ -18,6 +18,7 @@ public class WeightedGraphTest {
         g.setEdgeWeight(e, 3.0);
         @Expect(g.getEdgeWeight(e),3.0)
     }
+
     @TestCase
     public func testStringAsWeightedEdge(): Unit {
         var g: WeightedPseudograph<Int64, String> = WeightedPseudograph<Int64, String>({=> String()})
@@ -33,6 +34,7 @@ public class WeightedGraphTest {
         g.removeEdge("1-2");
         @Expect(g.containsEdge("1-2"),false)
     }
+
     @TestCase
     public func testInvalidEdgeOnWeightedGraph(): Unit {
         var g: WeightedPseudograph<Int64, String> = WeightedPseudograph<Int64, String>({=> String()})
@@ -40,6 +42,7 @@ public class WeightedGraphTest {
             g.getEdgeWeight("1-2");
         )
     }
+
     @TestCase
     public func testInvalidEdgeOnWeightedGraphSet(): Unit {
         var g: WeightedPseudograph<Int64, String> = WeightedPseudograph<Int64, String>({=> String()})
@@ -49,24 +52,23 @@ public class WeightedGraphTest {
     }
 
     //这个原代码没做测试
-    public func testInvalidEdgeOnUnweightedGraph(): Unit
-    {
+    public func testInvalidEdgeOnUnweightedGraph(): Unit {
         var g: WeightedPseudograph<Int64, String> = WeightedPseudograph<Int64, String>({=> String()})
-        @Expect(1.0, g.getEdgeWeight("1-2"));
+        @Expect(1.0, g.getEdgeWeight("1-2"))
     }
+    
     @TestCase
-    public func testDefaultEdgeOnWeightedGraphs(): Unit
-    {
+    public func testDefaultEdgeOnWeightedGraphs(): Unit {
         var g: WeightedPseudograph<Int64, DefaultEdge<String>> = WeightedPseudograph<Int64, DefaultEdge<String>>(
             {=> DefaultEdge<String>()})
         g.addVertex(1);
         g.addVertex(2);
         var eOption: ?DefaultEdge<String> = g.addEdge(1, 2);
         var e = eOption.getOrThrow();
-        @Expect(g.getEdgeWeight(e), 1.0);
+        @Expect(g.getEdgeWeight(e), 1.0)
         g.setEdgeWeight(e, 3.0);
-        @Expect(g.getEdgeWeight(e), 3.0);
-        @Expect(1, g.getEdgeSource(e));
-        @Expect(2, g.getEdgeTarget(e));
+        @Expect(g.getEdgeWeight(e), 3.0)
+        @Expect(1, g.getEdgeSource(e))
+        @Expect(2, g.getEdgeTarget(e))
     }
 }

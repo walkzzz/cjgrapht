@@ -39,8 +39,7 @@ public class GenericGraphsTest {
         fooFooGraph.addEdge(vb1, vb2, BarEdge());
     }
     @TestCase
-    public func testLegalInsertBarGraph():Unit
-    {
+    public func testLegalInsertBarGraph(): Unit {
         var v1: BarVertex<Int64> = BarVertex();
         var v2: BarVertex<Int64> = BarVertex();
         barBarGraph.addVertex(v1);
@@ -48,8 +47,7 @@ public class GenericGraphsTest {
         barBarGraph.addEdge(v1, v2);
     }
     @TestCase
-    public func testLegalInsertFooBarGraph():Unit
-    {
+    public func testLegalInsertFooBarGraph(): Unit {
         var v1: FooVertex<Int64> = FooVertex();
         var v2: FooVertex<Int64> = FooVertex();
         var vb1: BarVertex<Int64> = BarVertex();
@@ -63,28 +61,27 @@ public class GenericGraphsTest {
         fooFooGraph.addEdge(v1, vb2);
     }
     @TestCase
-    public func testAlissaHacker():Unit
-    {
-        var g:Graph<String, CustomEdge<String>> = DefaultDirectedGraph<String, CustomEdge<String>>({=> CustomEdge<String>()});
+    public func testAlissaHacker(): Unit {
+        var g: Graph<String, CustomEdge<String>> = DefaultDirectedGraph<String, CustomEdge<String>>(
+            {=> CustomEdge<String>()});
         g.addVertex("a");
         g.addVertex("b");
         g.addEdge("a", "b");
-        var custom:CustomEdge<String> = g.getEdge("a", "b").getOrThrow();
-        var s:String = custom.toString1();
-        @Expect("Alissa P. Hacker approves the edge from a to b", s);
+        var custom: CustomEdge<String> = g.getEdge("a", "b").getOrThrow();
+        var s: String = custom.toString1();
+        @Expect("Alissa P. Hacker approves the edge from a to b", s)
     }
     @TestCase
-    public func testEqualButNotSameVertex():Unit
-    {
-        var v1:EquivVertex<String>=EquivVertex<String>();
-        var v2:EquivVertex<String>=EquivVertex<String>()
-        var g:EquivGraph<String,DefaultEdge<String>> =EquivGraph<String,DefaultEdge<String>>();
+    public func testEqualButNotSameVertex(): Unit {
+        var v1: EquivVertex<String> = EquivVertex<String>();
+        var v2: EquivVertex<String> = EquivVertex<String>()
+        var g: EquivGraph<String, DefaultEdge<String>> = EquivGraph<String, DefaultEdge<String>>();
         g.addVertex(v1);
         g.addVertex(v2);
         g.addEdge(v1, v2, DefaultEdge<DefaultEdge<String>>());
         g.addEdge(v2, v1, DefaultEdge<DefaultEdge<String>>());
-        @Expect(2, g.degreeOf(v1));
-        @Expect(2, g.degreeOf(v2));
+        @Expect(2, g.degreeOf(v1))
+        @Expect(2, g.degreeOf(v2))
     }
 
     public func setUp(): Unit {
@@ -94,9 +91,8 @@ public class GenericGraphsTest {
     }
 }
 
-public class CustomEdge<V> <: DefaultEdge<V>&ToString & Equatable<CustomEdge<V>> & Hashable where V <: Equatable<V> & ToString & Hashable {
-    public func toString1():String
-    {
+public class CustomEdge<V> <: DefaultEdge<V> & ToString & Equatable<CustomEdge<V>> & Hashable where V <: Equatable<V> & ToString & Hashable {
+    public func toString1(): String {
         return "Alissa P. Hacker approves the edge from ${getSource()} to ${getTarget()}";
     }
     //cannot override function 'toString'
@@ -130,7 +126,8 @@ public class EquivVertex<V> <: ToString & Equatable<EquivVertex<V>> & Hashable w
     }
 }
 
-public class EquivGraph<V, E> <: AbstractBaseGraph<EquivVertex<V>, DefaultEdge<E>> where V <: Equatable<V> & ToString & Hashable,E <: Equatable<E> & ToString & Hashable {
+public class EquivGraph<V, E> <: AbstractBaseGraph<EquivVertex<V>, DefaultEdge<E>> where V <: Equatable<V> & ToString & Hashable,
+    E <: Equatable<E> & ToString & Hashable {
     public EquivGraph() {
         super(
             {=> {=> EquivVertex<V>()}()},

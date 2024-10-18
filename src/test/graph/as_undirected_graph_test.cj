@@ -70,17 +70,15 @@ public class AsUndirectedGraphTest {
     }
 
     @TestCase
-    public func testInDegreeOf():Unit
-    {
-        @Expect(1, undirected.inDegreeOf(v1));
-        @Expect(3, undirected.inDegreeOf(v2));
-        @Expect(1, undirected.inDegreeOf(v3));
-        @Expect(3, undirected.inDegreeOf(v4));
+    public func testInDegreeOf(): Unit {
+        @Expect(1, undirected.inDegreeOf(v1))
+        @Expect(3, undirected.inDegreeOf(v2))
+        @Expect(1, undirected.inDegreeOf(v3))
+        @Expect(3, undirected.inDegreeOf(v4))
     }
 
     @TestCase
-    public func testIncomingEdgesOf():Unit
-    {
+    public func testIncomingEdgesOf(): Unit {
         @Expect(undirected.incomingEdgesOf(v1).contains(e12.getOrThrow()))
         @Expect(undirected.incomingEdgesOf(v2).containsAll([e12.getOrThrow(),e23.getOrThrow(),e24.getOrThrow()]))
         @Expect(undirected.incomingEdgesOf(v3).contains(e23.getOrThrow()))
@@ -88,17 +86,15 @@ public class AsUndirectedGraphTest {
     }
 
     @TestCase
-    public func testOutDegreeOf():Unit
-    {
-        @Expect(1, undirected.outDegreeOf(v1));
-        @Expect(3, undirected.outDegreeOf(v2));
-        @Expect(1, undirected.outDegreeOf(v3));
-        @Expect(3, undirected.outDegreeOf(v4));
+    public func testOutDegreeOf(): Unit {
+        @Expect(1, undirected.outDegreeOf(v1))
+        @Expect(3, undirected.outDegreeOf(v2))
+        @Expect(1, undirected.outDegreeOf(v3))
+        @Expect(3, undirected.outDegreeOf(v4))
     }
 
     @TestCase
-    public func testOutgoingEdgesOf():Unit
-    {
+    public func testOutgoingEdgesOf(): Unit {
         @Expect(undirected.outgoingEdgesOf(v1).contains(e12.getOrThrow()))
         @Expect(undirected.outgoingEdgesOf(v2).containsAll([e12.getOrThrow(),e23.getOrThrow(),e24.getOrThrow()]))
         @Expect(undirected.outgoingEdgesOf(v3).contains(e23.getOrThrow()))
@@ -106,41 +102,36 @@ public class AsUndirectedGraphTest {
     }
 
     @TestCase
-    public func testGetAllEdges():Unit
-    {
-        var edges:?Set<DefaultEdge<String>> = undirected.getAllEdges(v3, v2);
-        @Expect(1, edges.getOrThrow().size);
-        @Expect(directed.getEdge(v2, v3), edges.getOrThrow().iterator().next());
+    public func testGetAllEdges(): Unit {
+        var edges: ?Set<DefaultEdge<String>> = undirected.getAllEdges(v3, v2);
+        @Expect(1, edges.getOrThrow().size)
+        @Expect(directed.getEdge(v2, v3), edges.getOrThrow().iterator().next())
 
-        edges = undirected.getAllEdges(v4, v4);
-        @Expect(1, edges.getOrThrow().size);
-        @Expect(loop, edges.getOrThrow().iterator().next());
-        
+        edges = undirected.getAllEdges(v4, v4)
+        @Expect(1, edges.getOrThrow().size)
+        @Expect(loop, edges.getOrThrow().iterator().next())
     }
 
     @TestCase
-    public func testGetEdge():Unit
-    {
-        @Expect(directed.getEdge(v1, v2), undirected.getEdge(v1, v2));
-        @Expect(directed.getEdge(v1, v2), undirected.getEdge(v2, v1));
+    public func testGetEdge(): Unit {
+        @Expect(directed.getEdge(v1, v2), undirected.getEdge(v1, v2))
+        @Expect(directed.getEdge(v1, v2), undirected.getEdge(v2, v1))
 
-        @Expect(directed.getEdge(v4, v4), undirected.getEdge(v4, v4));
+        @Expect(directed.getEdge(v4, v4), undirected.getEdge(v4, v4))
     }
 
     @TestCase
-    public func testRemoveEdge():Unit
-    {
+    public func testRemoveEdge(): Unit {
         undirected.removeEdge(loop.getOrThrow());
-        @Expect(undirected.containsEdge(loop.getOrThrow()),false);
-        @Expect(directed.containsEdge(loop.getOrThrow()),false);
+        @Expect(undirected.containsEdge(loop.getOrThrow()),false)
+        @Expect(directed.containsEdge(loop.getOrThrow()),false)
     }
 
     @TestCase
-    public func testRemoveVertex():Unit
-    {
+    public func testRemoveVertex(): Unit {
         undirected.removeVertex(v4);
-        @Expect(undirected.containsVertex(v4),false);
-        @Expect(directed.containsVertex(v4),false);
+        @Expect(undirected.containsVertex(v4),false)
+        @Expect(directed.containsVertex(v4),false)
     }
 
     //TODO

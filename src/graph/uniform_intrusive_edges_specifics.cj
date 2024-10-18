@@ -28,4 +28,3 @@ public class UniformIntrusiveEdgesSpecifics<V, E> <: BaseIntrusiveEdgesSpecifics
         return e as IntrusiveEdge<V> ?? edgeMap.get(e)
     }
 }
- 

@@ -10,41 +10,37 @@ public interface GraphPath<V, E> where E <: Equatable<E> & ToString, V <: Equata
     func getEndVertex(): ?V
 
     func getEdgeList(): ArrayList<E> {
-        var vertexList: ArrayList<V> = this.getVertexList();
+        let vertexList = this.getVertexList();
         if (vertexList.size < 2) {
-            let a = ArrayList<E>();
-            return a
+            return ArrayList<E>()
         }
 
-        var g: Graph<V, E> = this.getGraph();
-        var edgeList: ArrayList<E> = ArrayList<E>();
-        var vertexIterator: Iterator<V> = vertexList.iterator();
-        var u: ?V = vertexIterator.next();
-        while (!vertexIterator.isEmpty()) {
-            var v: ?V = vertexIterator.next();
-            edgeList.append(g.getEdge(u.getOrThrow(), v.getOrThrow()).getOrThrow());
+        let g = this.getGraph();
+        let edgeList = ArrayList<E>();
+        let vertexIterator: Iterator<V> = vertexList.iterator();
+        var u = vertexIterator.next().getOrThrow();
+        if (let Some(v) <- vertexIterator.next()) {
+            edgeList.append(g.getEdge(u, v).getOrThrow())
             u = v
         }
         return edgeList;
     }
 
     func getVertexList(): ArrayList<V> {
-        var edgeList: ArrayList<E> = this.getEdgeList();
+        let edgeList = this.getEdgeList();
 
         if (edgeList.isEmpty()) {
-            var startVertex: ?V = getStartVertex();
+            let startVertex = getStartVertex();
             if (startVertex.isSome() && startVertex == getEndVertex()) {
-                let a = ArrayList<V>(startVertex.getOrThrow());
-                return a
+                return ArrayList<V>(startVertex.getOrThrow())
             } else {
-                let a = ArrayList<V>();
-                return a
+                return ArrayList<V>();
             }
         }
 
-        var g: Graph<V, E> = this.getGraph();
-        var list: ArrayList<V> = ArrayList<V>();
-        var v: V = this.getStartVertex().getOrThrow();
+        let g = this.getGraph();
+        let list = ArrayList<V>();
+        var v = this.getStartVertex().getOrThrow();
         list.append(v);
         for (e in edgeList) {
             v = Graphs<V, E>.getOppositeVertex(g, e, v)

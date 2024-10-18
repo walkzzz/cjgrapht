@@ -13,6 +13,4 @@ public open class DirectedMultigraph<V, E> <: AbstractBaseGraph<V, E> where E <:
             DefaultGraphType.builder().directed().allowMultipleEdges(true).allowSelfLoops(false).weighted(weighted).
             build());
     }
-
-    
 }
