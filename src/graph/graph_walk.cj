@@ -84,7 +84,7 @@ public class GraphWalk<V, E> <: GraphPath<V, E> & Equatable<GraphWalk<V, E>> whe
         let edgeList = ArrayList<E>();
         let vertexIterator: Iterator<V> = vertexList.iterator();
         var u = vertexIterator.next().getOrThrow();
-        if (let Some(v) <- vertexIterator.next()) {
+        while (let Some(v) <- vertexIterator.next()) {
             edgeList.append(g.getEdge(u, v).getOrThrow())
             u = v
         }
@@ -172,6 +172,15 @@ public class GraphWalk<V, E> <: GraphPath<V, E> & Equatable<GraphWalk<V, E>> whe
 
     public operator func !=(gw: GraphWalk<V, E>): Bool {
         return !(this == gw)
+    }
+
+    public func equals(other: GraphWalk<V, E>):Bool{
+        return this==other
+    }
+
+    public func reverse():GraphWalk<V, E>
+    {
+        return this.reverse(None);
     }
 
     public func reverse(walkWeightCalculator: ?(GraphWalk<V, E>) -> Float64): GraphWalk<V, E> {
