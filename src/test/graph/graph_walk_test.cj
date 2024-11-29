@@ -139,12 +139,30 @@ public class GraphWalkTest {
         var revPath: GraphWalk<Int64, DefaultWeightedEdge<String>> = GraphWalk<Int64, DefaultWeightedEdge<String>>(
             graph, 3, 0, None, ArrayList<DefaultWeightedEdge<String>>([e3, e2, e1]), 9.0);
 
-        //@Expect(revPath.equal(rev1));
-        //@Expect(revPath.equal(rev2));
-
-        //rev1 = gw1.reverse();
-        //@Expect(9.0, gw1.getWeight());
-        //rev2 = gw2.reverse();
-        //@Expect(9.0, gw2.getWeight());
+        @Expect(revPath.equals(rev1))
+        @Expect(revPath.equals(rev2))
+        gw1.reverse();
+        @Expect(9.0, gw1.getWeight())
+        gw2.reverse();
+        @Expect(9.0, gw2.getWeight())
     }
+
+    @TestCase
+    public func testReverseInvalidPathDirected(): Unit {
+        var graph: Graph<Int64, DefaultEdge<String>> = SimpleDirectedGraph<Int64, DefaultEdge<String>>(
+            {=> DefaultEdge<String>()});
+        Graphs.addAllVertices(graph, [0, 1, 2, 3]);
+        graph.addEdge(0, 1);
+        graph.addEdge(1, 2);
+        graph.addEdge(2, 3);
+
+        let gw1: GraphWalk<Int64, DefaultEdge<String>> = GraphWalk<Int64, DefaultEdge<String>>(graph, 0, 3,
+            ArrayList<Int64>([0, 1, 2, 3]), None, 0.0);
+        //Walk cannot be reversed since reverse arcs do not exist
+        @AssertThrows[InvalidGraphWalkException]({
+            gw1.reverse({gw => gw1.getWeight()});
+        })
+    }
+
+    
 }
