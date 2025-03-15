@@ -60,10 +60,8 @@ public abstract class AbstractGraph<V, E> <: Graph<V, E> where E <: Equatable<E>
         return modified;
     }
 
-    protected func toStringFromSets(vertexSet: Collection<V>, edgeSet: Collection<E>, directed: Bool): String {
-        var renderedEdges = ArrayList<String>();
-
-        //TODO
+    protected func toStringFromSets(_: Collection<V>, _: Collection<E>, _: Bool): String {
+        // TODO
         throw Exception("not implemented")
     }
 }

@@ -13,7 +13,7 @@ public class KeyMapSet<T, V> <: Set<T> where T <: Equatable<T> {
         }
     }
 
-    public func subsetOf(other: Set<T>): Bool {
+    public func subsetOf(_: Set<T>): Bool {
         throw UnsupportedException()
     }
 
@@ -25,11 +25,11 @@ public class KeyMapSet<T, V> <: Set<T> where T <: Equatable<T> {
         }
     }
 
-    public func put(element: T): Bool {
+    public func put(_: T): Bool {
         throw UnsupportedException()
     }
 
-    public func putAll(elements: Collection<T>): Unit {
+    public func putAll(_: Collection<T>): Unit {
         throw UnsupportedException()
     }
 
@@ -38,11 +38,11 @@ public class KeyMapSet<T, V> <: Set<T> where T <: Equatable<T> {
         return true;
     }
 
-    public func removeAll(elements: Collection<T>): Unit {
+    public func removeAll(_: Collection<T>): Unit {
         throw UnsupportedException()
     }
 
-    public func removeIf(predicate: (T) -> Bool): Unit {
+    public func removeIf(_: (T) -> Bool): Unit {
         throw UnsupportedException()
     }
 
@@ -50,7 +50,7 @@ public class KeyMapSet<T, V> <: Set<T> where T <: Equatable<T> {
         throw UnsupportedException()
     }
 
-    public func retainAll(elements: Set<T>): Unit {
+    public func retainAll(_: Set<T>): Unit {
         throw UnsupportedException()
     }
 

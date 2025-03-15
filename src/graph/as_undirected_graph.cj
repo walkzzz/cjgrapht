@@ -41,11 +41,11 @@ public class AsUndirectedGraph<V, E> <: GraphDelegator<V, E> where E <: Equatabl
         return super.getEdge(targetVertex, sourceVertex);
     }
 
-    public func addEdge(sourceVertex: V, targetVertex: V): ?E {
+    public func addEdge(_: V, _: V): ?E {
         throw Exception(NO_EDGE_ADD);
     }
 
-    public func addEdge(sourceVertex: V, targetVertex: V, e: E): Bool {
+    public func addEdge(_: V, _: V, _: E): Bool {
         throw Exception(NO_EDGE_ADD);
     }
 

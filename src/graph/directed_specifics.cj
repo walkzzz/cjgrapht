@@ -27,7 +27,6 @@ public open class DirectedSpecifics<V, E> <: Specifics<V, E> where E <: Equatabl
 
     public func getVertexSet(): Set<V> {
         return KeyMapSet<V, DirectedEdgeContainer<V, E>>(vertexMap);
-        return UnmodifiableSet<V>.from(vertexMap.keys());
     }
 
     public open func getAllEdges(sourceVertex: V, targetVertex: V): ?Set<E> {
