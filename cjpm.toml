@@ -1,5 +1,5 @@
 [dependencies]
-  bandaid = { git = "https://gitcode.com/zhangyin_gitcode/bandaid.git" }
+  bandaid = { git = "https://gitcode.com/zhangyin_gitcode/bandaid.git", branch = "5313" }
 
 [package]
   cjc-version = "0.53.4"
