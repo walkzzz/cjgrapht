@@ -131,9 +131,9 @@ public class GraphWalkTest {
         let gw2: GraphWalk<Int64, DefaultWeightedEdge<String>> = GraphWalk<Int64, DefaultWeightedEdge<String>>(graph, 0,
             3, None, ArrayList<DefaultWeightedEdge<String>>([e1, e2, e3]), 9.0);
 
-        var rev1: GraphWalk<Int64, DefaultWeightedEdge<String>> = gw1.reverse({gw => gw1.getWeight()});
+        var rev1: GraphWalk<Int64, DefaultWeightedEdge<String>> = gw1.reverse({_ => gw1.getWeight()});
         rev1.verify();
-        var rev2: GraphWalk<Int64, DefaultWeightedEdge<String>> = gw2.reverse({gw => gw2.getWeight()});
+        var rev2: GraphWalk<Int64, DefaultWeightedEdge<String>> = gw2.reverse({_ => gw2.getWeight()});
         rev2.verify();
 
         var revPath: GraphWalk<Int64, DefaultWeightedEdge<String>> = GraphWalk<Int64, DefaultWeightedEdge<String>>(
@@ -158,11 +158,9 @@ public class GraphWalkTest {
 
         let gw1: GraphWalk<Int64, DefaultEdge<String>> = GraphWalk<Int64, DefaultEdge<String>>(graph, 0, 3,
             ArrayList<Int64>([0, 1, 2, 3]), None, 0.0);
-        //Walk cannot be reversed since reverse arcs do not exist
+        // Walk cannot be reversed since reverse arcs do not exist
         @AssertThrows[InvalidGraphWalkException]({
-            gw1.reverse({gw => gw1.getWeight()});
+            gw1.reverse({gw => gw.edgeList.getOrThrow() |> map {p: DefaultEdge<String> => gw1.graph.getEdgeWeight(p)} |> fold (0.0) {p, q => p + q}});
         })
     }
-
-    
 }

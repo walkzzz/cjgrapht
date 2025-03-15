@@ -106,7 +106,7 @@ public class CustomEdge<V> <: DefaultEdge<V> & ToString & Equatable<CustomEdge<V
 }
 
 public class EquivVertex<V> <: ToString & Equatable<EquivVertex<V>> & Hashable where V <: Equatable<V> & ToString & Hashable {
-    public func equals(o: Object): Bool {
+    public func equals(_: Object): Bool {
         return true;
     }
 

@@ -14,7 +14,6 @@ public class UnweightedGraphAsWeightedGraphTest {
 
     @TestCase
     public func testSetEdgeWeight(): Unit {
-        var loop: DefaultWeightedEdge<String>
         var e12: DefaultWeightedEdge<String>
         let e12weight: Float64 = -123.54
         var e23: DefaultWeightedEdge<String>
@@ -31,7 +30,6 @@ public class UnweightedGraphAsWeightedGraphTest {
         e12 = graph.addEdge(v1, v2).getOrThrow()
         e23 = graph.addEdge(v2, v3).getOrThrow()
         e24 = graph.addEdge(v2, v4).getOrThrow()
-        loop = graph.addEdge(v4, v4).getOrThrow()
 
         var graphWeights: Map<DefaultWeightedEdge<String>, Float64> = HashMap<DefaultWeightedEdge<String>, Float64>()
         graphWeights.put(e12, e12weight)
@@ -47,7 +45,6 @@ public class UnweightedGraphAsWeightedGraphTest {
 
     @TestCase
     public func testGetEdgeWeight(): Unit {
-        var loop: DefaultWeightedEdge<String>
         var e12: DefaultWeightedEdge<String>
         let e12weight: Float64 = -123.54
         var e23: DefaultWeightedEdge<String>
@@ -64,7 +61,6 @@ public class UnweightedGraphAsWeightedGraphTest {
         e12 = graph.addEdge(v1, v2).getOrThrow()
         e23 = graph.addEdge(v2, v3).getOrThrow()
         e24 = graph.addEdge(v2, v4).getOrThrow()
-        loop = graph.addEdge(v4, v4).getOrThrow()
 
         var graphWeights: Map<DefaultWeightedEdge<String>, Float64> = HashMap<DefaultWeightedEdge<String>, Float64>()
         graphWeights.put(e12, e12weight)
@@ -78,7 +74,6 @@ public class UnweightedGraphAsWeightedGraphTest {
 
     @TestCase
     public func testGetType(): Unit {
-        var loop: DefaultWeightedEdge<String>
         var e12: DefaultWeightedEdge<String>
         let e12weight: Float64 = -123.54
         var e23: DefaultWeightedEdge<String>
@@ -95,7 +90,6 @@ public class UnweightedGraphAsWeightedGraphTest {
         e12 = graph.addEdge(v1, v2).getOrThrow()
         e23 = graph.addEdge(v2, v3).getOrThrow()
         e24 = graph.addEdge(v2, v4).getOrThrow()
-        loop = graph.addEdge(v4, v4).getOrThrow()
 
         var graphWeights: Map<DefaultWeightedEdge<String>, Float64> = HashMap<DefaultWeightedEdge<String>, Float64>()
         graphWeights.put(e12, e12weight)
