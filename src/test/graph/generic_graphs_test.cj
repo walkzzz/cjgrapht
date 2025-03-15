@@ -6,12 +6,18 @@ import cjgrapht.graph.*
 
 @Test
 public class GenericGraphsTest {
-    var objectGraph: Graph<String, DefaultEdge<String>> = DefaultDirectedGraph<String, DefaultEdge<String>>(
-        {=> DefaultEdge<String>()});
-    var fooFooGraph: Graph<FooVertex<Int64>, FooEdge<String>> = SimpleGraph<FooVertex<Int64>, FooEdge<String>>(
-        {=> FooEdge<String>()});
-    var barBarGraph: Graph<BarVertex<Int64>, BarEdge<String>> = SimpleGraph<BarVertex<Int64>, BarEdge<String>>(
-        {=> BarEdge<String>()});
+    var objectGraph: Graph<String, DefaultEdge<String>> = unsafe { zeroValue<Graph<String, DefaultEdge<String>>>() }
+    var fooFooGraph: Graph<FooVertex<Int64>, FooEdge<String>> = unsafe { zeroValue<Graph<FooVertex<Int64>, FooEdge<String>>>(
+    ) }
+    var barBarGraph: Graph<BarVertex<Int64>, BarEdge<String>> = unsafe { zeroValue<Graph<BarVertex<Int64>, BarEdge<String>>>(
+    ) }
+
+    @BeforeEach
+    public func setUp(): Unit {
+        objectGraph = DefaultDirectedGraph<String, DefaultEdge<String>>({=> DefaultEdge<String>()})
+        fooFooGraph = SimpleGraph<FooVertex<Int64>, FooEdge<String>>({=> FooEdge<String>()})
+        barBarGraph = SimpleGraph<BarVertex<Int64>, BarEdge<String>>({=> BarEdge<String>()})
+    }
 
     @TestCase
     public func testLegalInsertStringGraph(): Unit {
@@ -21,6 +27,7 @@ public class GenericGraphsTest {
         objectGraph.addVertex(v2);
         objectGraph.addEdge(v1, v2);
     }
+
     @TestCase
     public func testLegalInsertFooGraph(): Unit {
         var v1: FooVertex<Int64> = FooVertex();
@@ -38,6 +45,7 @@ public class GenericGraphsTest {
         fooFooGraph.addEdge(v1, vb2, BarEdge());
         fooFooGraph.addEdge(vb1, vb2, BarEdge());
     }
+
     @TestCase
     public func testLegalInsertBarGraph(): Unit {
         var v1: BarVertex<Int64> = BarVertex();
@@ -46,6 +54,7 @@ public class GenericGraphsTest {
         barBarGraph.addVertex(v2);
         barBarGraph.addEdge(v1, v2);
     }
+
     @TestCase
     public func testLegalInsertFooBarGraph(): Unit {
         var v1: FooVertex<Int64> = FooVertex();
@@ -60,6 +69,7 @@ public class GenericGraphsTest {
         fooFooGraph.addEdge(vb1, vb2);
         fooFooGraph.addEdge(v1, vb2);
     }
+
     @TestCase
     public func testAlissaHacker(): Unit {
         var g: Graph<String, CustomEdge<String>> = DefaultDirectedGraph<String, CustomEdge<String>>(
@@ -71,6 +81,7 @@ public class GenericGraphsTest {
         var s: String = custom.toString1();
         @Expect("Alissa P. Hacker approves the edge from a to b", s)
     }
+    
     @TestCase
     public func testEqualButNotSameVertex(): Unit {
         var v1: EquivVertex<String> = EquivVertex<String>();
@@ -82,12 +93,6 @@ public class GenericGraphsTest {
         g.addEdge(v2, v1, DefaultEdge<DefaultEdge<String>>());
         @Expect(2, g.degreeOf(v1))
         @Expect(2, g.degreeOf(v2))
-    }
-
-    public func setUp(): Unit {
-        objectGraph = DefaultDirectedGraph<String, DefaultEdge<String>>({=> DefaultEdge<String>()})
-        fooFooGraph = SimpleGraph<FooVertex<Int64>, FooEdge<String>>({=> FooEdge<String>()})
-        barBarGraph = SimpleGraph<BarVertex<Int64>, BarEdge<String>>({=> BarEdge<String>()})
     }
 }
 

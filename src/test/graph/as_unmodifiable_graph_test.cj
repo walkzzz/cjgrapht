@@ -6,19 +6,24 @@ import cjgrapht.graph.*
 
 @Test
 public class AsUnmodifiableGraphTest {
-    private var loop: ?DefaultWeightedEdge<String>
-    private var e12: ?DefaultWeightedEdge<String>
-    private var e23: ?DefaultWeightedEdge<String>
-    private var e24: ?DefaultWeightedEdge<String>
+    private var loop: ?DefaultWeightedEdge<String> = unsafe { zeroValue<?DefaultWeightedEdge<String>>() }
+    private var e12: ?DefaultWeightedEdge<String> = unsafe { zeroValue<?DefaultWeightedEdge<String>>() }
+    private var e23: ?DefaultWeightedEdge<String> = unsafe { zeroValue<?DefaultWeightedEdge<String>>() }
+    private var e24: ?DefaultWeightedEdge<String> = unsafe { zeroValue<?DefaultWeightedEdge<String>>() }
     private var v1: String = "v1";
     private var v2: String = "v2";
     private var v3: String = "v3";
     private var v4: String = "v4";
-    private var baseGraph: Graph<String, DefaultWeightedEdge<String>>
-    private var unmodifiableGraph: Graph<String, DefaultWeightedEdge<String>>
+    private var baseGraph: Graph<String, DefaultWeightedEdge<String>> = unsafe {
+        zeroValue<Graph<String, DefaultWeightedEdge<String>>>()
+    }
+    private var unmodifiableGraph: Graph<String, DefaultWeightedEdge<String>> = unsafe {
+        zeroValue<Graph<String, DefaultWeightedEdge<String>>>()
+    }
 
-    public AsUnmodifiableGraphTest() {
-        this.baseGraph = DefaultUndirectedWeightedGraph<String, DefaultWeightedEdge<String>>(
+    @BeforeEach
+    public func setUp(): Unit {
+        baseGraph = DefaultUndirectedWeightedGraph<String, DefaultWeightedEdge<String>>(
             {=> DefaultWeightedEdge<String>()})
         baseGraph.addVertex(v1);
         baseGraph.addVertex(v2);
@@ -32,23 +37,22 @@ public class AsUnmodifiableGraphTest {
     }
 
     //空值测试，仓颉默认不空
-
     @TestCase
     public func testAddEdge(): Unit {
         @ExpectThrows[UnsupportedException](unmodifiableGraph.addEdge(v3, v4))
-        var e34 = DefaultWeightedEdge<String>();
+        let e34 = DefaultWeightedEdge<String>();
         e34.source = v3
         e34.target = v4
         e34.weight = 2.0
-        @ExpectThrows[UnsupportedException](
-            unmodifiableGraph.addEdge(v3, v4, e34);
-        )
+        @ExpectThrows[UnsupportedException](unmodifiableGraph.addEdge(v3, v4, e34))
     }
+
     @TestCase
     public func testAddVertex(): Unit {
         @ExpectThrows[UnsupportedException](unmodifiableGraph.addVertex())
         @ExpectThrows[UnsupportedException](unmodifiableGraph.addVertex("v5"))
     }
+
     @TestCase
     public func testSetEdgeWeight(): Unit {
         @ExpectThrows[UnsupportedException](unmodifiableGraph.setEdgeWeight(v1, v2, 0.0))

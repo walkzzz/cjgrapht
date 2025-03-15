@@ -7,18 +7,19 @@ import std.collection.*
 
 @Test
 public class AsUndirectedGraphTest {
-    private var directed: Graph<String, DefaultEdge<String>>
-    private var loop: ?DefaultEdge<String>
-    private var e12: ?DefaultEdge<String>
-    private var e23: ?DefaultEdge<String>
-    private var e24: ?DefaultEdge<String>
+    private var directed: Graph<String, DefaultEdge<String>> = unsafe { zeroValue<Graph<String, DefaultEdge<String>>>() }
+    private var loop: ?DefaultEdge<String> = unsafe { zeroValue<DefaultEdge<String>>() }
+    private var e12: ?DefaultEdge<String> = unsafe { zeroValue<DefaultEdge<String>>() }
+    private var e23: ?DefaultEdge<String> = unsafe { zeroValue<DefaultEdge<String>>() }
+    private var e24: ?DefaultEdge<String> = unsafe { zeroValue<DefaultEdge<String>>() }
     private var v1: String = "v1";
     private var v2: String = "v2";
     private var v3: String = "v3";
     private var v4: String = "v4";
-    private var undirected: Graph<String, DefaultEdge<String>>
+    private var undirected: Graph<String, DefaultEdge<String>> = unsafe { zeroValue<Graph<String, DefaultEdge<String>>>() }
 
-    public AsUndirectedGraphTest() {
+    @BeforeEach
+    public func setUp() {
         directed = DefaultDirectedGraph<String, DefaultEdge<String>>({=> DefaultEdge<String>()})
         undirected = AsUndirectedGraph<String, DefaultEdge<String>>(directed)
 
@@ -40,13 +41,14 @@ public class AsUndirectedGraphTest {
         } catch (e: Exception) {
         }
 
+        // TODO
         // assertEquals(
         //     "([v1, v2, v3, v4], [{v1,v2}, {v2,v3}, {v2,v4}, {v4,v4}])", undirected.toString());
     }
 
     @TestCase
     public func testAddVertex(): Unit {
-        var v5: String = "v5";
+        let v5: String = "v5";
 
         undirected.addVertex(v5);
         @Expect(undirected.containsVertex(v5))
@@ -134,7 +136,7 @@ public class AsUndirectedGraphTest {
         @Expect(directed.containsVertex(v4),false)
     }
 
-    //TODO
+    // TODO
     // @TestCase
     // public func testToString():Unit
     // {
