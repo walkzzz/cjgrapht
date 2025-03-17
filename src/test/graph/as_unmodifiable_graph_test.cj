@@ -36,26 +36,26 @@ public class AsUnmodifiableGraphTest {
         this.unmodifiableGraph = AsUnmodifiableGraph<String, DefaultWeightedEdge<String>>(this.baseGraph)
     }
 
-    //空值测试，仓颉默认不空
+    // 空值测试，仓颉默认不空
     @TestCase
     public func testAddEdge(): Unit {
-        @ExpectThrows[UnsupportedException](unmodifiableGraph.addEdge(v3, v4))
+        let _ = @ExpectThrows[UnsupportedException](unmodifiableGraph.addEdge(v3, v4))
         let e34 = DefaultWeightedEdge<String>();
         e34.source = v3
         e34.target = v4
         e34.weight = 2.0
-        @ExpectThrows[UnsupportedException](unmodifiableGraph.addEdge(v3, v4, e34))
+        let _ = @ExpectThrows[UnsupportedException](unmodifiableGraph.addEdge(v3, v4, e34))
     }
 
     @TestCase
     public func testAddVertex(): Unit {
-        @ExpectThrows[UnsupportedException](unmodifiableGraph.addVertex())
-        @ExpectThrows[UnsupportedException](unmodifiableGraph.addVertex("v5"))
+        let _ = @ExpectThrows[UnsupportedException](unmodifiableGraph.addVertex())
+        let _ = @ExpectThrows[UnsupportedException](unmodifiableGraph.addVertex("v5"))
     }
 
     @TestCase
     public func testSetEdgeWeight(): Unit {
-        @ExpectThrows[UnsupportedException](unmodifiableGraph.setEdgeWeight(v1, v2, 0.0))
+        let _ = @ExpectThrows[UnsupportedException](unmodifiableGraph.setEdgeWeight(v1, v2, 0.0))
         @Expect(6.0, baseGraph.getEdgeWeight(e12.getOrThrow()))
     }
 }
