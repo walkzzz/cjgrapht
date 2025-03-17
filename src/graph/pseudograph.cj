@@ -4,12 +4,12 @@ public open class Pseudograph<V, E> <: AbstractBaseGraph<V, E> where E <: Equata
     V <: Equatable<V> & ToString & Hashable {
     public Pseudograph(edgeSupplier: () -> E) {
         super(None, edgeSupplier,
-            DefaultGraphType.builder().directed().allowMultipleEdges(true).allowSelfLoops(true).weighted(false).build());
+            DefaultGraphType.builder().undirected().allowMultipleEdges(true).allowSelfLoops(true).weighted(false).build());
     }
 
     public init(vertexSupplier: ?() -> V, edgeSupplier: ?() -> E, weighted: Bool) {
         super(vertexSupplier, edgeSupplier,
-            DefaultGraphType.builder().directed().allowMultipleEdges(true).allowSelfLoops(true).weighted(weighted).build(
+            DefaultGraphType.builder().undirected().allowMultipleEdges(true).allowSelfLoops(true).weighted(weighted).build(
             ));
     }
 
