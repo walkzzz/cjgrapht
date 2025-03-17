@@ -1,8 +1,8 @@
 package cjgrapht.graph
 
-import std.collection.*
-import cjgrapht.util.*
 import bandaid.collection.map.*
+import cjgrapht.util.*
+import std.collection.*
 
 public class WeightedIntrusiveEdgesSpecifics<V, E> <: IntrusiveEdgesSpecifics<V, E> where E <: Equatable<E> & ToString,
     V <: Equatable<V> & ToString {

@@ -1,6 +1,5 @@
 package cjgrapht.graph
 
-import cjgrapht.*
 import std.collection.*
 
 public abstract class AbstractGraph<V, E> <: Graph<V, E> where E <: Equatable<E> & ToString & Hashable,

@@ -1,7 +1,7 @@
 package cjgrapht.graph
 
+import cjgrapht.util.*
 import std.collection.*
-import cjgrapht.*
 
 public interface GraphIterables<V, E> where E <: Equatable<E> & ToString, V <: Equatable<V> & ToString {
     func getGraph(): Graph<V, E>

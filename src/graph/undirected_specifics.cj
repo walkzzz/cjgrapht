@@ -1,7 +1,7 @@
 package cjgrapht.graph
 
-import std.collection.*
 import cjgrapht.util.*
+import std.collection.*
 
 public open class UndirectedSpecifics<V, E> <: Specifics<V, E> where E <: Equatable<E> & ToString & Hashable,
     V <: Equatable<V> & ToString {

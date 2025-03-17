@@ -1,15 +1,16 @@
-package cjgrapht.graph
+package cjgrapht.alg.interfaces
 
+import cjgrapht.graph.*
 import std.collection.*
 
-public class MacthingImpl<V, E> <: Matching<V, E> where E <: Equatable<E> & ToString,
+public class MatchingImpl<V, E> <: Matching<V, E> where E <: Equatable<E> & ToString,
     V <: Equatable<V> & Hashable & ToString {
     private let graph: Graph<V, E>
     private let edges: Set<E>
     private let weight: Float64
     private var matchedVertices: ?Set<V> = None
 
-    public MacthingImpl(graph: Graph<V, E>, edges: Set<E>, weight: Float64) {
+    public MatchingImpl(graph: Graph<V, E>, edges: Set<E>, weight: Float64) {
         this.graph = graph
         this.edges = edges
         this.weight = weight

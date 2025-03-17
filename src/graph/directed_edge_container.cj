@@ -1,7 +1,7 @@
 package cjgrapht.graph
 
-import std.collection.*
 import cjgrapht.util.*
+import std.collection.*
 
 public class DirectedEdgeContainer<V, E> where E <: Equatable<E> {
     var incoming: Set<E>

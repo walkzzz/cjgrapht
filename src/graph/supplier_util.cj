@@ -32,7 +32,7 @@ public class SupplierUtil<T> where T <: Hashable & ToString & Equatable<T> {
         throw Exception("Not implemented yet")
     }
 
-    public static func createLongSupplier(start: Int64): () -> Int64 {
+    public static func createLongSupplier(_: Int64): () -> Int64 {
         // TODO
         throw Exception("Not implemented yet")
     }
@@ -42,7 +42,7 @@ public class SupplierUtil<T> where T <: Hashable & ToString & Equatable<T> {
         throw Exception("Not implemented yet")
     }
 
-    public static func createStringSupplier(start: Int): () -> String {
+    public static func createStringSupplier(_: Int): () -> String {
         // TODO
         throw Exception("Not implemented yet")
     }

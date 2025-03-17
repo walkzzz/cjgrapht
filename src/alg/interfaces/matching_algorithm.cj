@@ -1,4 +1,4 @@
-package cjgrapht.graph
+package cjgrapht.alg.interfaces
 
 public interface MatchingAlgorithm<V, E> where E <: Equatable<E> & ToString & Hashable,
     V <: Equatable<V> & ToString & Hashable {

@@ -1,4 +1,4 @@
-package cjgrapht.graph
+package cjgrapht.util
 
 import std.collection.*
 

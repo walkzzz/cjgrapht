@@ -1,8 +1,8 @@
 package cjgrapht.generate
 
-import std.random.*
-import std.collection.*
 import cjgrapht.graph.*
+import std.collection.*
+import std.random.*
 
 public class GnpRandomGraphGenerator<V, E> <: GraphGenerator<V, E, V> where V <: Equatable<V> & ToString & Hashable,
     E <: Equatable<E> & ToString {
@@ -38,7 +38,7 @@ public class GnpRandomGraphGenerator<V, E> <: GraphGenerator<V, E, V> where V <:
         this.createLoops = createLoops
     }
 
-    public func generateGraph(target: Graph<V, E>, resultMap: ?Map<String, V>): Unit {
+    public func generateGraph(target: Graph<V, E>, _: ?Map<String, V>): Unit {
         if (n == 0) {
             return
         }
@@ -50,7 +50,7 @@ public class GnpRandomGraphGenerator<V, E> <: GraphGenerator<V, E, V> where V <:
         let previousVertexSetSize: Int = target.vertexSet().size
         let vertices: ArrayList<V> = ArrayList<V>(n)
 
-        for (i in 0..n) {
+        for (_ in 0..n) {
             vertices.append(target.addVertex().getOrThrow())
         }
 

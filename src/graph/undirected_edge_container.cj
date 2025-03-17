@@ -1,7 +1,7 @@
 package cjgrapht.graph
 
-import std.collection.*
 import cjgrapht.util.*
+import std.collection.*
 
 public class UndirectedEdgeContainer<V, E> where E <: Equatable<E> {
     var vertexEdges: Set<E>

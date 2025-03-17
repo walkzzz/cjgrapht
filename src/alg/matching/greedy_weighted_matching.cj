@@ -1,5 +1,7 @@
-package cjgrapht.graph
+package cjgrapht.alg.matching
 
+import cjgrapht.alg.interfaces.*
+import cjgrapht.graph.*
 import cjgrapht.util.*
 import std.collection.*
 import std.sort.*
@@ -84,6 +86,6 @@ public class GreedyWeightedMatching<V, E> <: MatchingAlgorithm<V, E> where E <: 
             }
         }
 
-        return MacthingImpl<V, E>(graphUnWarp, matching, machingWeighted)
+        return MatchingImpl<V, E>(graphUnWarp, matching, machingWeighted)
     }
 }

@@ -1,7 +1,7 @@
 package cjgrapht.graph
 
-import std.collection.*
 import bandaid.collection.map.*
+import std.collection.*
 
 public class UniformIntrusiveEdgesSpecifics<V, E> <: BaseIntrusiveEdgesSpecifics<V, E> & IntrusiveEdgesSpecifics<V, E> where E <: Equatable<E> & ToString,
     V <: Equatable<V> & ToString {

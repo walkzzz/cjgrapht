@@ -1,7 +1,6 @@
 package cjgrapht.graph
 
 import std.collection.*
-import cjgrapht.*
 
 public interface GraphSpecificsStrategy<V, E> where E <: Equatable<E> & ToString & Hashable,
     V <: Equatable<V> & ToString {

@@ -1,5 +1,6 @@
-package cjgrapht.graph
+package cjgrapht.alg.interfaces
 
+import cjgrapht.graph.*
 import std.collection.*
 
 public interface Matching<V, E> where E <: Equatable<E> & ToString, V <: Equatable<V> & ToString {

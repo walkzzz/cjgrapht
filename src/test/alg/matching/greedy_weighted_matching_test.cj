@@ -1,7 +1,9 @@
-package cjgrapht.test.graph
+package cjgrapht.test.alg.matching
 
 import std.unittest.*
 import std.unittest.testmacro.*
+import cjgrapht.alg.interfaces.*
+import cjgrapht.alg.matching.*
 import cjgrapht.graph.*
 import std.collection.*
 
