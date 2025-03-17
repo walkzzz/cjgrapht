@@ -36,17 +36,13 @@ public class WeightedGraphTest {
     @TestCase
     public func testInvalidEdgeOnWeightedGraph(): Unit {
         let g: WeightedPseudograph<Int64, String> = WeightedPseudograph<Int64, String>({=> String()})
-        @ExpectThrows(
-            g.getEdgeWeight("1-2");
-        )
+        let _ = @ExpectThrows(g.getEdgeWeight("1-2"))
     }
 
     @TestCase
     public func testInvalidEdgeOnWeightedGraphSet(): Unit {
         let g: WeightedPseudograph<Int64, String> = WeightedPseudograph<Int64, String>({=> String()})
-        @ExpectThrows(
-            g.setEdgeWeight("1-2", 2.0);
-        )
+        let _ = @ExpectThrows(g.setEdgeWeight("1-2", 2.0))
     }
 
     //这个原代码没做测试
@@ -54,7 +50,7 @@ public class WeightedGraphTest {
         let g: WeightedPseudograph<Int64, String> = WeightedPseudograph<Int64, String>({=> String()})
         @Expect(1.0, g.getEdgeWeight("1-2"))
     }
-    
+
     @TestCase
     public func testDefaultEdgeOnWeightedGraphs(): Unit {
         let g: WeightedPseudograph<Int64, DefaultEdge<String>> = WeightedPseudograph<Int64, DefaultEdge<String>>(
