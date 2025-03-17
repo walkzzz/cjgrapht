@@ -1,5 +1,5 @@
 <div align="center">
-<img alt="" src="https://raw.gitcode.com/Cangjie-SIG/cjgrapht/attachment/uploads/58589f73-2053-47cf-8b99-3de9b57ace5e/megaproject.png" />
+<img alt="" src="https://raw.gitcode.com/Cangjie-SIG/cjgrapht/attachment/uploads/424beb90-5f39-43e0-b1fe-dd9ce14207c7/megaproject.png" />
 <h1>cjgrapht</h1>
 </div>
 
