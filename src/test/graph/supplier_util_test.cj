@@ -1,9 +1,10 @@
 package cjgrapht.test.graph
 
-import std.unittest.*
-import std.unittest.testmacro.*
 import cjgrapht.graph.*
 import std.collection.*
+import std.unittest.*
+import std.unittest.testmacro.*
+
 
 @Test
 public class SupplierUtilTest {
