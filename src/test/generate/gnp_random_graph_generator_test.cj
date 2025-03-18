@@ -1,9 +1,9 @@
 package cjgrapht.test.generate
 
-import std.unittest.*
-import std.unittest.testmacro.*
 import cjgrapht.generate.*
 import cjgrapht.graph.*
+import std.unittest.*
+import std.unittest.testmacro.*
 
 @Test
 public class GnpRandomGraphGeneratorTest {
