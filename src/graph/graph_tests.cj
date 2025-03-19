@@ -1,25 +1,29 @@
 package cjgrapht.graph
 
-import std.collection.*
-import std.collection.concurrent.*
 import cjgrapht.*
 import cjgrapht.util.*
+import std.collection.*
+import std.collection.concurrent.*
 import std.math.*
 
 public abstract class GraphTests<V, E> where E <: Equatable<E> & ToString, V <: Equatable<V> & ToString & Hashable {
     private static const GRAPH_MUST_BE_DIRECTED_OR_UNDIRECTED = "Graph must be directed or undirected"
+    private static const GRAPH_MUST_BE_UNDIRECTED = "Graph must be undirected"
+
     public static func isEmpty(graph: Graph<V, E>): Bool {
         return graph.edgeSet().isEmpty()
     }
 
     public static func isSimple(graph: Graph<V, E>): Bool {
         let graphType: GraphType = graph.getType();
+
         if (graphType.isSimple()) {
             return true
         }
 
         for (v in graph.vertexSet()) {
             let neighbors = HashSet<V>()
+
             for (e in graph.outgoingEdgesOf(v)) {
                 let u = Graphs.getOppositeVertex(graph, e, v);
                 if (u == v || !neighbors.put(u)) {
@@ -53,6 +57,7 @@ public abstract class GraphTests<V, E> where E <: Equatable<E> & ToString, V <: 
         // 未检测到类型则开始遍历
         for (v in graph.vertexSet()) {
             let neighbors = HashSet<V>()
+
             for (e in graph.outgoingEdgesOf(v)) {
                 let u = Graphs.getOppositeVertex(graph, e, v);
                 if (!neighbors.put(u)) {
@@ -88,5 +93,150 @@ public abstract class GraphTests<V, E> where E <: Equatable<E> & ToString, V <: 
         return graph.edgeSet().size == allEdges && isSimple(graph)
     }
 
-    // TODO 函数：requireUndirected、requireWeighted
+    private static func reachableWithDegree(graph: Graph<V, E>, startVertex: V, degree: Int): HashSet<V> {
+        let visited = HashSet<V>()
+        let reachable = HashSet<V>()
+        let queue = ArrayList<V>()
+        queue.append(startVertex)
+
+        while (queue.size != 0) {
+            let current = queue[0]
+            queue.remove(0)
+            visited.put(current)
+
+            for (e in graph.edgesOf(current)) {
+                let opposite = Graphs.getOppositeVertex(graph, e, current)
+                if (visited.contains(opposite)) {
+                    continue
+                }
+
+                if (graph.degreeOf(opposite) == degree) {
+                    reachable.put(opposite)
+                } else {
+                    queue.append(opposite)
+                }
+            }
+        }
+        return reachable
+    }
+
+    public static func isK33Subdivision(graph: Graph<V, E>): Bool {
+        let degree3 = ArrayList<V>()
+
+        // collect all vertices with degree 3
+        for (vertex in graph.vertexSet()) {
+            let degree = graph.degreeOf(vertex);
+
+            if (degree == 3) {
+                degree3.append(vertex);
+            } else if (degree != 2) {
+                return false;
+            }
+        }
+        if (degree3.size != 6) {
+            return false;
+        }
+
+        let vertex = degree3.remove(degree3.size - 1);
+        let reachable = reachableWithDegree(graph, vertex, 3);
+        if (reachable.size != 3) {
+            return false;
+        }
+
+        let degree = ArrayList<V>()
+        for (v in degree3) {
+            if (!reachable.contains(v)) {
+                degree.append(v)
+            }
+        }
+
+        let v = degree[0]
+        let v1 = degree[1]
+        return reachable == reachableWithDegree(graph, v, 3) && reachable == reachableWithDegree(graph, v1, 3);
+    }
+
+    public static func isK5Subdivision(graph: Graph<V, E>): Bool {
+        let degree5 = ArrayList<V>()
+        // collect all vertices with degree 3
+
+        for (vertex in graph.vertexSet()) {
+            let degree = graph.degreeOf(vertex);
+
+            if (degree == 4) {
+                degree5.append(vertex);
+            } else if (degree != 2) {
+                return false;
+            }
+        }
+
+        if (degree5.size != 5) {
+            return false;
+        }
+
+        for (vertex in degree5) {
+            let reachable = reachableWithDegree(graph, vertex, 4)
+
+            for (v in reachable) {
+                if (!degree5.contains(v)) {
+                    return false
+                }
+            }
+
+            if (reachable.size != 4 || reachable.contains(vertex)) {
+                return false
+            }
+        }
+        return true
+    }
+
+    public static func isKuratowskiSubdivision(graph: Graph<V, E>): Bool {
+        return isK33Subdivision(graph) || isK5Subdivision(graph)
+    }
+
+    public static func hasOreProperty(graph: Graph<V, E>): Bool {
+        requireUndirected(graph)
+        let n = graph.vertexSet().size
+
+        if (!graph.getType().isSimple() || n < 3) {
+            return false
+        }
+
+        let vertexList = ArrayList<V>(graph.vertexSet())
+        for (i in 0..(graph.vertexSet().size - 1)) {
+            for (j in 1..(graph.vertexSet().size - 1)) {
+                let v = vertexList[i]
+                let w = vertexList[j]
+
+                if (v != w && !graph.containsEdge(v, w) && graph.degreeOf(v) + graph.degreeOf(w) < n) {
+                    return false
+                }
+            }
+        }
+
+        return true
+    }
+
+    public static func requireUndirected(graph: Graph<V, E>, message: String): Graph<V, E> {
+        if (!graph.getType().isUndirected()) {
+            throw IllegalArgumentException(message)
+        }
+        return graph
+    }
+
+    public static func requireUndirected(graph: Graph<V, E>): Graph<V, E> {
+        return requireUndirected(graph, GRAPH_MUST_BE_UNDIRECTED)
+    }
+
+    public static func requireDirectedOrUndirected(graph: Graph<V, E>, message: String): Graph<V, E> {
+        if (!graph.getType().isUndirected() && !graph.getType().isDirected()) {
+            throw IllegalArgumentException(message)
+        }
+        return graph
+    }
+
+    public static func requireDirectedOrUndirected(graph: Graph<V, E>): Graph<V, E> {
+        return requireDirectedOrUndirected(graph, GRAPH_MUST_BE_DIRECTED_OR_UNDIRECTED)
+    }
+
+    // TODO 函数：requireWeighted、以及GraphListener、其他图生成器相关方法等
 }
