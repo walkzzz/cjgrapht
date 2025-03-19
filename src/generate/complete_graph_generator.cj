@@ -19,12 +19,7 @@ public class CompleteGraphGenerator<V, E> <: GraphGenerator<V, E, V> where V <: 
     }
 
     public func generateGraph(target: Graph<V, E>, _: ?Map<String, V>): Unit {
-
-        // TODO: 在GraphTests实现后替换这里的代码
-        // GraphTests.requireDirectedOrUndirected(target)
-        if (!target.getType().isDirected() && !target.getType().isUndirected()) {
-            throw IllegalArgumentException("Graph must be directed or undirected")
-        }
+        GraphTests.requireDirectedOrUndirected(target)
 
         let isDirected: Bool = target.getType().isDirected()
 
@@ -36,8 +31,8 @@ public class CompleteGraphGenerator<V, E> <: GraphGenerator<V, E, V> where V <: 
 
         for (i in 0..nodes.size) {
             for (j in i + 1..nodes.size) {
-                let v: V = nodes.get(i).getOrThrow()
-                let u: V = nodes.get(j).getOrThrow()
+                let v: V = nodes[i]
+                let u: V = nodes[j]
                 target.addEdge(v, u)
                 if (isDirected) {
                     target.addEdge(u, v)

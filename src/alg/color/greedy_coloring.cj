@@ -31,7 +31,7 @@ public open class GreedyColoring<V, E> <: VertexColoringAlgorithm<V> where V <: 
                     throw IllegalArgumentException(SELF_LOOPS_NOT_ALLOWED)
                 }
                 if (colors.contains(u)) {
-                    used.put(colors.get(u).getOrThrow())
+                    used.put(colors[u])
                 }
             }
 
@@ -41,7 +41,7 @@ public open class GreedyColoring<V, E> <: VertexColoringAlgorithm<V> where V <: 
             }
             used.clear()
 
-            colors.put(v, candidate)
+            colors[v] = candidate
             maxColor = max(maxColor, candidate)
         }
 

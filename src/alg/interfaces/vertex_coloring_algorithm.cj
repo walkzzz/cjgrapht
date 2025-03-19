@@ -42,8 +42,8 @@ public class ColoringImpl<V> <: Coloring<V> where V <: Equatable<V> & Hashable &
                     item =>
                     let v: V = item[0]
                     let color: Int = item[1]
-                    let g: ?Set<V> = computeIfAbsent<Int, Set<V>>(groups, color, {_ => HashSet<V>()})
-                    g.getOrThrow().put(v)
+                    let g: Set<V> = computeIfAbsent<Int, Set<V>>(groups, color, {_ => HashSet<V>()})
+                    g.put(v)
                 }
             )
 

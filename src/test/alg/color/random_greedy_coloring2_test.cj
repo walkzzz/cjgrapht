@@ -41,17 +41,17 @@ public class RandomGreedyColoring2Test {
         let colors: Map<Int, Int> = coloring.getColors()
 
         for (v in g.vertexSet()) {
-            let c = colors.get(v)
-            @Expect(c.isSome())
-            @Expect(c.getOrThrow() >= 0)
-            @Expect(c.getOrThrow() < n)
+            @Expect(colors.contains(v))
+            let c = colors[v]
+            @Expect(c >= 0)
+            @Expect(c < n)
         }
 
         g
             .edgeSet()
             .iterator()
             .forEach({
-                e => @Expect(colors.get(g.getEdgeSource(e)) != colors.get(g.getEdgeTarget(e)))
+                e => @Expect(colors[g.getEdgeSource(e)] != colors[g.getEdgeTarget(e)])
             })
     }
 
@@ -81,8 +81,8 @@ public class RandomGreedyColoring2Test {
                 let colors: Map<Int, Int> = coloring.getColors()
 
                 for (v in g.vertexSet()) {
-                    @Expect(colors.get(v).isSome())
-                    let c: Int = colors.get(v).getOrThrow()
+                    @Expect(colors.contains(v))
+                    let c: Int = colors[v]
                     @Expect(c >= 0)
                     @Expect(c < n)
                 }
@@ -91,7 +91,7 @@ public class RandomGreedyColoring2Test {
                     .edgeSet()
                     .iterator()
                     .forEach({
-                        e => @Expect(colors.get(g.getEdgeSource(e)) != colors.get(g.getEdgeTarget(e)))
+                        e => @Expect(colors[g.getEdgeSource(e)] != colors[g.getEdgeTarget(e)])
                     })
             }
         }

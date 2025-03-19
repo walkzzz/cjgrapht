@@ -68,22 +68,16 @@ public class GnpRandomGraphGenerator<V, E> <: GraphGenerator<V, E, V> where V <:
                     }
                 }
 
-                var s: ?V = None
-                var t: ?V = None
+                let s: V = vertices[i]
+                let t: V = vertices[j]
 
                 if (rng.nextFloat64() < p) {
-                    s = vertices.get(i)
-                    t = vertices.get(j)
-                    target.addEdge(s.getOrThrow(), t.getOrThrow())
+                    target.addEdge(s, t)
                 }
 
                 if (isDirected) {
                     if (rng.nextFloat64() < p) {
-                        if (s.isNone()) {
-                            s = vertices.get(i)
-                            t = vertices.get(j)
-                        }
-                        target.addEdge(t.getOrThrow(), s.getOrThrow())
+                        target.addEdge(t, s)
                     }
                 }
             }
