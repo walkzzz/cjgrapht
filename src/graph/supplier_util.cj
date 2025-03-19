@@ -1,11 +1,11 @@
 package cjgrapht.graph
 
 public class SupplierUtil<T> where T <: Hashable & ToString & Equatable<T> {
-    public static let DEFAULT_EDGE_SUPPLIER: ?() -> DefaultEdge<T> = {=> DefaultEdge<T>()}
+    public static let DEFAULT_EDGE_SUPPLIER: () -> DefaultEdge<T> = {=> DefaultEdge<T>()}
 
     // TODO: DEFAULT_WEIGHTED_EDGE_SUPPLIER, OBJECT_SUPPLIER, createSupplier(), getThrowingSupplier(), ConstructorSupplier<T>
 
-    public static func createDefaultEdgeSupplier(): ?() -> DefaultEdge<T> {
+    public static func createDefaultEdgeSupplier(): () -> DefaultEdge<T> {
         return DEFAULT_EDGE_SUPPLIER
     }
 
@@ -22,7 +22,7 @@ public class SupplierUtil<T> where T <: Hashable & ToString & Equatable<T> {
         }
     }
 
-    public static func createDefaultWeightedEdgeSupplier(): ?() -> DefaultWeightedEdge<T> {
+    public static func createDefaultWeightedEdgeSupplier(): () -> DefaultWeightedEdge<T> {
         // TODO
         throw Exception("Not implemented yet")
     }

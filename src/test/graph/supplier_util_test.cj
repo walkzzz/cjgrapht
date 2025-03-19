@@ -12,7 +12,7 @@ public class SupplierUtilTest {
 
     @TestCase
     public func testDEFAULT_EDGE_SUPPLIER(): Unit {
-        let supplier: () -> DefaultEdge<String> = SupplierUtil<String>.DEFAULT_EDGE_SUPPLIER.getOrThrow()
+        let supplier: () -> DefaultEdge<String> = SupplierUtil<String>.DEFAULT_EDGE_SUPPLIER
 
         let suppliedValues: Set<DefaultEdge<String>> = HashSet<DefaultEdge<String>>()
         while (suppliedValues.size < TESTED_SUPPLIED_VALUES) {
@@ -24,7 +24,7 @@ public class SupplierUtilTest {
 
     @TestCase
     public func testCreateDefaultEdgeSupplier(): Unit {
-        let supplier: () -> DefaultEdge<String> = SupplierUtil<String>.createDefaultEdgeSupplier().getOrThrow()
+        let supplier: () -> DefaultEdge<String> = SupplierUtil<String>.createDefaultEdgeSupplier()
 
         let suppliedValues: Set<DefaultEdge<String>> = HashSet<DefaultEdge<String>>()
         while (suppliedValues.size < TESTED_SUPPLIED_VALUES) {
