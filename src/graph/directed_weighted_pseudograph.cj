@@ -9,4 +9,7 @@ public class DirectedWeightedPseudograph<V, E> <: DirectedPseudograph<V, E> wher
     public init(vertexSupplier: () -> V, edgeSupplier: () -> E) {
         super(vertexSupplier, edgeSupplier, true);
     }
+
+    // TODO: 需要增加DirectedWeightedPseudograph类中暂未实现的内容
+    // TODO: 需要用到org.jgrapht.util包中的SupplierUtil类
 }

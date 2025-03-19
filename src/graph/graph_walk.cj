@@ -37,6 +37,12 @@ public class GraphWalk<V, E> <: GraphPath<V, E> & Equatable<GraphWalk<V, E>> whe
             throw IllegalArgumentException("Vertex list and edge list cannot both be null!");
         }
 
+        if (!startVertex.isNone() && !endVertex.isNone() && vertexList.isSome() && edgeList.isSome() && vertexList.getOrThrow().size==0 && edgeList.getOrThrow().size==0) {
+            throw IllegalArgumentException(
+                "VertexList and edgeList cannot both be empty"
+            );
+        }
+
         if (startVertex.isSome() && vertexList.isSome() && edgeList.isSome() && (edgeList.getOrThrow().size + 1) != (vertexList.
             getOrThrow().size)) {
             throw IllegalArgumentException(
@@ -386,6 +392,9 @@ public class GraphWalk<V, E> <: GraphPath<V, E> & Equatable<GraphWalk<V, E>> whe
     }
 
     public static func singletonWalk(graph: Graph<V, E>, v: V, weight: Float64): GraphWalk<V, E> {
-        return GraphWalk<V, E>(graph, v, v, ArrayList<V>(1), ArrayList<E>(), weight);
+        // TODO 这里做了一点修改，之前写的可能存在笔误
+        return GraphWalk<V, E>(graph, v, v, ArrayList<V>([v]), ArrayList<E>(), weight);
+        // 之前的原版代码如下
+        // return GraphWalk<V, E>(graph, v, v, ArrayList<V>(1), ArrayList<E>(), weight);
     }
 }
