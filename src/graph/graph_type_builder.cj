@@ -71,7 +71,7 @@ public class GraphTypeBuilder<V, E> where V <: Equatable<V> & ToString & Hashabl
         return this
     }
 
-    public func varertexSupplier(vertexSupplier: ?() -> V): GraphTypeBuilder<V, E> {
+    public func vertexSupplier(vertexSupplier: ?() -> V): GraphTypeBuilder<V, E> {
         let newBuilder = this
         newBuilder._vertexSupplier = vertexSupplier
         return newBuilder
