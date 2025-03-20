@@ -105,6 +105,15 @@ public class Graphs<V, E> where E <: Equatable<E> & ToString, V <: Equatable<V> 
         return neighbors;
     }
 
+    public static func successorListOf(g: Graph<V, E>, vertex: V): ArrayList<V> {
+        var successors = ArrayList<V>();
+
+        for (e in g.iterables().outgoingEdgesOf(vertex)) {
+            successors.append(getOppositeVertex(g, e, vertex));
+        }
+
+        return successors;
+    }
     public static func testIncidence(g: Graph<V, E>, e: E, v: V): Bool {
         return (g.getEdgeSource(e) == v) || (g.getEdgeTarget(e) == v);
     }
