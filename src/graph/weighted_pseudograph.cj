@@ -6,7 +6,7 @@ public class WeightedPseudograph<V, E> <: Pseudograph<V, E> where E <: Equatable
         super(None, edgeSupplier, true);
     }
 
-    public init(vertexSupplier: () -> V, edgeSupplier: () -> E) {
+    public init(vertexSupplier: ?() -> V, edgeSupplier: ?() -> E) {
         super(vertexSupplier, edgeSupplier, true);
     }
 }
