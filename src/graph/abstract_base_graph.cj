@@ -6,7 +6,6 @@ import std.collection.*
 public abstract class AbstractBaseGraph<V, E> <: AbstractGraph<V, E> & Graph<V, E> where E <: Equatable<E> & ToString & Hashable,
     V <: Equatable<V> & ToString & Hashable {
     private static const LOOPS_NOT_ALLOWED = "loops not allowed";
-    private static const GRAPH_SPECIFICS_MUST_NOT_BE_NULL: String = "Graph specifics must not be null";
     private static const INVALID_VERTEX_SUPPLIER_DOES_NOT_RETURN_UNIQUE_VERTICES_ON_EACH_CALL = "Invalid vertex supplier (does not return unique vertices on each call).";
     private static const MIXED_GRAPH_NOT_SUPPORTED = "Mixed graph not supported";
     private static const GRAPH_SPECIFICS_STRATEGY_REQUIRED = "Graph specifics strategy required";
