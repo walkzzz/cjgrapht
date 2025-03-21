@@ -10,7 +10,7 @@ public class GraphTestsTest {
     private let v1: String = "v1"
     private let v2: String = "v2"
     private let v3: String = "v3"
-    private static const GRAPH_MUST_BE_WEIGHTED = "Graph must be weighted"
+
     @TestCase
     public func testIsEmpty(): Unit {
         let g: Graph<String, DefaultEdge<String>> = DefaultDirectedGraph<String, DefaultEdge<String>>(
@@ -23,7 +23,7 @@ public class GraphTestsTest {
 
         let e: ?DefaultEdge<String> = g.addEdge(v1, v2)
         @Expect(!GraphTests.isEmpty(g))
-        
+
         g.removeEdge(e.getOrThrow())
         @Expect(GraphTests.isEmpty(g))
     }
@@ -348,14 +348,14 @@ public class GraphTestsTest {
     @TestCase
     public func failHasOreProperty(): Unit {
         let graph: Graph<Int, DefaultEdge<Int>> = DefaultUndirectedGraph<Int, DefaultEdge<Int>>({=> DefaultEdge<Int>()})
-        
+
         Graphs.addAllVertices(graph, ArrayList<Int64>([1, 2, 3, 4]));
         graph.addEdge(1, 2)
-        
+
         @Expect(!GraphTests.hasOreProperty(graph))
 
         let graph1: Graph<Int, DefaultEdge<Int>> = Pseudograph<Int, DefaultEdge<Int>>({=> DefaultEdge<Int>()})
-        
+
         Graphs.addAllVertices(graph1, ArrayList<Int64>([1, 2, 3, 4]));
         graph.addEdge(1, 1)
         graph.addEdge(1, 2)
@@ -363,14 +363,14 @@ public class GraphTestsTest {
         graph.addEdge(1, 4)
         graph.addEdge(2, 3)
         graph.addEdge(2, 4)
-        
+
         @Expect(!GraphTests.hasOreProperty(graph))
     }
 
     @TestCase
     public func testHasOreProperty(): Unit {
         let graph: SimpleGraph<Int, DefaultEdge<Int>> = SimpleGraph<Int, DefaultEdge<Int>>({=> DefaultEdge<Int>()})
-        
+
         Graphs.addAllVertices(graph, ArrayList<Int64>([1, 2, 3, 4]));
         graph.addEdge(1, 2)
         graph.addEdge(1, 3)
@@ -379,6 +379,61 @@ public class GraphTestsTest {
         graph.addEdge(2, 4)
 
         @Expect(GraphTests.hasOreProperty(graph))
+    }
+
+    @TestCase
+    public func failRequireDirected1(): Unit {
+        // 无向图抛出异常（传入message）
+        let g1: Graph<String, DefaultEdge<String>> = Pseudograph<String, DefaultEdge<String>>(
+            {=> DefaultEdge<String>()})
+
+        let _ = @ExpectThrows(GraphTests.requireDirected(g1, "GRAPH_MUST_BE_DIRECTED"))
+    }
+
+    @TestCase
+    public func failRequireDirected2(): Unit {
+        // 无向图抛出异常（不传入message）
+        let g2: Graph<String, DefaultEdge<String>> = Pseudograph<String, DefaultEdge<String>>(
+            {=> DefaultEdge<String>()})
+
+        let _ = @ExpectThrows(GraphTests.requireDirected(g2))
+    }
+
+    @TestCase
+    public func testRequireDirected1(): Unit {
+        // 判断返回的有向图是否与原来的图地址一致：改变原来的图，查看此改变是否传递到返回的图上
+        // 传入message判断
+        let g3: Graph<Int, DefaultEdge<Int>> = DirectedPseudograph<Int, DefaultEdge<Int>>({=> DefaultEdge<Int>()})
+
+        Graphs.addEdgeWithVertices(g3, 1, 2)
+        Graphs.addEdgeWithVertices(g3, 1, 1)
+        Graphs.addEdgeWithVertices(g3, 2, 3)
+
+        let graph = GraphTests.requireDirected(g3, "GRAPH_MUST_BE_DIRECTED")
+        @Expect(graph.edgeSet().size == 3)
+        @Expect(graph.vertexSet().size == 3)
+
+        Graphs.addEdgeWithVertices(g3, 1, 4)
+        @Expect(graph.edgeSet().size == 4)
+        @Expect(graph.vertexSet().size == 4)
+    }
+
+    @TestCase
+    public func testRequireDirected2(): Unit {
+        // 不传入message判断
+        let g4: Graph<Int, DefaultEdge<Int>> = DirectedPseudograph<Int, DefaultEdge<Int>>({=> DefaultEdge<Int>()})
+
+        Graphs.addEdgeWithVertices(g4, 1, 2)
+        Graphs.addEdgeWithVertices(g4, 1, 1)
+        Graphs.addEdgeWithVertices(g4, 2, 3)
+
+        let graph = GraphTests.requireDirected(g4)
+        @Expect(graph.edgeSet().size == 3)
+        @Expect(graph.vertexSet().size == 3)
+
+        Graphs.addEdgeWithVertices(g4, 1, 4)
+        @Expect(graph.edgeSet().size == 4)
+        @Expect(graph.vertexSet().size == 4)
     }
 
     @TestCase
@@ -425,7 +480,7 @@ public class GraphTestsTest {
         Graphs.addEdgeWithVertices(g4, 1, 1)
         Graphs.addEdgeWithVertices(g4, 2, 3)
 
-        let graph = GraphTests.requireUndirected(g4, "Undirected")
+        let graph = GraphTests.requireUndirected(g4)
         @Expect(graph.edgeSet().size == 3)
         @Expect(graph.vertexSet().size == 3)
 
@@ -511,20 +566,21 @@ public class GraphTestsTest {
     public func testRequireWeighted(): Unit {
         // 判断返回的图是否与原来的图地址一致：改变原来的图，查看此改变是否传递到返回的图上
         // 权重图返回其本身
-        let g: Graph<String, DefaultWeightedEdge<String>> = DefaultUndirectedWeightedGraph<String, DefaultWeightedEdge<String>>({=> DefaultWeightedEdge<String>()})
-        
+        let g: Graph<String, DefaultWeightedEdge<String>> = DefaultUndirectedWeightedGraph<String, DefaultWeightedEdge<String>>(
+            {=> DefaultWeightedEdge<String>()})
+
         g.addVertex(v1)
         g.addVertex(v2)
 
-        g.addEdge(v1,v2)
+        g.addEdge(v1, v2)
 
-        let graph = GraphTests.requireDirectedOrUndirected(g, "RequireDirectedOrUndirected")
+        let graph = GraphTests.requireWeighted(g)
         @Expect(graph.edgeSet().size == 1)
         @Expect(graph.vertexSet().size == 2)
 
         g.addVertex(v3)
 
-        g.addEdge(v1,v3)
+        g.addEdge(v1, v3)
         @Expect(graph.edgeSet().size == 2)
         @Expect(graph.vertexSet().size == 3)
     }
