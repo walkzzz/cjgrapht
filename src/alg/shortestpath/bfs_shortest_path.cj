@@ -17,23 +17,20 @@ public class BFSShortestPath<V, E> <: BaseShortestPathAlgorithm<V, E> where E <:
 
         // 初始化，起点到自己的距离为零
         let distanceAndPredecessorMap: Map<V, (Float64, ?E)> = HashMap<V, (Float64, ?E)>();
-        distanceAndPredecessorMap.put(source, (0.0, None));
+        distanceAndPredecessorMap[source] = (0.0, None)
 
         let queue = ArrayList<V>();
         queue.append(source);
 
         while (!queue.isEmpty()) {
-            let v = queue.get(0);
+            let v = queue[0];
             queue.remove(0);
-
-            if (!v.isNone()) {
-                for (e in graph.outgoingEdgesOf(v.getOrThrow())) {
-                    let u = Graphs.getOppositeVertex(graph, e, v.getOrThrow());
-                    if (!distanceAndPredecessorMap.contains(u)) {
-                        queue.append(u);
-                        let newDist = 1.0 + distanceAndPredecessorMap.get(v.getOrThrow()).getOrThrow()[0];
-                        distanceAndPredecessorMap.put(u, (newDist, e));
-                    }
+            for (e in graph.outgoingEdgesOf(v)) {
+                let u = Graphs.getOppositeVertex(graph, e, v);
+                if (!distanceAndPredecessorMap.contains(u)) {
+                    queue.append(u);
+                    let newDist = 1.0 + distanceAndPredecessorMap[v][0];
+                    distanceAndPredecessorMap[u] = (newDist, e)
                 }
             }
         }

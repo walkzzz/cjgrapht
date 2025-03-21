@@ -392,9 +392,6 @@ public class GraphWalk<V, E> <: GraphPath<V, E> & Equatable<GraphWalk<V, E>> whe
     }
 
     public static func singletonWalk(graph: Graph<V, E>, v: V, weight: Float64): GraphWalk<V, E> {
-        // TODO 这里做了一点修改，之前写的可能存在笔误
         return GraphWalk<V, E>(graph, v, v, ArrayList<V>([v]), ArrayList<E>(), weight);
-        // 之前的原版代码如下
-        // return GraphWalk<V, E>(graph, v, v, ArrayList<V>(1), ArrayList<E>(), weight);
     }
 }

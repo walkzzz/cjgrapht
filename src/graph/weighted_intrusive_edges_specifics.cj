@@ -63,7 +63,6 @@ public class WeightedIntrusiveEdgesSpecifics<V, E> <: IntrusiveEdgesSpecifics<V,
         ie.getOrThrow().weight = weight
     }
 
-    // TODO: 根据jgrapht的代码修改了add函数，补上了类型判断和对addIntrusiveEdge函数的调用
     public func add(e: E, sourceVertex: V, targetVertex: V): Bool {
         if (e is IntrusiveWeightedEdge<V>) {
             let e_iw = e as IntrusiveWeightedEdge<V>
