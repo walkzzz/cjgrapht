@@ -10,7 +10,7 @@ public class GraphTestsTest {
     private let v1: String = "v1"
     private let v2: String = "v2"
     private let v3: String = "v3"
-
+    private static const GRAPH_MUST_BE_WEIGHTED = "Graph must be weighted"
     @TestCase
     public func testIsEmpty(): Unit {
         let g: Graph<String, DefaultEdge<String>> = DefaultDirectedGraph<String, DefaultEdge<String>>(
@@ -20,8 +20,10 @@ public class GraphTestsTest {
         @Expect(GraphTests.isEmpty(g))
         g.addVertex(v2)
         @Expect(GraphTests.isEmpty(g))
+
         let e: ?DefaultEdge<String> = g.addEdge(v1, v2)
         @Expect(!GraphTests.isEmpty(g))
+        
         g.removeEdge(e.getOrThrow())
         @Expect(GraphTests.isEmpty(g))
     }
@@ -44,6 +46,7 @@ public class GraphTestsTest {
         g3.addEdge(v2, v1)
         g3.addEdge(v1, v2)
         @Expect(GraphTests.isSimple(g3))
+
         let g3e11: ?DefaultEdge<String> = g3.addEdge(v1, v1)
         @Expect(!GraphTests.isSimple(g3))
         g3.removeEdge(g3e11.getOrThrow())
@@ -55,6 +58,7 @@ public class GraphTestsTest {
             {=> DefaultEdge<String>()})
         Graphs.addAllVertices(g4, ArrayList<String>(v1, v2))
         @Expect(GraphTests.isSimple(g4))
+
         let g4e12: ?DefaultEdge<String> = g4.addEdge(v1, v2)
         g4.addEdge(v2, v1)
         @Expect(!GraphTests.isSimple(g4))
@@ -77,6 +81,7 @@ public class GraphTestsTest {
         let g3: Graph<String, DefaultEdge<String>> = DirectedPseudograph<String, DefaultEdge<String>>(
             {=> DefaultEdge<String>()})
         @Expect(!GraphTests.hasSelfLoops(g3))
+
         Graphs.addAllVertices(g3, ArrayList(v1, v2))
         g3.addEdge(v1, v2)
         g3.addEdge(v2, v1)
@@ -88,6 +93,7 @@ public class GraphTestsTest {
             {=> DefaultEdge<String>()})
         Graphs.addAllVertices(g4, ArrayList<String>(v1, v2))
         @Expect(!GraphTests.hasSelfLoops(g4))
+
         let g4e12: ?DefaultEdge<String> = g4.addEdge(v1, v2)
         g4.addEdge(v2, v1)
         @Expect(!GraphTests.hasSelfLoops(g4))
@@ -110,11 +116,13 @@ public class GraphTestsTest {
         let g3: Graph<String, DefaultEdge<String>> = DirectedPseudograph<String, DefaultEdge<String>>(
             {=> DefaultEdge<String>()})
         @Expect(!GraphTests.hasMultipleEdges(g3))
+
         Graphs.addAllVertices(g3, ArrayList(v1, v2))
         g3.addEdge(v1, v2)
         g3.addEdge(v2, v1)
         g3.addEdge(v1, v1)
         @Expect(!GraphTests.hasMultipleEdges(g3))
+
         g3.addEdge(v2, v2)
         @Expect(!GraphTests.hasMultipleEdges(g3))
         g3.addEdge(v2, v1)
@@ -126,6 +134,7 @@ public class GraphTestsTest {
         g4.addEdge(v2, v1)
         g4.addEdge(v1, v1)
         @Expect(!GraphTests.hasMultipleEdges(g4))
+
         g4.addEdge(v2, v1)
         @Expect(GraphTests.hasMultipleEdges(g4))
 
@@ -135,6 +144,7 @@ public class GraphTestsTest {
         g5.addEdge(v2, v1)
         g5.addEdge(v1, v1)
         @Expect(!GraphTests.hasMultipleEdges(g5))
+
         g5.addEdge(v1, v1)
         @Expect(GraphTests.hasMultipleEdges(g5))
     }
@@ -172,6 +182,7 @@ public class GraphTestsTest {
         @Expect(GraphTests.isComplete(g1))
         g1.addVertex(v2)
         @Expect(!GraphTests.isComplete(g1))
+
         g1.addEdge(v1, v1)
         g1.addEdge(v2, v2)
         @Expect(!GraphTests.isComplete(g1))
@@ -182,6 +193,7 @@ public class GraphTestsTest {
         @Expect(GraphTests.isComplete(g2))
         Graphs.addAllVertices(g2, ArrayList(v1, v2, v3))
         @Expect(!GraphTests.isComplete(g2))
+
         g2.addEdge(v1, v2)
         g2.addEdge(v1, v3)
         g2.addEdge(v2, v3)
@@ -336,11 +348,14 @@ public class GraphTestsTest {
     @TestCase
     public func failHasOreProperty(): Unit {
         let graph: Graph<Int, DefaultEdge<Int>> = DefaultUndirectedGraph<Int, DefaultEdge<Int>>({=> DefaultEdge<Int>()})
+        
         Graphs.addAllVertices(graph, ArrayList<Int64>([1, 2, 3, 4]));
         graph.addEdge(1, 2)
+        
         @Expect(!GraphTests.hasOreProperty(graph))
 
         let graph1: Graph<Int, DefaultEdge<Int>> = Pseudograph<Int, DefaultEdge<Int>>({=> DefaultEdge<Int>()})
+        
         Graphs.addAllVertices(graph1, ArrayList<Int64>([1, 2, 3, 4]));
         graph.addEdge(1, 1)
         graph.addEdge(1, 2)
@@ -348,12 +363,14 @@ public class GraphTestsTest {
         graph.addEdge(1, 4)
         graph.addEdge(2, 3)
         graph.addEdge(2, 4)
+        
         @Expect(!GraphTests.hasOreProperty(graph))
     }
 
     @TestCase
     public func testHasOreProperty(): Unit {
         let graph: SimpleGraph<Int, DefaultEdge<Int>> = SimpleGraph<Int, DefaultEdge<Int>>({=> DefaultEdge<Int>()})
+        
         Graphs.addAllVertices(graph, ArrayList<Int64>([1, 2, 3, 4]));
         graph.addEdge(1, 2)
         graph.addEdge(1, 3)
@@ -481,7 +498,36 @@ public class GraphTestsTest {
     @TestCase
     public func failRequireDirectedOrUndirected(): Unit {
         //TODO 暂无既不是有向图又不是无向图的类别，无法进行测试
-
     }
-    // TODO 测试：requireWeighted、以及GraphListener、其他图生成器相关方法等
+
+    @TestCase
+    public func failRequireIsWeightedOnUnweightedGraph(): Unit {
+        let g: Graph<String, DefaultEdge<String>> = Pseudograph<String, DefaultEdge<String>>({=> DefaultEdge<String>()})
+
+        @ExpectThrows(GraphTests.requireWeighted(g))
+    }
+
+    @TestCase
+    public func testRequireWeighted(): Unit {
+        // 判断返回的图是否与原来的图地址一致：改变原来的图，查看此改变是否传递到返回的图上
+        // 权重图返回其本身
+        let g: Graph<String, DefaultWeightedEdge<String>> = DefaultUndirectedWeightedGraph<String, DefaultWeightedEdge<String>>({=> DefaultWeightedEdge<String>()})
+        
+        g.addVertex(v1)
+        g.addVertex(v2)
+
+        g.addEdge(v1,v2)
+
+        let graph = GraphTests.requireDirectedOrUndirected(g, "RequireDirectedOrUndirected")
+        @Expect(graph.edgeSet().size == 1)
+        @Expect(graph.vertexSet().size == 2)
+
+        g.addVertex(v3)
+
+        g.addEdge(v1,v3)
+        @Expect(graph.edgeSet().size == 2)
+        @Expect(graph.vertexSet().size == 3)
+    }
+
+    // TODO 测试：GraphListener、其他图生成器相关方法等
 }

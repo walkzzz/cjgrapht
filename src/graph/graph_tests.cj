@@ -9,6 +9,7 @@ import std.math.*
 public abstract class GraphTests<V, E> where E <: Equatable<E> & ToString, V <: Equatable<V> & ToString & Hashable {
     private static const GRAPH_MUST_BE_DIRECTED_OR_UNDIRECTED = "Graph must be directed or undirected"
     private static const GRAPH_MUST_BE_UNDIRECTED = "Graph must be undirected"
+    private static const GRAPH_MUST_BE_WEIGHTED = "Graph must be weighted"
 
     public static func isEmpty(graph: Graph<V, E>): Bool {
         return graph.edgeSet().isEmpty()
@@ -238,5 +239,12 @@ public abstract class GraphTests<V, E> where E <: Equatable<E> & ToString, V <: 
         return requireDirectedOrUndirected(graph, GRAPH_MUST_BE_DIRECTED_OR_UNDIRECTED)
     }
 
-    // TODO 函数：requireWeighted、以及GraphListener、其他图生成器相关方法等
+    public static func requireWeighted(graph: Graph<V, E>): Graph<V, E> {
+        if (!graph.getType().isWeighted()) {
+            throw IllegalArgumentException(GRAPH_MUST_BE_WEIGHTED)
+        }
+        return graph
+    }
+
+    // TODO 函数：GraphListener、其他图生成器相关方法等
 }
