@@ -26,19 +26,19 @@ public abstract class BaseShortestPathAlgorithm<V, E> <: ShortestPathAlgorithm<V
 
         let paths: Map<V, ?GraphPath<V, E>> = HashMap<V, ?GraphPath<V, E>>();
         for (v in graph.vertexSet()) {
-            paths.put(v, getPath(source, v));
+            paths[v] = getPath(source, v)
         }
 
         return ListSingleSourcePathsImpl<V, E>(graph, source, paths);
     }
 
-    public func getPathWeight(source: V, sink: V): Float64 {
-        let p = getPath(source, sink);
-        if (p.isNone()) {
-            return Float64.Inf;
-        } else {
-            return p.getOrThrow().getWeight();
+    public open func getPathWeight(source: V, sink: V): Float64 {
+        let p = match (getPath(source, sink)) {
+            case None => return Float64.Inf
+            case Some(v) => v
         }
+
+        return p.getWeight();
     }
 
     protected func createEmptyPath(source: V, sink: V): ?GraphPath<V, E> {
