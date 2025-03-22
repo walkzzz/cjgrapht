@@ -37,14 +37,14 @@ public class GraphWalk<V, E> <: GraphPath<V, E> & Equatable<GraphWalk<V, E>> whe
             throw IllegalArgumentException("Vertex list and edge list cannot both be null!")
         }
 
-        if (!startVertex.isNone() && !endVertex.isNone() && vertexList.isSome() && edgeList.isSome() && vertexList.getOrThrow().size==0 && edgeList.getOrThrow().size==0) {
-            throw IllegalArgumentException(
-                "VertexList and edgeList cannot both be empty"
-            )
+        if (!startVertex.isNone() && !endVertex.isNone() && vertexList.isSome() && edgeList.isSome() &&
+            vertexList.getOrThrow().size == 0 && edgeList.getOrThrow().size == 0) {
+            throw IllegalArgumentException("VertexList and edgeList cannot both be empty")
         }
 
-        if (startVertex.isSome() && vertexList.isSome() && edgeList.isSome() && (edgeList.getOrThrow().size + 1) != (vertexList.
-            getOrThrow().size)) {
+        if (startVertex.isSome() && vertexList.isSome() && edgeList.isSome() && (edgeList.getOrThrow().size + 1) != (vertexList
+            .getOrThrow()
+            .size)) {
             throw IllegalArgumentException(
                 "VertexList and edgeList do not correspond to the same path (cardinality of vertexList +1 must equal the cardinality of the edgeList)"
             )
@@ -90,7 +90,7 @@ public class GraphWalk<V, E> <: GraphPath<V, E> & Equatable<GraphWalk<V, E>> whe
         let edgeList = ArrayList<E>()
         let vertexIterator: Iterator<V> = vertexList.iterator()
         var u = vertexIterator.next().getOrThrow()
-        
+
         while (let Some(v) <- vertexIterator.next()) {
             edgeList.append(g.getEdge(u, v).getOrThrow())
             u = v
@@ -118,7 +118,7 @@ public class GraphWalk<V, E> <: GraphPath<V, E> & Equatable<GraphWalk<V, E>> whe
         let list = ArrayList<V>()
         var v = this.getStartVertex().getOrThrow()
         list.append(v)
-        
+
         for (e in edgeList) {
             v = Graphs<V, E>.getOppositeVertex(g, e, v)
             list.append(v)
@@ -183,23 +183,22 @@ public class GraphWalk<V, E> <: GraphPath<V, E> & Equatable<GraphWalk<V, E>> whe
         return !(this == gw)
     }
 
-    public func equals(other: GraphWalk<V, E>):Bool{
-        return this==other
+    public func equals(other: GraphWalk<V, E>): Bool {
+        return this == other
     }
 
-    public func reverse():GraphWalk<V, E>
-    {
+    public func reverse(): GraphWalk<V, E> {
         return this.reverse(None)
     }
 
     public func reverse(walkWeightCalculator: ?(GraphWalk<V, E>) -> Float64): GraphWalk<V, E> {
-        var VertexList: ?ArrayList<V> =None
-        var EdgeList: ?ArrayList<E> =None
+        var VertexList: ?ArrayList<V> = None
+        var EdgeList: ?ArrayList<E> = None
         var revWeight: Float64 = 0.0
 
         if (vertexList.isSome()) {
             VertexList = ArrayList<V>(this.vertexList.getOrThrow())
-            let revVertexList=VertexList.getOrThrow()
+            let revVertexList = VertexList.getOrThrow()
             revVertexList.reverse()
             if (graph.getType().isUndirected()) {
                 revWeight = this.weight
@@ -212,9 +211,9 @@ public class GraphWalk<V, E> <: GraphPath<V, E> & Equatable<GraphWalk<V, E>> whe
             if (!graph.getType().isUndirected() && edgeList.isNone()) {
                 for (i in 0..(revVertexList.size - 1)) {
                     let u = revVertexList[i]
-                    let v = revVertexList[i+1]
+                    let v = revVertexList[i + 1]
                     let edge = graph.getEdge(u, v)
-                    
+
                     if (edge.isNone()) {
                         throw InvalidGraphWalkException(
                             "this walk cannot be reversed. The graph does not contain a reverse arc for arc ${graph.getEdge(v, u)}"
@@ -228,7 +227,7 @@ public class GraphWalk<V, E> <: GraphPath<V, E> & Equatable<GraphWalk<V, E>> whe
 
         if (let Some(edgeList) <- edgeList) {
             EdgeList = ArrayList<E>(edgeList.size)
-            let revEdgeList=EdgeList.getOrThrow()
+            let revEdgeList = EdgeList.getOrThrow()
 
             if (graph.getType().isUndirected()) {
                 revEdgeList.appendAll(edgeList)
@@ -298,7 +297,7 @@ public class GraphWalk<V, E> <: GraphPath<V, E> & Equatable<GraphWalk<V, E>> whe
     }
 
     public func verify(): Unit {
-        if (isEmpty()) { 
+        if (isEmpty()) {
             // Empty path
             return
         }
@@ -372,17 +371,17 @@ public class GraphWalk<V, E> <: GraphPath<V, E> & Equatable<GraphWalk<V, E>> whe
                         "VertexList and edgeList do not correspond to the same path (cardinality of vertexList +1 must equal the cardinality of the edgeList)"
                     )
                 }
-                
+
                 for (i in 0..(vertexList.size - 1)) {
                     let u = vertexList[i]
-                    let v = vertexList[i+1]
+                    let v = vertexList[i + 1]
                     let edge = getEdgeList()[i]
 
                     if (graph.getType().isDirected()) { // Directed graph
                         if (!(graph.getEdgeSource(edge) == (u)) || !(graph.getEdgeTarget(edge) == (v))) {
                             throw InvalidGraphWalkException("VertexList and edgeList do not form a feasible path")
                         }
-                    } else { 
+                    } else {
                         // Undirected or mixed
                         if (!Graphs.testIncidence(graph, edge, u) || !(Graphs.getOppositeVertex(graph, edge, u) == v)) {
                             throw InvalidGraphWalkException("VertexList and edgeList do not form a feasible path")

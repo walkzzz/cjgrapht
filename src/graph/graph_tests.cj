@@ -9,6 +9,7 @@ import std.math.*
 public abstract class GraphTests<V, E> where E <: Equatable<E> & ToString, V <: Equatable<V> & ToString & Hashable {
     private static const GRAPH_MUST_BE_DIRECTED_OR_UNDIRECTED = "Graph must be directed or undirected"
     private static const GRAPH_MUST_BE_UNDIRECTED = "Graph must be undirected"
+    private static const GRAPH_MUST_BE_DIRECTED = "Graph must be directed"
     private static const GRAPH_MUST_BE_WEIGHTED = "Graph must be weighted"
 
     public static func isEmpty(graph: Graph<V, E>): Bool {
@@ -215,6 +216,17 @@ public abstract class GraphTests<V, E> where E <: Equatable<E> & ToString, V <: 
         }
 
         return true
+    }
+
+    public static func requireDirected(graph: Graph<V, E>, message: String): Graph<V, E> {
+        if (!graph.getType().isDirected()) {
+            throw IllegalArgumentException(message)
+        }
+        return graph
+    }
+
+    public static func requireDirected(graph: Graph<V, E>): Graph<V, E> {
+        return requireDirected(graph, GRAPH_MUST_BE_DIRECTED)
     }
 
     public static func requireUndirected(graph: Graph<V, E>, message: String): Graph<V, E> {

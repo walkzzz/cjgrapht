@@ -132,18 +132,17 @@ public class GraphWalkTest {
 
     @TestCase
     public func testNonSimplePath(): Unit {
-        let completeGraphGenerator: CompleteGraphGenerator<Int, DefaultEdge<String>> =
-            CompleteGraphGenerator<Int, DefaultEdge<String>>(5)
-        let completeGraph :Graph<Int, DefaultEdge<String>> = SimpleDirectedGraph<Int, DefaultEdge<String>>(
-            SupplierUtil<String>.createIntegerSupplier(), SupplierUtil<String>.DEFAULT_EDGE_SUPPLIER, false
-        )
+        let completeGraphGenerator: CompleteGraphGenerator<Int, DefaultEdge<String>> = CompleteGraphGenerator<Int, DefaultEdge<String>>(
+            5)
+        let completeGraph: Graph<Int, DefaultEdge<String>> = SimpleDirectedGraph<Int, DefaultEdge<String>>(
+            SupplierUtil<String>.createIntegerSupplier(), SupplierUtil<String>.DEFAULT_EDGE_SUPPLIER, false)
         completeGraphGenerator.generateGraph(completeGraph)
 
         let vertexList = ArrayList<Int>([0, 1, 2, 3, 2, 3, 4])
         let edgeList = ArrayList<DefaultEdge<String>>()
 
-        for (i in 0..(vertexList.size- 1)){
-            edgeList.append(completeGraph.getEdge(vertexList[i], vertexList[i+1]).getOrThrow())
+        for (i in 0..(vertexList.size - 1)) {
+            edgeList.append(completeGraph.getEdge(vertexList[i], vertexList[i + 1]).getOrThrow())
         }
 
         let p1 = GraphWalk<Int64, DefaultEdge<String>>(completeGraph, 0, 4, edgeList, 10.0)
@@ -151,16 +150,16 @@ public class GraphWalkTest {
         @Expect(4, p1.getEndVertex())
         @Expect(vertexList, p1.getVertexList())
         @Expect(edgeList.size, p1.getLength())
-        @Expect(10.0+0.0000000001>=p1.getWeight())
-        @Expect(10.0-0.0000000001<=p1.getWeight())
+        @Expect(10.0+0.0000000001 >= p1.getWeight())
+        @Expect(10.0-0.0000000001 <= p1.getWeight())
 
         let p2 = GraphWalk<Int64, DefaultEdge<String>>(completeGraph, vertexList, 10.0)
         @Expect(0, p2.getStartVertex())
         @Expect(4, p2.getEndVertex())
         @Expect(edgeList, p2.getEdgeList())
         @Expect(edgeList.size, p2.getLength())
-        @Expect(10.0-0.0000000001<=p2.getWeight())
-        @Expect(10.0+0.0000000001>=p2.getWeight())
+        @Expect(10.0-0.0000000001 <= p2.getWeight())
+        @Expect(10.0+0.0000000001 >= p2.getWeight())
     }
 
     @TestCase
@@ -201,14 +200,14 @@ public class GraphWalkTest {
             {=> DefaultEdge<String>()})
 
         Graphs.addAllVertices(graph, [0, 1, 2, 3])
-        
+
         graph.addEdge(0, 1)
         graph.addEdge(1, 2)
         graph.addEdge(2, 3)
 
         let gw1: GraphWalk<Int64, DefaultEdge<String>> = GraphWalk<Int64, DefaultEdge<String>>(graph, 0, 3,
             ArrayList<Int64>([0, 1, 2, 3]), None, 0.0)
-            
+
         // Walk cannot be reversed since reverse arcs do not exist
         @AssertThrows[InvalidGraphWalkException]({
             gw1.reverse({gw => gw.edgeList.getOrThrow() |> map {p: DefaultEdge<String> => gw1.graph.getEdgeWeight(p)} |> fold (0.0) {p, q => p + q}})
@@ -216,23 +215,20 @@ public class GraphWalkTest {
     }
 
     @TestCase
-    public func testFirstEmptyWalkEquality(): Unit{
-        let graph1: SimpleGraph<Int, DefaultEdge<Int>> = SimpleGraph<Int, DefaultEdge<Int>>(
-            {=> DefaultEdge<Int>()})
-            
-        let gw1:GraphWalk<Int, DefaultEdge<Int>>  = GraphWalk.emptyWalk(graph1)
+    public func testFirstEmptyWalkEquality(): Unit {
+        let graph1: SimpleGraph<Int, DefaultEdge<Int>> = SimpleGraph<Int, DefaultEdge<Int>>({=> DefaultEdge<Int>()})
 
-        let graph2: SimpleGraph<Int, DefaultEdge<Int>> = SimpleGraph<Int, DefaultEdge<Int>>(
-            {=> DefaultEdge<Int>()})
+        let gw1: GraphWalk<Int, DefaultEdge<Int>> = GraphWalk.emptyWalk(graph1)
+
+        let graph2: SimpleGraph<Int, DefaultEdge<Int>> = SimpleGraph<Int, DefaultEdge<Int>>({=> DefaultEdge<Int>()})
         graph2.addVertex(0)
-        let gw2:GraphWalk<Int, DefaultEdge<Int>>  = GraphWalk.singletonWalk(graph2, 0)
+        let gw2: GraphWalk<Int, DefaultEdge<Int>> = GraphWalk.singletonWalk(graph2, 0)
 
-        @Expect(gw1!= gw2)
+        @Expect(gw1 != gw2)
     }
-    
+
     @TestCase
     public func testReversePathDirected(): Unit {
         // TODO: 所有与SimpleDirectedWeightedGraph类相关的测试,该类暂未实现
     }
-    
 }
