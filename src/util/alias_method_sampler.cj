@@ -3,6 +3,7 @@ package cjgrapht.util
 import std.math.*
 import std.random.*
 
+// TODO move to alg/util
 public class AliasMethodSampler {
     private let rng: Random
     private let comparator: ToleranceDoubleComparator

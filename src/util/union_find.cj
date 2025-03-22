@@ -2,6 +2,7 @@ package cjgrapht.util
 
 import std.collection.*
 
+// TODO move to alg/util
 public class UnionFind<T> where T <: Equatable<T> & Hashable & ToString {
     private let parentMap: HashMap<T, T>
 

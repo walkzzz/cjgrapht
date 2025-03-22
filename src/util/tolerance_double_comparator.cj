@@ -2,6 +2,7 @@ package cjgrapht.util
 
 import std.math.*
 
+// TODO move to alg/util
 public class ToleranceDoubleComparator {
     public static const DEFAULT_EPSILON: Float64 = 1e-9
 
