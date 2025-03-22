@@ -40,13 +40,16 @@ public class SupplierUtil<T> where T <: Hashable & ToString & Equatable<T> {
     }
 
     public static func createStringSupplier(): () -> String {
-        // TODO
-        throw Exception("Not implemented yet")
+        return createStringSupplier(0)
     }
 
-    public static func createStringSupplier(_: Int): () -> String {
-        // TODO
-        throw Exception("Not implemented yet")
+    public static func createStringSupplier(start: Int): () -> String {
+        let container : Array<Int> = [start]
+        return {
+            =>
+            container[0]++
+            return ((container[0] - 1).toString())
+        }
     }
 
     public static func createRandomUUIDStringSupplier(): () -> String {

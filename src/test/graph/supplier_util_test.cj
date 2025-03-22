@@ -66,6 +66,38 @@ public class SupplierUtilTest {
         }
     }
 
+    @TestCase
+    public func testCreateStringSupplier(): Unit {
+        let supplier = SupplierUtil<String>.createStringSupplier()
+
+        let exceptedValues = ["0","1","2","3","4"]
+
+        let suppliedValues = HashSet<String>()
+
+        for(i in exceptedValues) {
+            let value = supplier()
+            @Expect(value == i)
+            @Expect(!suppliedValues.contains(value))
+            suppliedValues.put(value)
+        }
+    }
+
+    @TestCase
+    public func testCreateStringSupplierInt(): Unit {
+        let supplier = SupplierUtil<String>.createStringSupplier(4)
+
+        let exceptedValues = ["4", "5", "6", "7"]
+
+        let suppliedValues = HashSet<String>()
+
+        for(i in exceptedValues) {
+            let value = supplier()
+            @Expect(value == i)
+            @Expect(!suppliedValues.contains(value))
+            suppliedValues.put(value)
+        }
+    }
+
     // TODO: testAllPredefinedPublicSupplieres, testCreateSupplier, testCreateSupplier_classWithoutNoArgumentConstructor
 
     // TODO: testCreateDefaultWeightedEdgeSupplier, testCreateLongSupplier, testCreateLongSupplierLong, testCreateStringSupplier
