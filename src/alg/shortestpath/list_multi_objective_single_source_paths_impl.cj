@@ -4,16 +4,6 @@ import cjgrapht.alg.interfaces.*
 import cjgrapht.graph.*
 import std.collection.*
 
-public interface MultiObjectiveSingleSourcePaths<V, E> where V <: Equatable<V> & Hashable & ToString,
-    E <: Equatable<E> & ToString & Hashable {
-    func getGraph(): Graph<V, E>
-
-    func getSourceVertex(): V
-
-    func getPaths(sink: V): ArrayList<GraphPath<V, E>>
-
-}
-
 public class ListMuListMultiObjectiveSingleSourcePathsImpl<V, E> <: MultiObjectiveSingleSourcePaths<V, E> where V <: Equatable<V> & Hashable & ToString,
     E <: Equatable<E> & Hashable & ToString {
     protected let graph: Graph<V, E>
