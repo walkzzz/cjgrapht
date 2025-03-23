@@ -15,27 +15,28 @@ public class FloydWarshallShortestPathsTest {
     public func testCompareWithDijkstra() {
     }
 
-    private func verifyPath(graph: Graph<Int64, DefaultWeightedEdge<Int64>>,
-        path: GraphPath<Int64, DefaultWeightedEdge<Int64>>, pathCost: Float64) {
-        @Expect(pathCost, path.getWeight())
-        var verifiedEdgeCost = 0.0;
-        let vertexList = ArrayList<Int64>();
-        vertexList.append(path.getStartVertex().getOrThrow())
+    // TODO commented as this is unused
+    // private func verifyPath(graph: Graph<Int64, DefaultWeightedEdge<Int64>>,
+    //     path: GraphPath<Int64, DefaultWeightedEdge<Int64>>, pathCost: Float64) {
+    //     @Expect(pathCost, path.getWeight())
+    //     var verifiedEdgeCost = 0.0;
+    //     let vertexList = ArrayList<Int64>();
+    //     vertexList.append(path.getStartVertex().getOrThrow())
 
-        var v = path.getStartVertex().getOrThrow()
-        for (e in path.getEdgeList()) {
-            verifiedEdgeCost += graph.getEdgeWeight(e)
-            try {
-                v = Graphs.getOppositeVertex(graph, e, v)
-            } catch (ex: IllegalArgumentException) {
-                fail("Invalid path encountered: the sequence of edges does not present a valid path through the graph");
-            }
-        }
+    //     var v = path.getStartVertex().getOrThrow()
+    //     for (e in path.getEdgeList()) {
+    //         verifiedEdgeCost += graph.getEdgeWeight(e)
+    //         try {
+    //             v = Graphs.getOppositeVertex(graph, e, v)
+    //         } catch (ex: IllegalArgumentException) {
+    //             fail("Invalid path encountered: the sequence of edges does not present a valid path through the graph");
+    //         }
+    //     }
 
-        @Expect(pathCost, verifiedEdgeCost)
-        @Expect(path.getStartVertex(), path.getVertexList()[0])
-        @Expect(path.getEndVertex(), path.getVertexList()[path.getLength()])
-    }
+    //     @Expect(pathCost, verifiedEdgeCost)
+    //     @Expect(path.getStartVertex(), path.getVertexList()[0])
+    //     @Expect(path.getEndVertex(), path.getVertexList()[path.getLength()])
+    // }
 
     @TestCase
     public func testWeightedEdges() {

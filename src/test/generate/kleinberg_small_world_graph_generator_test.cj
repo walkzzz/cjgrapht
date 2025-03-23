@@ -11,21 +11,16 @@ import std.unittest.testmacro.*
 public class KleinbergSmallWorldGraphGeneratorTest {
     @TestCase
     public func testBadParameters() {
-        @ExpectThrows[IllegalArgumentException](KleinbergSmallWorldGraphGenerator<Int, DefaultEdge<String>>(-1, 1, 1, 1))
-
-        @ExpectThrows[IllegalArgumentException](KleinbergSmallWorldGraphGenerator<Int, DefaultEdge<String>>(5, 0, 1, 1))
-
-        @ExpectThrows[IllegalArgumentException](KleinbergSmallWorldGraphGenerator<Int, DefaultEdge<String>>(5, 9, 1, 1))
-
-        @ExpectThrows[IllegalArgumentException](KleinbergSmallWorldGraphGenerator<Int, DefaultEdge<String>>(5, 1, -1, 1))
-
-        @ExpectThrows[IllegalArgumentException](KleinbergSmallWorldGraphGenerator<Int, DefaultEdge<String>>(5, 1, 1, -1))
+        let _ = @ExpectThrows[IllegalArgumentException](KleinbergSmallWorldGraphGenerator<Int, DefaultEdge<String>>(-1, 1, 1, 1))
+        let _ = @ExpectThrows[IllegalArgumentException](KleinbergSmallWorldGraphGenerator<Int, DefaultEdge<String>>(5, 0, 1, 1))
+        let _ = @ExpectThrows[IllegalArgumentException](KleinbergSmallWorldGraphGenerator<Int, DefaultEdge<String>>(5, 9, 1, 1))
+        let _ = @ExpectThrows[IllegalArgumentException](KleinbergSmallWorldGraphGenerator<Int, DefaultEdge<String>>(5, 1, -1, 1))
+        let _ = @ExpectThrows[IllegalArgumentException](KleinbergSmallWorldGraphGenerator<Int, DefaultEdge<String>>(5, 1, 1, -1))
     }
 
     @TestCase
     public func testUndirected() {
         let seed: UInt64 = 5
-
         let gen: GraphGenerator<Int, DefaultEdge<String>, Int> = KleinbergSmallWorldGraphGenerator<Int, DefaultEdge<String>>(
             5, 2, 3, 2, seed)
         let g: Graph<Int, DefaultEdge<String>> = SimpleGraph(SupplierUtil<String>.createIntegerSupplier(),
@@ -38,7 +33,6 @@ public class KleinbergSmallWorldGraphGeneratorTest {
     @TestCase
     public func testDirected() {
         let seed: UInt64 = 5
-
         let gen: GraphGenerator<Int, DefaultEdge<String>, Int> = KleinbergSmallWorldGraphGenerator<Int, DefaultEdge<String>>(
             5, 2, 3, 2, seed)
         let g: Graph<Int, DefaultEdge<String>> = SimpleDirectedGraph(SupplierUtil<String>.createIntegerSupplier(),
@@ -51,7 +45,6 @@ public class KleinbergSmallWorldGraphGeneratorTest {
     @TestCase
     public func testDirectedWithUniform() {
         const seed: UInt64 = 5
-
         let gen: GraphGenerator<Int, DefaultEdge<String>, Int> = KleinbergSmallWorldGraphGenerator<Int, DefaultEdge<String>>(
             5, 2, 3, 0, seed)
         let g: Graph<Int, DefaultEdge<String>> = SimpleDirectedGraph(SupplierUtil<String>.createIntegerSupplier(),

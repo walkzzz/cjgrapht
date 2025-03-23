@@ -3,8 +3,6 @@ package cjgrapht.test.alg.shortestpath
 import cjgrapht.graph.*
 import std.collection.*
 import std.unittest.*
-import std.unittest.mock.*
-import std.unittest.mock.mockmacro.*
 import std.unittest.testmacro.*
 import cjgrapht.alg.shortestpath.*
 import cjgrapht.alg.interfaces.*

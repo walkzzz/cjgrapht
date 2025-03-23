@@ -3,8 +3,6 @@ package cjgrapht.test.util
 import cjgrapht.util.*
 import std.collection.*
 import std.unittest.*
-import std.unittest.mock.*
-import std.unittest.mock.mockmacro.*
 import std.unittest.testmacro.*
 
 @Test
