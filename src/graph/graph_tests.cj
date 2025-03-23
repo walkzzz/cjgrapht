@@ -204,8 +204,8 @@ public abstract class GraphTests<V, E> where E <: Equatable<E> & ToString, V <: 
         }
 
         let vertexList = ArrayList<V>(graph.vertexSet())
-        for (i in 0..(graph.vertexSet().size - 1)) {
-            for (j in 1..(graph.vertexSet().size - 1)) {
+        for (i in 0..(graph.vertexSet().size)) {
+            for (j in i + 1..(graph.vertexSet().size)) {
                 let v = vertexList[i]
                 let w = vertexList[j]
 
