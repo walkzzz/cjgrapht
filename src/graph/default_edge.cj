@@ -30,9 +30,6 @@ public open class DefaultEdge<V> <: IntrusiveEdge<V> & ToString & Equatable<Defa
     }
 
     public func hashCode(): Int64 {
-        var hasher = DefaultHasher()
-        hasher.write(source.hashCode())
-        hasher.write(target.hashCode())
-        return hasher.finish()
+        return source.hashCode() ^ target.hashCode()
     }
 }

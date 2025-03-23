@@ -12,9 +12,6 @@ public open class IsomorphicPair<T> <: Equatable<IsomorphicPair<T>> & Hashable w
     }
 
     public open func hashCode(): Int64 {
-        var hasher = DefaultHasher()
-        hasher.write(first.hashCode())
-        hasher.write(second.hashCode())
-        return hasher.finish()
+        return first.hashCode() ^ second.hashCode()
     }
 }

@@ -177,9 +177,7 @@ protected open class FooVertex<V> <: Equatable<FooVertex<V>> & ToString & Hashab
     }
 
     public func hashCode(): Int64 {
-        var hasher = DefaultHasher()
-        hasher.write(str.hashCode())
-        return hasher.finish()
+        return str.hashCode()
     }
 }
 

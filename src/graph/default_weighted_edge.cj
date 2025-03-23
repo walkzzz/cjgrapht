@@ -34,9 +34,6 @@ public class DefaultWeightedEdge<V> <: IntrusiveWeightedEdge<V> & ToString & Equ
     }
 
     public func hashCode(): Int64 {
-        var hasher = DefaultHasher()
-        hasher.write(source.hashCode())
-        hasher.write(target.hashCode())
-        return hasher.finish()
+        return source.hashCode() ^ target.hashCode()
     }
 }

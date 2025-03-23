@@ -17,7 +17,7 @@ public class UnorderedPair<T> <: Equatable<UnorderedPair<T>> & Hashable where T 
         let firstHash = first.hashCode()
         let secondHash = second.hashCode()
 
-        return firstHash%mod + secondHash%mod
+        return firstHash % mod + secondHash % mod
     }
 
     public static func of(a: T, b: T): UnorderedPair<T> {

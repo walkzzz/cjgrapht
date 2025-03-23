@@ -10,13 +10,7 @@ public class HashArrayList<T> <: Equatable<HashArrayList<T>> & ToString & Hashab
     }
 
     public func hashCode(): Int64 {
-        var hasher = DefaultHasher()
-
-        for (t in arr) {
-            hasher.write(t.hashCode())
-        }
-
-        return hasher.finish()
+        return arr |> fold(0) {p, q => p ^ q.hashCode()}
     }
 
     public operator func ==(rhs: HashArrayList<T>): Bool {
