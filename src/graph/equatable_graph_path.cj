@@ -11,7 +11,14 @@ public class EquatableGraphPath<V, E> <: Equatable<EquatableGraphPath<V, E>> & H
     }
 
     public func hashCode(): Int64 {
-        return this.graphPath.getStartVertex().hashCode() ^ this.graphPath.getEndVertex().hashCode()
+        var hasher = DefaultHasher()
+
+        let hash1 = this.graphPath.getStartVertex()
+        let hash2 = this.graphPath.getEndVertex()
+
+        hasher.write(hash1.hashCode())
+        hasher.write(hash2.hashCode())
+        return hasher.finish()
     }
 
     public operator func ==(rhs: EquatableGraphPath<V, E>): Bool {

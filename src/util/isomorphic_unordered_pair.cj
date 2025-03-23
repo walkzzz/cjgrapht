@@ -14,12 +14,16 @@ public class IsomorphicUnorderedPair<T> <: IsomorphicPair<T> & Equatable<Isomorp
     }
 
     public override func hashCode(): Int64 {
+        var hasher = DefaultHasher()
         let hash1 = first.hashCode()
         let hash2 = second.hashCode()
-        return if (hash1 > hash2) {
-            (hash1 * 31) ^ hash2
+        if (hash1 > hash2) {
+            hasher.write(hash1)
+            hasher.write(hash2)
         } else {
-            hash1 ^ (hash2 * 31)
+            hasher.write(hash2)
+            hasher.write(hash1)
         }
+        return hasher.finish()
     }
 }
