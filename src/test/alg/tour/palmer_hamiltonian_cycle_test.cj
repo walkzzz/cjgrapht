@@ -32,7 +32,7 @@ public class PalmerHamiltonianCycleTest {
 
     @TestCase
     public func testLineGraph() {
-        let e: ?Exception = @ExpectThrows[Exception]({
+        @ExpectThrows[Exception]({
             let graph = SimpleGraph<Int64, DefaultEdge<String>>({=> DefaultEdge<String>()})
         
             for (i in 0..10) {
@@ -51,7 +51,7 @@ public class PalmerHamiltonianCycleTest {
 
     private func testRandomGraphs(random: Random) {
         let numTests = 500
-        for (test in 0..numTests) {
+        for (_ in 0..numTests) {
             let graph = SimpleGraph<Int64, DefaultEdge<Int64>>({=> DefaultEdge<Int64>()})
             let n = 3 + random.nextInt64(150)
 
@@ -96,7 +96,7 @@ public class PalmerHamiltonianCycleTest {
 
     private func testRandomGraphs2(random: Random) {
         let numTests = 500
-        for (test in 0..numTests) {
+        for (_ in 0..numTests) {
             let graph = SimpleGraph<Int64, DefaultEdge<Int64>>({=> DefaultEdge<Int64>()})
 
             let n = 3 + random.nextInt64(150)

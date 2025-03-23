@@ -12,16 +12,17 @@ public class UniformIntrusiveEdgesSpecifics<V, E> <: BaseIntrusiveEdgesSpecifics
     public func add(e: E, sourceVertex: V, targetVertex: V) {
         if (e is IntrusiveEdge<V>) {
             return addIntrusiveEdge(e, sourceVertex, targetVertex, (e as IntrusiveEdge<V>).getOrThrow())
-        } else {
-            let previousSize = edgeMap.size
-            let intrusiveEdge = computeIfAbsent(edgeMap, e, {_ => IntrusiveEdge<V>()})
-            if (previousSize < edgeMap.size) {
-                intrusiveEdge.source = sourceVertex
-                intrusiveEdge.target = targetVertex
-                return true;
-            }
-            return false
         }
+
+        let previousSize = edgeMap.size
+        let intrusiveEdge = computeIfAbsent(edgeMap, e, {_ => IntrusiveEdge<V>()})
+        if (previousSize < edgeMap.size) {
+            intrusiveEdge.source = sourceVertex
+            intrusiveEdge.target = targetVertex
+            return true
+        }
+
+        return false
     }
 
     protected func getIntrusiveEdge(e: E): ?IntrusiveEdge<V> {

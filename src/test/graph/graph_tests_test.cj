@@ -559,7 +559,7 @@ public class GraphTestsTest {
     public func failRequireIsWeightedOnUnweightedGraph(): Unit {
         let g: Graph<String, DefaultEdge<String>> = Pseudograph<String, DefaultEdge<String>>({=> DefaultEdge<String>()})
 
-        @ExpectThrows(GraphTests.requireWeighted(g))
+        let _ = @ExpectThrows(GraphTests.requireWeighted(g))
     }
 
     @TestCase

@@ -8,7 +8,7 @@ public abstract class AbstractBaseGraph<V, E> <: AbstractGraph<V, E> & Graph<V, 
     private static const LOOPS_NOT_ALLOWED = "loops not allowed";
     private static const INVALID_VERTEX_SUPPLIER_DOES_NOT_RETURN_UNIQUE_VERTICES_ON_EACH_CALL = "Invalid vertex supplier (does not return unique vertices on each call).";
     private static const MIXED_GRAPH_NOT_SUPPORTED = "Mixed graph not supported";
-    private static const GRAPH_SPECIFICS_STRATEGY_REQUIRED = "Graph specifics strategy required";
+    // commented out as it is not used private static const GRAPH_SPECIFICS_STRATEGY_REQUIRED = "Graph specifics strategy required";
     private static const THE_GRAPH_CONTAINS_NO_VERTEX_SUPPLIER = "The graph contains no vertex supplier";
     private static const THE_GRAPH_CONTAINS_NO_EDGE_SUPPLIER = "The graph contains no edge supplier";
 

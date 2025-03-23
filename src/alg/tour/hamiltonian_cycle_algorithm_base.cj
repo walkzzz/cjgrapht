@@ -29,7 +29,7 @@ public abstract class HamiltonianCycleAlgorithmBase<V, E> <: HamiltonianCycleAlg
         return GraphWalk<V, E>(graph, tour[0], tour[0], tour, edges, tourWeight)
     }
 
-    protected func edgeSetToTour(tour: Set<E>, graph: Graph<V, E>): GraphPath<V, E> {
+    protected func edgeSetToTour(_: Set<E>, _: Graph<V, E>): GraphPath<V, E> {
         // TODO
         throw Exception("Not implemented")
     }
