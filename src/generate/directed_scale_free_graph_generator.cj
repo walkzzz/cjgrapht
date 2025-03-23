@@ -62,7 +62,7 @@ public class DirectedScaleFreeGraphGenerator<V, E> <: GraphGenerator<V, E, V> wh
         this.allowingSelfLoops = allowingSelfLoops
     }
 
-    public func generateGraph(target: Graph<V, E>, resultMap: ?Map<String, V>): Unit {
+    public func generateGraph(target: Graph<V, E>, _: ?Map<String, V>): Unit {
         if (this.allowingMultipleEdges && !target.getType().isAllowingMultipleEdges()) {
             throw IllegalArgumentException(
                 "Generator allows Multiple Edges while graph does not. Consider changing this generator parameters or the target graph type."
