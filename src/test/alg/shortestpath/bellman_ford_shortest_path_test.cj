@@ -75,7 +75,7 @@ public class BellmanFordShortestPathTest {
 
     @TestCase
     public func testUndirected() {
-        var tree: SingleSourcePaths<String, DefaultWeightedEdge<String>>
+        let tree: SingleSourcePaths<String, DefaultWeightedEdge<String>>
         let g: Graph<String, DefaultWeightedEdge<String>> = create()
 
         tree = BellmanFordShortestPath(g).getPaths(V3)
@@ -107,7 +107,7 @@ public class BellmanFordShortestPathTest {
 
     @TestCase
     public func testNoPath() {
-        var g = DirectedWeightedPseudograph<String, DefaultWeightedEdge<String>>({=> DefaultWeightedEdge<String>()})
+        let g = DirectedWeightedPseudograph<String, DefaultWeightedEdge<String>>({=> DefaultWeightedEdge<String>()})
         g.addVertex("a")
         g.addVertex("b")
 
@@ -119,7 +119,7 @@ public class BellmanFordShortestPathTest {
 
     @TestCase
     public func testWikipediaExampleBellmanFord() {
-        var g = DirectedWeightedPseudograph<String, DefaultWeightedEdge<String>>({=> DefaultWeightedEdge<String>()})
+        let g = DirectedWeightedPseudograph<String, DefaultWeightedEdge<String>>({=> DefaultWeightedEdge<String>()})
         g.addVertex("w");
         g.addVertex("y");
         g.addVertex("x");
@@ -148,7 +148,7 @@ public class BellmanFordShortestPathTest {
 
     @TestCase
     public func testNegativeCycleDetection() {
-        var g = DirectedWeightedPseudograph<String, DefaultWeightedEdge<String>>({=> DefaultWeightedEdge<String>()})
+        let g = DirectedWeightedPseudograph<String, DefaultWeightedEdge<String>>({=> DefaultWeightedEdge<String>()})
         g.addVertex("w");
         g.addVertex("y");
         g.addVertex("x");
@@ -166,16 +166,12 @@ public class BellmanFordShortestPathTest {
         g.setEdgeWeight(g.addEdge("s", "x").getOrThrow(), 0.0)
         g.setEdgeWeight(g.addEdge("s", "z").getOrThrow(), 0.0)
 
-        try {
-            BellmanFordShortestPath(g).getPaths("s")
-            @Fail("Graph contains a negative-weight cycle")
-        } catch (e: Exception) {
-        }
+        @ExpectThrows(BellmanFordShortestPath(g).getPaths("s"))
     }
 
     @TestCase
     public func testNegativeCycleDetectionActualCycle() {
-        var g = DirectedWeightedPseudograph<String, DefaultWeightedEdge<String>>({=> DefaultWeightedEdge<String>()})
+        let g = DirectedWeightedPseudograph<String, DefaultWeightedEdge<String>>({=> DefaultWeightedEdge<String>()})
         g.addVertex("w");
         g.addVertex("y");
         g.addVertex("x");
@@ -194,37 +190,29 @@ public class BellmanFordShortestPathTest {
         g.setEdgeWeight(g.addEdge("s", "z").getOrThrow(), 0.0)
 
         let alg = BellmanFordShortestPath<String, DefaultWeightedEdge<String>>(g)
-        try {
-            alg.getPaths("s")
-            @Fail("Graph contains a negative-weight cycle")
-        } catch (e: NegativeCycleDetectedException<String, DefaultWeightedEdge<String>>) {
-            var cycle = e.getCycle()
-            @Expect("x",cycle.getStartVertex())
-            @Expect("x",cycle.getEndVertex())
-            @Expect(-1.0, cycle.getWeight())
-            @Expect(3,cycle.getLength())
-        }
+        let e = @ExpectThrows[NegativeCycleDetectedException<String, DefaultWeightedEdge<String>>](alg.getPaths("s"))
+        let cycle = e.getOrThrow().getCycle()
+        @Expect("x",cycle.getStartVertex())
+        @Expect("x",cycle.getEndVertex())
+        @Expect(-1.0, cycle.getWeight())
+        @Expect(3,cycle.getLength())
     }
 
     @TestCase
     public func testNegativeEdgeUndirectedGraph() {
-        var g = WeightedPseudograph<String, DefaultWeightedEdge<String>>({=> DefaultWeightedEdge<String>()})
+        let g = WeightedPseudograph<String, DefaultWeightedEdge<String>>({=> DefaultWeightedEdge<String>()})
         g.addVertex("w");
         g.addVertex("y");
         g.addVertex("x");
         g.setEdgeWeight(g.addEdge("w", "y").getOrThrow(), 1.0)
         g.setEdgeWeight(g.addEdge("y", "x").getOrThrow(), 1.0)
         g.setEdgeWeight(g.addEdge("y", "x").getOrThrow(), -1.0)
-        try {
-            BellmanFordShortestPath(g).getPaths("s")
-            @Fail("Graph contains a negative-weight cycle")
-        } catch (e: Exception) {
-        }
+        @ExpectThrows(BellmanFordShortestPath(g).getPaths("s"))
     }
 
     @TestCase
     public func testNegativeEdgeUndirectedGraphActualCycle() {
-        var g = WeightedPseudograph<String, DefaultWeightedEdge<String>>({=> DefaultWeightedEdge<String>()})
+        let g = WeightedPseudograph<String, DefaultWeightedEdge<String>>({=> DefaultWeightedEdge<String>()})
         g.addVertex("w");
         g.addVertex("y");
         g.addVertex("x");
@@ -232,21 +220,17 @@ public class BellmanFordShortestPathTest {
         g.setEdgeWeight(g.addEdge("y", "x").getOrThrow(), 1.0)
         g.setEdgeWeight(g.addEdge("y", "x").getOrThrow(), -1.0)
         let alg = BellmanFordShortestPath<String, DefaultWeightedEdge<String>>(g)
-        try {
-            alg.getPaths("w")
-            @Fail("Graph contains a negative-weight cycle")
-        } catch (e: NegativeCycleDetectedException<String, DefaultWeightedEdge<String>>) {
-            var cycle = e.getCycle()
-            @Expect("x",cycle.getStartVertex())
-            @Expect("x",cycle.getEndVertex())
-            @Expect(-2.0, cycle.getWeight())
-            @Expect(2,cycle.getLength())
-        }
+        let e = @ExpectThrows[NegativeCycleDetectedException<String, DefaultWeightedEdge<String>>](alg.getPaths("w"))
+        let cycle = e.getOrThrow().getCycle()
+        @Expect("x",cycle.getStartVertex())
+        @Expect("x",cycle.getEndVertex())
+        @Expect(-2.0, cycle.getWeight())
+        @Expect(2,cycle.getLength())
     }
 
     @TestCase
     public func testDoNotDetectNonReachableNegativeCycle() {
-        var g = DirectedWeightedPseudograph<String, DefaultWeightedEdge<String>>({=> DefaultWeightedEdge<String>()})
+        let g = DirectedWeightedPseudograph<String, DefaultWeightedEdge<String>>({=> DefaultWeightedEdge<String>()})
         g.addVertex("1");
         g.addVertex("2");
         g.addVertex("3");
@@ -268,7 +252,7 @@ public class BellmanFordShortestPathTest {
 
     @TestCase
     public func testNegativeCycle() {
-        var g = DirectedWeightedPseudograph<String, DefaultWeightedEdge<String>>({=> DefaultWeightedEdge<String>()})
+        let g = DirectedWeightedPseudograph<String, DefaultWeightedEdge<String>>({=> DefaultWeightedEdge<String>()})
         g.addVertex("1");
         g.addVertex("2");
         g.addVertex("3");
@@ -293,21 +277,17 @@ public class BellmanFordShortestPathTest {
         g.setEdgeWeight(g.addEdge("x", "4").getOrThrow(), -3.0);
 
         let alg = BellmanFordShortestPath<String, DefaultWeightedEdge<String>>(g)
-        try {
-            alg.getPaths("1")
-            @Fail("Graph contains a negative-weight cycle")
-        } catch (e: NegativeCycleDetectedException<String, DefaultWeightedEdge<String>>) {
-            var cycle = e.getCycle()
-            @Expect("6",cycle.getStartVertex())
-            @Expect("6",cycle.getEndVertex())
-            @Expect(-3.0, cycle.getWeight())
-            @Expect(5,cycle.getLength())
-        }
+        let e = @ExpectThrows[NegativeCycleDetectedException<String, DefaultWeightedEdge<String>>](alg.getPaths("1"))
+        var cycle = e.getOrThrow().getCycle()
+        @Expect("6",cycle.getStartVertex())
+        @Expect("6",cycle.getEndVertex())
+        @Expect(-3.0, cycle.getWeight())
+        @Expect(5,cycle.getLength())
     }
 
     @TestCase
     public func testNegativeCycleWithMaxHops() {
-        var g = DirectedWeightedPseudograph<String, DefaultWeightedEdge<String>>({=> DefaultWeightedEdge<String>()})
+        let g = DirectedWeightedPseudograph<String, DefaultWeightedEdge<String>>({=> DefaultWeightedEdge<String>()})
         g.addVertex("1");
         g.addVertex("2");
         g.addVertex("3");
@@ -324,15 +304,11 @@ public class BellmanFordShortestPathTest {
         @Expect(2.0, path1.getOrThrow().getWeight())
 
         let alg1 = BellmanFordShortestPath<String, DefaultWeightedEdge<String>>(g, 1e-16, maxHops + 1)
-        try {
-            alg1.getPaths("1")
-            @Fail("Graph contains a negative-weight cycle")
-        } catch (e: NegativeCycleDetectedException<String, DefaultWeightedEdge<String>>) {
-            var cycle = e.getCycle()
-            @Expect("1",cycle.getStartVertex())
-            @Expect("1",cycle.getEndVertex())
-            @Expect(-2.0, cycle.getWeight())
-            @Expect(4,cycle.getLength())
-        }
+        let e = @ExpectThrows[NegativeCycleDetectedException<String, DefaultWeightedEdge<String>>](alg1.getPaths("1"))
+        let cycle = e.getOrThrow().getCycle()
+        @Expect("1",cycle.getStartVertex())
+        @Expect("1",cycle.getEndVertex())
+        @Expect(-2.0, cycle.getWeight())
+        @Expect(4,cycle.getLength())
     }
 }
