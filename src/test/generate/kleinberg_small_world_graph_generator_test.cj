@@ -11,35 +11,15 @@ import std.unittest.testmacro.*
 public class KleinbergSmallWorldGraphGeneratorTest {
     @TestCase
     public func testBadParameters() {
-        try {
-            KleinbergSmallWorldGraphGenerator<Int, DefaultEdge<String>>(-1, 1, 1, 1)
-            @Fail("Bad parameters")
-        } catch (e: IllegalArgumentException) {
-        }
+        @ExpectThrows[IllegalArgumentException](KleinbergSmallWorldGraphGenerator<Int, DefaultEdge<String>>(-1, 1, 1, 1))
 
-        try {
-            KleinbergSmallWorldGraphGenerator<Int, DefaultEdge<String>>(5, 0, 1, 1)
-            @Fail("Bad parameters")
-        } catch (e: IllegalArgumentException) {
-        }
+        @ExpectThrows[IllegalArgumentException](KleinbergSmallWorldGraphGenerator<Int, DefaultEdge<String>>(5, 0, 1, 1))
 
-        try {
-            KleinbergSmallWorldGraphGenerator<Int, DefaultEdge<String>>(5, 9, 1, 1)
-            @Fail("Bad parameters")
-        } catch (e: IllegalArgumentException) {
-        }
+        @ExpectThrows[IllegalArgumentException](KleinbergSmallWorldGraphGenerator<Int, DefaultEdge<String>>(5, 9, 1, 1))
 
-        try {
-            KleinbergSmallWorldGraphGenerator<Int, DefaultEdge<String>>(5, 1, -1, 1)
-            @Fail("Bad parameters")
-        } catch (e: IllegalArgumentException) {
-        }
+        @ExpectThrows[IllegalArgumentException](KleinbergSmallWorldGraphGenerator<Int, DefaultEdge<String>>(5, 1, -1, 1))
 
-        try {
-            KleinbergSmallWorldGraphGenerator<Int, DefaultEdge<String>>(5, 1, 1, -1)
-            @Fail("Bad parameters")
-        } catch (e: IllegalArgumentException) {
-        }
+        @ExpectThrows[IllegalArgumentException](KleinbergSmallWorldGraphGenerator<Int, DefaultEdge<String>>(5, 1, 1, -1))
     }
 
     @TestCase
