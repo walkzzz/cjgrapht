@@ -1,7 +1,8 @@
 <div align="center">
-<img alt="" src="https://raw.gitcode.com/Cangjie-SIG/cjgrapht/attachment/uploads/424beb90-5f39-43e0-b1fe-dd9ce14207c7/megaproject.png" />
-<h1>cjgrapht</h1>
+<img alt="" src="https://raw.gitcode.com/Cangjie-SIG/cjgrapht/attachment/uploads/2853ac5f-2f57-4bc0-814b-c590b72445b7/cjgrapht.jpg" />
 </div>
+
+<p></p>
 
 <p align="center">
 <img alt="" src="https://img.shields.io/badge/release-v0.1.0-brightgreen" style="display: inline-block;" />
@@ -10,6 +11,12 @@
 <img alt="" src="https://img.shields.io/badge/state-孵化-brightgreen" style="display: inline-block;" />
 <!-- <img alt="" src="https://img.shields.io/badge/domain-HOS/Cloud-brightgreen" style="display: inline-block;" /> -->
 </p>
+
+<p></p>
+
+<div align="center">
+<img alt="" src="https://raw.gitcode.com/Cangjie-SIG/cjgrapht/attachment/uploads/f9ffe377-e653-4fa3-b03e-e6ade35594a3/MEGAPROJECT.jpg" />
+</div>
 
 ## <img alt="" src="./doc/readme-image/readme-icon-introduction.png" style="display: inline-block;" width=3%/> 1 介绍
 
