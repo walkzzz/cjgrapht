@@ -3,7 +3,7 @@
 
 [package]
   cjc-version = "0.53.4"
-  compile-option = ""
+  compile-option = "-O2"
   description = "nothing here"
   link-option = ""
   name = "cjgrapht"
