@@ -19,7 +19,7 @@ public class IsomorphicUnorderedPair<T> <: IsomorphicPair<T> & Equatable<Isomorp
         return if (hash1 > hash2) {
             (hash1 * 31) ^ hash2
         } else {
-            hash1 ^ (hash2 ^ 31)
+            hash1 ^ (hash2 * 31)
         }
     }
 }
