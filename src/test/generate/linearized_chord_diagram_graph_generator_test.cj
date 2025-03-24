@@ -9,29 +9,10 @@ import std.unittest.testmacro.*
 public class LinearizedChordDiagramGraphGeneratorTest {
     @TestCase
     public func testBadParameters() {
-        try {
-            LinearizedChordDiagramGraphGenerator<Int, DefaultEdge<String>>(0, 10)
-            @Fail("Bad parameters")
-        } catch (e: IllegalArgumentException) {
-        }
-
-        try {
-            LinearizedChordDiagramGraphGenerator<Int, DefaultEdge<String>>(-1, 10)
-            @Fail("Bad parameters")
-        } catch (e: IllegalArgumentException) {
-        }
-
-        try {
-            LinearizedChordDiagramGraphGenerator<Int, DefaultEdge<String>>(5, 0)
-            @Fail("Bad parameters")
-        } catch (e: IllegalArgumentException) {
-        }
-
-        try {
-            LinearizedChordDiagramGraphGenerator<Int, DefaultEdge<String>>(5, -1)
-            @Fail("Bad parameters")
-        } catch (e: IllegalArgumentException) {
-        }
+        let _ = @ExpectThrows[IllegalArgumentException](LinearizedChordDiagramGraphGenerator<Int, DefaultEdge<String>>(0, 10))
+        let _ = @ExpectThrows[IllegalArgumentException](LinearizedChordDiagramGraphGenerator<Int, DefaultEdge<String>>(-1, 10))
+        let _ = @ExpectThrows[IllegalArgumentException](LinearizedChordDiagramGraphGenerator<Int, DefaultEdge<String>>(5, 0))
+        let _ = @ExpectThrows[IllegalArgumentException](LinearizedChordDiagramGraphGenerator<Int, DefaultEdge<String>>(5, -1))
     }
 
     // TODO: testMultiGraph
