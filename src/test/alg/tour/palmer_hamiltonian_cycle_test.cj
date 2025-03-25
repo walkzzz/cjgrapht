@@ -155,20 +155,18 @@ public class PalmerHamiltonianCycleTest {
 
             var flag = false
             for (i in 0..vertexList.size) {
-                if (flag) {
-                    break
-                }
                 for (j in i + 1..vertexList.size) {
-                    if (flag) {
-                        break
-                    }
                     let u = vertexList[i]
                     let v = vertexList[j]
 
                     if (!bigGraph.containsEdge(u, v) && bigGraph.degreeOf(u) + bigGraph.degreeOf(v) < n) {
                         bigGraph.addEdge(u, v)
                         flag = true
+                        break
                     }
+                }
+                if (flag) {
+                    break
                 }
             }
         }
@@ -179,6 +177,7 @@ public class PalmerHamiltonianCycleTest {
     // @TestCase
     // @Tag("slow")
     public func testBigGraph() {
+        generateBigGraph()
         let tour = PalmerHamiltonianCycle<Int64, DefaultEdge<Int64>>().getTour(bigGraph)
 
         assertHamiltonian(bigGraph, tour)

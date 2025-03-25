@@ -13,17 +13,13 @@ public class PalmerHamiltonianCycle<V, E> <: HamiltonianCycleAlgorithmBase<V, E>
 
         let vertices = graph.vertexSet()
         let n = vertices.size
-        let tourTemp = vertices.toArray()
+        let tour = vertices |> concat([unsafe { zeroValue<V>() }]) |> collectArray
 
-        while (searchAndCloseGap(tourTemp, n, graph)) {
+        while (searchAndCloseGap(tour, n, graph)) {
             // repeat until not gap exists anymore
         }
 
-        let tour = Array<V>(n + 1, item: tourTemp[0])
-        for (i in 0..n) {
-            tour[i] = tourTemp[i]
-        }
-
+        tour[n] = tour[0]
         return closedVertexListToTour(ArrayList<V>(tour), graph)
     }
 
