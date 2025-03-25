@@ -2,7 +2,7 @@ name: Auto Test
 
 on:
   push:
-    branches: ["main"]
+    branches: ["main", "contrib"]
   pull_request:
 
 jobs:
@@ -23,6 +23,5 @@ jobs:
           cd repo_workspace
           cjpm update
           cjpm build
+          export cjHeapSize=1GB
           cjpm test --parallel true --no-color
-        env:
-          cjHeapSize: 4GB
