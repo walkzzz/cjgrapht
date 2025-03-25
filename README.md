@@ -1,6 +1,6 @@
 <div align="center">
 <img alt="" src="https://raw.gitcode.com/Cangjie-SIG/cjgrapht/attachment/uploads/2853ac5f-2f57-4bc0-814b-c590b72445b7/cjgrapht.jpg" />
-</div>
+</div> 
 
 <p></p>
 
