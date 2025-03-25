@@ -12,7 +12,7 @@ jobs:
       - name: Checkout 
         uses: checkout-action@0.0.1
         with:
-          ref: main
+          ref: 'main'
 
       - name: Download Cangjie
         run: |
