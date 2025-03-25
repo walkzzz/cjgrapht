@@ -1,8 +1,8 @@
-name: Auto Test
+name: Auto Test Main
 
 on:
   push:
-    branches: ["main", "contrib"]
+    branches: ["main"]
   pull_request:
 
 jobs:
@@ -11,6 +11,8 @@ jobs:
     steps:
       - name: Checkout 
         uses: checkout-action@0.0.1
+        with:
+          ref: main
 
       - name: Download Cangjie
         run: |
