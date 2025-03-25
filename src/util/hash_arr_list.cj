@@ -24,9 +24,7 @@ public class HashArrayList<T> <: Equatable<HashArrayList<T>> & ToString & Hashab
             return false
         }
 
-        var i = 0
-
-        while (i < arr.size) {
+        for (i in 0..arr.size) {
             if (arr[i] != rhs.arr[i]) {
                 return false
             }
