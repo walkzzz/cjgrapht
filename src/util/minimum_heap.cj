@@ -32,6 +32,63 @@ public class MinimumHeap<T> {
         siftUp(heap.size - 1)
     }
 
+    public func remove(value: T): Bool {
+        var index: ?Int64 = None // 记录待删除元素的索引
+
+        // 用 comparator 查找 value 在堆中的索引
+        for (i in 0..heap.size) {
+            if (comparator(heap[i], value) == 0) { // 使用 comparator 判断相等
+                index = i
+                break
+            }
+        }
+
+        if (index.isNone()) {
+            return false // 没找到
+        }
+
+        let idx = index.getOrThrow()
+        let lastIndex = heap.size - 1
+
+        if (idx != lastIndex) {
+            swap(idx, lastIndex) // 交换要删除的元素和最后一个元素
+        }
+
+        heap.remove(lastIndex) // 删除最后一个元素
+
+        if (idx < heap.size) {
+            siftUp(idx)
+            siftDown(idx)
+        }
+
+        return true
+    }
+
+    public func removeAt(index: Int64): Bool {
+        if (index < 0 || index >= heap.size) {
+            return false // 索引超出范围
+        }
+
+        let lastIndex = heap.size - 1
+
+        if (index != lastIndex) {
+            swap(index, lastIndex) // 交换要删除的元素和最后一个元素
+        }
+
+        heap.remove(lastIndex) // 删除最后一个元素
+
+        if (index < heap.size) {
+            siftUp(index)
+            siftDown(index)
+        }
+
+        return true
+    }
+
+    public operator func [](index: Int64): T {
+        return heap.get(index).getOrThrow() // 使用 ArrayList 的 get 方法
+    }
+
     public func extractMin(): ?T {
         if (isEmpty()) {
             return None
@@ -44,7 +101,7 @@ public class MinimumHeap<T> {
             return minValue
         }
 
-        let lastElement = heap[heap.size - 1] 
+        let lastElement = heap[heap.size - 1]
         heap[0] = lastElement
         heap.remove(heap.size - 1)
         siftDown(0)
@@ -101,5 +158,25 @@ public class MinimumHeap<T> {
         let temp = heap[i]
         heap[i] = heap[j]
         heap[j] = temp
+    }
+
+    // 判断堆中是否包含某个元素
+    public func contains(value: T): Bool {
+        for (i in 0..heap.size) {
+            if (comparator(heap[i], value) == 0) { // 使用 comparator 判断相等
+                return true
+            }
+        }
+        return false
+    }
+
+    // 获取比较函数
+    public func getComparator(): (T, T) -> Int64 {
+        return comparator
+    }
+
+    // 清空堆
+    public func clear() {
+        heap.clear()
     }
 }
