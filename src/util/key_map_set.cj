@@ -65,7 +65,7 @@ public class KeyMapSet<T, V> <: Set<T> where T <: Equatable<T> {
     }
 
     public func isEmpty(): Bool {
-        throw UnsupportedException()
+        return map.isEmpty()
     }
 
     public func toArray(): Array<T> {
