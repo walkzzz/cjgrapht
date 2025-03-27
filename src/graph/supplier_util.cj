@@ -3,9 +3,15 @@ package cjgrapht.graph
 public class SupplierUtil<T> where T <: Hashable & ToString & Equatable<T> {
     public static let DEFAULT_EDGE_SUPPLIER: () -> DefaultEdge<T> = {=> DefaultEdge<T>()}
 
+    public static let OBJECT_SUPPLIER: () -> Object = {=> Object()}
+
     public static let DEFAULT_WEIGHTED_EDGE_SUPPLIER: ?() -> DefaultWeightedEdge<T> = {=> DefaultWeightedEdge<T>()}
 
-    // TODO: OBJECT_SUPPLIER, createSupplier(), getThrowingSupplier(), ConstructorSupplier<T>
+    // TODO: createSupplier(), getThrowingSupplier(), ConstructorSupplier<T>
+
+    public static func createObjectSupplier(): () -> Object {
+        return OBJECT_SUPPLIER
+    }
 
     public static func createDefaultEdgeSupplier(): () -> DefaultEdge<T> {
         return DEFAULT_EDGE_SUPPLIER

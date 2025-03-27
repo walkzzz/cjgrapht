@@ -60,7 +60,39 @@ public class GraphGeneratorTest {
 
     }
 
-    // TODO: testScaleFreeGraphGenerator, testCompleteBipartiteGraphGenerator, testCompleteBipartiteGraphGeneratorWithPreexistingVertices
+    @TestCase
+    public func testScaleFreeGraphGenerator() {
+
+        let graph: Graph<Int, DefaultEdge<String>> = SimpleGraph<Int, DefaultEdge<String>>(
+            SupplierUtil<String>.createIntegerSupplier(), SupplierUtil<String>.DEFAULT_EDGE_SUPPLIER, false
+        )
+
+        var generator: ScaleFreeGraphGenerator<Int, DefaultEdge<String>> 
+            = ScaleFreeGraphGenerator<Int, DefaultEdge<String>>(500)
+        generator.generateGraph(graph)
+        //TODO: 判断图的连通性类 ConnectivityInspector 涉及Listener组件 暂未实现
+
+        try {
+            let generator01: ScaleFreeGraphGenerator<Int, DefaultEdge<String>> 
+                = ScaleFreeGraphGenerator<Int, DefaultEdge<String>>(-50)
+            @Fail("IllegalArgumentException expected")
+        }catch (e: IllegalArgumentException){}
+
+        try {
+            let generator02: ScaleFreeGraphGenerator<Int, DefaultEdge<String>> 
+                = ScaleFreeGraphGenerator<Int, DefaultEdge<String>>(-50, 31337)
+            @Fail("IllegalArgumentException expected")
+        }catch (e: IllegalArgumentException){}
+
+        generator = ScaleFreeGraphGenerator<Int, DefaultEdge<String>>(0)
+        let empty: Graph<Int, DefaultEdge<String>> = SimpleDirectedGraph<Int, DefaultEdge<String>>(
+            SupplierUtil<String>.createIntegerSupplier(), SupplierUtil<String>.DEFAULT_EDGE_SUPPLIER, false
+        )
+        generator.generateGraph(empty)
+        @Expect(empty.vertexSet().isEmpty(), true)
+
+    }
+    // TODO: testCompleteBipartiteGraphGenerator, testCompleteBipartiteGraphGeneratorWithPreexistingVertices
     // TODO: testHyperCubeGraphGenerator, testStarGraphGenerator, testGridGraphGenerator, validateGridGraphGenerator
 
 }
