@@ -1,7 +1,7 @@
 package cjgrapht.util
 
 public open class IsomorphicPair<T> <: Equatable<IsomorphicPair<T>> & Hashable where T <: Equatable<T> & Hashable {
-    public IsomorphicPair(let first: T, let second: T) {}
+    public IsomorphicPair(public let first: T, public let second: T) {}
 
     public operator func ==(rhs: IsomorphicPair<T>): Bool {
         return first == rhs.first && second == rhs.second
