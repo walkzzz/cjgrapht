@@ -162,8 +162,8 @@ public class RandomRegularGraphGenerator<V, E> <: GraphGenerator<V, E, V> where 
 
         shuffle(vertices, rng)
         for (i in 0..(n * d) / 2) {
-            let u: V = vertices.get(2 * i).getOrThrow()
-            let v: V = vertices.get(2 * i + 1).getOrThrow()
+            let u: V = vertices[2 * i]
+            let v: V = vertices[2 * i + 1]
             target.addEdge(u, v)
         }
     }
