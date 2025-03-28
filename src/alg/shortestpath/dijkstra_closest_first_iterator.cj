@@ -2,12 +2,12 @@ package cjgrapht.alg.shortestpath
 
 import cjgrapht.alg.interfaces.*
 import cjgrapht.graph.*
-import std.collection.*
 import cjgrapht.util.*
+import std.collection.*
 import std.math.*
 
-public class DijkstraClosestFirstIterator<V, E> 
-    <: Iterator<V> where E <: Equatable<E> & ToString, V <: Equatable<V> & Hashable & ToString { 
+public class DijkstraClosestFirstIterator<V, E> <: Iterator<V> 
+where E <: Equatable<E> & ToString, V <: Equatable<V> & Hashable & ToString { 
 
     protected let graph: Graph<V, E>  // 图对象
     private let source: V  // 源点
@@ -114,7 +114,7 @@ public class DijkstraClosestFirstIterator<V, E>
         let shouldUpdate: Bool
 
         if (seen.contains(v)) {
-            let (existingDistance, _) = seen.get(v).getOrThrow()
+            let (existingDistance, _) = seen[v]
             shouldUpdate = newDistance < existingDistance
         } else {
             shouldUpdate = true
