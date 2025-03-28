@@ -138,6 +138,7 @@ public class DijkstraShortestPathTest {
             @Expect(V1, path12.getStartVertex())
             @Expect(V2, path12.getEndVertex())
             @Expect(2.0, path12.getWeight())
+            @Expect(ArrayList(e13, e32), path12.getEdgeList())
         } else {
             throw Exception("Expected a path from V1 to V2, but got None")
         }
@@ -149,6 +150,7 @@ public class DijkstraShortestPathTest {
             @Expect(V1, path13.getStartVertex())
             @Expect(V3, path13.getEndVertex())
             @Expect(1.0, path13.getWeight())
+            @Expect(ArrayList(e13), path13.getEdgeList())
         } else {
             throw Exception("Expected a path from V1 to V3, but got None")
         }
@@ -160,6 +162,7 @@ public class DijkstraShortestPathTest {
             @Expect(V1, path14.getStartVertex())
             @Expect(V4, path14.getEndVertex())
             @Expect(3.0, path14.getWeight())
+            @Expect(ArrayList(e13, e32, e24), path14.getEdgeList())
         } else {
             throw Exception("Expected a path from V1 to V4, but got None")
         }
