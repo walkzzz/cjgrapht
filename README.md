@@ -2,7 +2,7 @@
 <img alt="" src="https://raw.gitcode.com/Cangjie-SIG/cjgrapht/attachment/uploads/2853ac5f-2f57-4bc0-814b-c590b72445b7/cjgrapht.jpg" />
 </div> 
 
-<p></p>
+<p></p> 
 
 <p align="center">
 <img alt="" src="https://img.shields.io/badge/release-v0.1.0-brightgreen" style="display: inline-block;" />
