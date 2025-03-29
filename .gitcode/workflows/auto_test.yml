@@ -24,7 +24,7 @@ jobs:
           . cangjie/envsetup.sh
           cd repo_workspace
           cjpm update
-          cjpm test --no-run --no-color -j1
+          cjpm test --no-run --no-color -j3
 
       - name: Run Unit tests
         run: |
