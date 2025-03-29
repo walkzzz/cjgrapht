@@ -51,7 +51,7 @@ public class Coreness<V, E> <: VertexScoringAlgorithm<V, Int> where E <: Equatab
          */
         let n = g.vertexSet().size
         let maxDegree = n - 1
-        let buckets = ArrayList<HashSet<V>>(maxDegree + 1, {x => HashSet<V>()})
+        let buckets = ArrayList<HashSet<V>>(maxDegree + 1, {_ => HashSet<V>()})
 
         var minDegree = n
         let degrees = HashMap<V, Int>()

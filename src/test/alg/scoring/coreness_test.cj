@@ -1,11 +1,12 @@
 package cjgrapht.test.alg.scoring
 
+import std.collection.*
 import std.unittest.*
 import std.unittest.testmacro.*
 import cjgrapht.alg.interfaces.*
 import cjgrapht.alg.scoring.*
 import cjgrapht.graph.*
-import std.collection.*
+
 
 @Test
 public class CorenessTest {
