@@ -19,11 +19,16 @@ jobs:
           wget "https://cangjie-lang.cn/v1/files/auth/downLoad?nsId=142267&fileName=Cangjie-0.53.13-linux_x64.tar.gz&objectKey=6719f1eb3af6947e3c6af327" -q -O Cangjie-0.53.13-linux_x64.tar.gz 
           tar -xzf Cangjie-0.53.13-linux_x64.tar.gz
       
-      - name: Unit tests
+      - name: Build Unit tests
         run: |
           . cangjie/envsetup.sh
           cd repo_workspace
           cjpm update
-          cjpm build
+          cjpm test --no-run --no-color
+
+      - name: Run Unit tests
+        run: |
+          . cangjie/envsetup.sh
+          cd repo_workspace
           export cjHeapSize=1GB
-          cjpm test --parallel true --no-color
+          cjpm test --skip-build --parallel true --no-color
