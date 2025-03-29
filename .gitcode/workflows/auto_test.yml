@@ -25,6 +25,7 @@ jobs:
           cd repo_workspace
           cjpm update
           cjpm test --no-run --no-color
+          [ -f target/release/.test-logs/cjgrapht/cjgrapht.test.alg.shortestpath.errlog ] && cat target/release/.test-logs/cjgrapht/cjgrapht.test.alg.shortestpath.errlog
 
       - name: Run Unit tests
         run: |
