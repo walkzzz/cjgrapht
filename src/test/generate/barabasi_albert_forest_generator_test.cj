@@ -110,7 +110,7 @@ public class BarabasiAlbertForestGeneratorTest {
         let random: Random = Random(0x88)
         let numTests: Int = 10_000
 
-        for (test in 0..numTests) {
+        for (_ in 0..numTests) {
             let n: Int = 10 + random.nextInt64(100)
             let t: Int = 1 + random.nextInt64(n)
 

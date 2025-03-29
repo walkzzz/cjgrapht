@@ -32,7 +32,7 @@ public class BarabasiAlbertForestGenerator<V, E> <: GraphGenerator<V, E, V> wher
         this.rng = rng
     }
 
-    public func generateGraph(target: Graph<V, E>, resultMap: ?Map<String, V>): Unit {
+    public func generateGraph(target: Graph<V, E>, _: ?Map<String, V>): Unit {
         GraphTests.requireUndirected(target)
 
         if (!target.vertexSet().isEmpty()) {

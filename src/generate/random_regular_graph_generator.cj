@@ -153,9 +153,9 @@ public class RandomRegularGraphGenerator<V, E> <: GraphGenerator<V, E, V> where 
 
     public func generateNonSimpleRegularGraph(target: Graph<V, E>): Unit {
         let vertices: ArrayList<V> = ArrayList(n * d)
-        for (i in 0..n) {
+        for (_ in 0..n) {
             let vertex: V = target.addVertex().getOrThrow()
-            for (j in 0..d) {
+            for (_ in 0..d) {
                 vertices.append(vertex)
             }
         }
