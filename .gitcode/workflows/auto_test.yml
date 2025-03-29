@@ -16,6 +16,7 @@ jobs:
 
       - name: Download Cangjie
         run: |
+          cat /proc/meminfo
           wget "https://cangjie-lang.cn/v1/files/auth/downLoad?nsId=142267&fileName=Cangjie-0.53.13-linux_x64.tar.gz&objectKey=6719f1eb3af6947e3c6af327" -q -O Cangjie-0.53.13-linux_x64.tar.gz 
           tar -xzf Cangjie-0.53.13-linux_x64.tar.gz
       
@@ -25,8 +26,6 @@ jobs:
           cd repo_workspace
           cjpm update
           cjpm test --no-run --no-color
-          [ -f target/release/.test-logs/cjgrapht/cjgrapht.test.graph.errlog ] && cat target/release/.test-logs/cjgrapht/cjgrapht.test.graph.errlog
-          [ -f target/release/.test-logs/cjgrapht/cjgrapht.test.alg.shortestpath.errlog ] && cat target/release/.test-logs/cjgrapht/cjgrapht.test.alg.shortestpath.errlog
 
       - name: Run Unit tests
         run: |
