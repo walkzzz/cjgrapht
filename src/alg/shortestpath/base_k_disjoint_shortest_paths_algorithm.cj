@@ -38,7 +38,7 @@ V <: Equatable<V> & ToString & Hashable {
             throw IllegalArgumentException("graph must contain the end vertex!")
         }
 
-        this.workingGraph = asWeightedGraph<V, E>(
+        this.workingGraph = AsWeightedGraph<V, E>(
             DefaultDirectedWeightedGraph<V, E>(
                 this.originalGraph.getVertexSupplier(), this.originalGraph.getEdgeSupplier()),
             HashMap<E, Float64>(), false)

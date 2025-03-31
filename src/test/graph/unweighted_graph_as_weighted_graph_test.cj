@@ -36,7 +36,7 @@ public class UnweightedGraphAsWeightedGraphTest {
         graphWeights.put(e23, e23weight)
         graphWeights.put(e24, e24weight)
 
-        weightedGraph = asWeightedGraph<String, DefaultWeightedEdge<String>>(graph, graphWeights)
+        weightedGraph = AsWeightedGraph<String, DefaultWeightedEdge<String>>(graph, graphWeights)
 
         var newWeight: Float64 = -999.00
         weightedGraph.setEdgeWeight(e12, newWeight)
@@ -67,7 +67,7 @@ public class UnweightedGraphAsWeightedGraphTest {
         graphWeights.put(e23, e23weight)
         graphWeights.put(e24, e24weight)
 
-        weightedGraph = asWeightedGraph<String, DefaultWeightedEdge<String>>(graph, graphWeights)
+        weightedGraph = AsWeightedGraph<String, DefaultWeightedEdge<String>>(graph, graphWeights)
 
         @Expect(e23weight,weightedGraph.getEdgeWeight(e23))
     }
@@ -96,7 +96,7 @@ public class UnweightedGraphAsWeightedGraphTest {
         graphWeights.put(e23, e23weight)
         graphWeights.put(e24, e24weight)
 
-        weightedGraph = asWeightedGraph<String, DefaultWeightedEdge<String>>(graph, graphWeights)
+        weightedGraph = AsWeightedGraph<String, DefaultWeightedEdge<String>>(graph, graphWeights)
 
         @Expect(weightedGraph.getType().isWeighted(),true)
     }

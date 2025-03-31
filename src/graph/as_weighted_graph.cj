@@ -1,9 +1,10 @@
 package cjgrapht.graph
 
+import bandaid.collection.map.*
 import cjgrapht.util.*
 import std.collection.*
 
-public class asWeightedGraph<V, E> <: GraphDelegator<V, E> & Graph<V, E> where E <: Equatable<E> & ToString & Hashable,
+public class AsWeightedGraph<V, E> <: GraphDelegator<V, E> & Graph<V, E> where E <: Equatable<E> & ToString & Hashable,
     V <: Equatable<V> & ToString & Hashable {
     //map?
     private var weightFunction: ?(e: E) -> Float64
@@ -11,10 +12,10 @@ public class asWeightedGraph<V, E> <: GraphDelegator<V, E> & Graph<V, E> where E
     private let writeWeightsThrough: Bool
     private let cacheWeights: Bool
 
-    public asWeightedGraph(graph: Graph<V, E>, weights: Map<E, Float64>, writeWeightsThrough: Bool) {
+    public AsWeightedGraph(graph: Graph<V, E>, weights: Map<E, Float64>, writeWeightsThrough: Bool) {
         super(graph)
         this.weights = weights
-        
+
         this.weightFunction = None
         this.cacheWeights = false
         this.writeWeightsThrough = writeWeightsThrough
@@ -49,18 +50,15 @@ public class asWeightedGraph<V, E> <: GraphDelegator<V, E> & Graph<V, E> where E
 
     public func getEdgeWeight(e: E): Float64 {
         var weight: Float64 = -1.00
-        if (weightFunction.isSome()) {
+        if (let Some(wf) <- weightFunction) {
             if (cacheWeights) {
-                //TODO
-                throw Exception("not implemented111")
-            // weight = weights.getOrThrow().computeIfAbsent(e,weightFunction)
-
+                computeIfAbsent(weights, e, wf)
             } else {
-                weight = weightFunction.getOrThrow()(e)
+                weight = wf(e)
             }
         } else {
             if (weights.contains(e)) {
-                weight = weights.get(e).getOrThrow()
+                weight = weights[e]
             }
         }
         if (weight == -1.00) {
