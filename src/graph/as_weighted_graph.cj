@@ -7,13 +7,13 @@ public class asWeightedGraph<V, E> <: GraphDelegator<V, E> & Graph<V, E> where E
     V <: Equatable<V> & ToString & Hashable {
     //map?
     private var weightFunction: ?(e: E) -> Float64
-    private let weights: ?Map<E, Float64>
+    private let weights: Map<E, Float64>
     private let writeWeightsThrough: Bool
     private let cacheWeights: Bool
 
-    public asWeightedGraph(graph: Graph<V, E>, weights: ?Map<E, Float64>, writeWeightsThrough: Bool) {
+    public asWeightedGraph(graph: Graph<V, E>, weights: Map<E, Float64>, writeWeightsThrough: Bool) {
         super(graph)
-        this.weights = Some(weights).getOrThrow()
+        this.weights = weights
         
         this.weightFunction = None
         this.cacheWeights = false
@@ -27,7 +27,7 @@ public class asWeightedGraph<V, E> <: GraphDelegator<V, E> & Graph<V, E> where E
         }
     }
 
-    public init(graph: Graph<V, E>, weights: ?Map<E, Float64>) {
+    public init(graph: Graph<V, E>, weights: Map<E, Float64>) {
         this(graph, weights, graph.getType().isWeighted())
     }
 
@@ -59,8 +59,8 @@ public class asWeightedGraph<V, E> <: GraphDelegator<V, E> & Graph<V, E> where E
                 weight = weightFunction.getOrThrow()(e)
             }
         } else {
-            if (weights.isSome()) {
-                weight = weights.getOrThrow().get(e).getOrThrow()
+            if (weights.contains(e)) {
+                weight = weights.get(e).getOrThrow()
             }
         }
         if (weight == -1.00) {
@@ -80,7 +80,7 @@ public class asWeightedGraph<V, E> <: GraphDelegator<V, E> & Graph<V, E> where E
             throw UnsupportedException(
                 "Cannot set an edge weight when a weight function is used and caching is disabled")
         }
-        this.weights.getOrThrow().put(e, weight)
+        this.weights.put(e, weight)
 
         if (this.writeWeightsThrough) {
             this.getDelegate().setEdgeWeight(e, weight)
