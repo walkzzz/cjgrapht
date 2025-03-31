@@ -6,7 +6,7 @@ public class DefaultDirectedWeightedGraph<V, E> <: DefaultDirectedGraph<V, E> wh
         super(None, edgeSupplier, true);
     }
 
-    public init(vertexSupplier: () -> V, edgeSupplier: () -> E) {
+    public init(vertexSupplier: ?() -> V, edgeSupplier: ?() -> E) {
         super(vertexSupplier, edgeSupplier, true);
     }
 }
