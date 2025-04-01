@@ -7,7 +7,7 @@ import cjgrapht.util.*
 import std.collection.*
 import std.math.*
 
-public class ClosenessCentrality<V, E> <: VertexScoringAlgorithm<V, Float64> where E <: Equatable<E> & ToString & Hashable,
+public open class ClosenessCentrality<V, E> <: VertexScoringAlgorithm<V, Float64> where E <: Equatable<E> & ToString & Hashable,
     V <: Equatable<V> & ToString & Hashable {
     protected let graph: Graph<V, E>
     protected let incoming: Bool
@@ -71,7 +71,7 @@ public class ClosenessCentrality<V, E> <: VertexScoringAlgorithm<V, Float64> whe
         return alg;
     }
 
-    protected func compute() {
+    protected open func compute() {
         // create result container
         this.scores = HashMap()
 
