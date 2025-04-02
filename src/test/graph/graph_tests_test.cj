@@ -585,5 +585,39 @@ public class GraphTestsTest {
         @Expect(graph.vertexSet().size == 3)
     }
 
-    // TODO 测试：GraphListener、其他图生成器相关方法等
+        @TestCase
+    public func testIsConnectedUndireccted(){
+        let g: Graph<Int, DefaultEdge<Int>> = Pseudograph<Int, DefaultEdge<Int>>({=> DefaultEdge<Int>()})
+        g.addVertex(1)
+        @Expect(GraphTests.isConnectedUnDirected(g))
+        g.addVertex(2)
+        @Expect(false,GraphTests.isConnectedUnDirected(g))
+        g.addEdge(1,2)
+        @Expect(GraphTests.isConnectedUnDirected(g))
+        g.addVertex(3)
+        @Expect(false,GraphTests.isConnectedUnDirected(g))
+        g.addEdge(1,3)
+        @Expect(GraphTests.isConnectedUnDirected(g))
+        
+    }
+
+    @TestCase
+    public func testIsTree(){
+        let g: Graph<Int, DefaultEdge<Int>> = Pseudograph<Int, DefaultEdge<Int>>(
+            SupplierUtil<Int>.createIntegerSupplier(), SupplierUtil<Int>.createDefaultEdgeSupplier(), false)
+
+        g.addVertex(1)
+        @Expect(GraphTests.isTree(g))
+        g.addVertex(2)
+        @Expect(false,GraphTests.isTree(g))
+        g.addEdge(1,2)
+        @Expect(GraphTests.isTree(g))
+        g.addVertex(3)
+        @Expect(false,GraphTests.isTree(g))
+        g.addEdge(1,3)
+        @Expect(GraphTests.isTree(g))
+        g.addEdge(2,3)
+        @Expect(false,GraphTests.isTree(g))
+    }
+    // TODO 测试：GraphListener、testIsConnected,其他图生成器相关方法等
 }

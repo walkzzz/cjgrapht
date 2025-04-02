@@ -258,5 +258,58 @@ public abstract class GraphTests<V, E> where E <: Equatable<E> & ToString, V <: 
         return graph
     }
 
-    // TODO 函数：GraphListener、其他图生成器相关方法等
+    // 原版的isconnected涉及ConnectivityInspector类，GraphListener类等
+    // 这里只写了一个简单的isconnected方法，只能用于无向图。
+    public static func isConnectedUnDirected(graph: Graph<V, E>): Bool{
+        if(!graph.getType().isUndirected()){
+            throw IllegalArgumentException(GRAPH_MUST_BE_UNDIRECTED)
+        }
+
+        let vertices = graph.vertexSet()
+
+        if(vertices.size  ==  0){
+            return true
+        }
+        if(vertices.size == 1){
+            return true
+        }
+
+        let queue = LinkedList<V>()
+        let visited = HashSet<V>()
+
+        let start: V = vertices.iterator().next().getOrThrow()
+        queue.append(start)
+        visited.put(start)
+
+        while(!(queue.size == 0)){
+            let current: V = queue.popFirst().getOrThrow()
+
+            for(edge in graph.edgesOf(current)){
+                let source = graph.getEdgeSource(edge)
+                let target = graph.getEdgeTarget(edge)
+
+                let neighbor = if(source == current){
+                    target
+                }else{
+                    source
+                }
+
+                if(!visited.contains(neighbor)){
+                    visited.put(neighbor)
+                    queue.append(neighbor)
+                }
+            }
+        }
+
+        return visited.size == vertices.size
+    }
+
+    public static func isTree(graph: Graph<V, E>): Bool{
+        if(!graph.getType().isUndirected()){
+            throw IllegalArgumentException(GRAPH_MUST_BE_UNDIRECTED)
+        }
+
+        return(graph.edgeSet().size == (graph.vertexSet().size - 1)) && isConnectedUnDirected(graph)
+    }
+    // TODO 函数：GraphListener、isConnected、其他图生成器相关方法等
 }
