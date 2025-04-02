@@ -15,8 +15,17 @@ public class LinearizedChordDiagramGraphGeneratorTest {
         let _ = @ExpectThrows[IllegalArgumentException](LinearizedChordDiagramGraphGenerator<Int, DefaultEdge<String>>(5, -1))
     }
 
-    // TODO: testMultiGraph
-    // 由于该测试方法中需要用到暂未实现的MultiGraph，所以暂时未完成
+    @TestCase
+    public func testMultiGraph() {
+        let seed: UInt64 = 5
+
+        let gen: GraphGenerator<Int, DefaultEdge<String>, Int> = LinearizedChordDiagramGraphGenerator<Int, DefaultEdge<String>>(
+            10, 2, seed)
+        let g: Graph<Int, DefaultEdge<String>> = Multigraph(SupplierUtil<String>.createIntegerSupplier(1),
+            SupplierUtil<String>.DEFAULT_EDGE_SUPPLIER, false)
+
+        let _ = @ExpectThrows[IllegalArgumentException](gen.generateGraph(g))
+    }
 
     @TestCase
     public func testSimpleGraph() {
