@@ -117,8 +117,7 @@ public class GraphTypeBuilder<V, E> where V <: Equatable<V> & ToString & Hashabl
         } else if (_directed) {
             if (_allowingSelfLoops && _allowingMultipleEdges) {
                 if (_weighted) {
-                    // TODO:  DirectedWeightedPseudograph图没有实现
-                    throw Exception("DirectedWeightedPseudograph is not implemented");
+                    return  DefaultDirectedWeightedGraph<V, E>(_vertexSupplier.getOrThrow(), _edgeSupplier.getOrThrow())
                 } else {
                     return DirectedPseudograph<V, E>(_vertexSupplier, _edgeSupplier, false);
                 }
@@ -138,8 +137,7 @@ public class GraphTypeBuilder<V, E> where V <: Equatable<V> & ToString & Hashabl
                 }
             } else {
                 if (_weighted) {
-                    // TODO:  SimpleDirectedWeightedGraph图没有实现
-                    throw Exception("SimpleDirectedWeightedGraph is not implemented");
+                    return SimpleDirectedWeightedGraph<V, E>(_vertexSupplier.getOrThrow(), _edgeSupplier.getOrThrow())
                 } else {
                     return SimpleDirectedGraph<V, E>(_vertexSupplier, _edgeSupplier, false)
                 }
@@ -156,8 +154,7 @@ public class GraphTypeBuilder<V, E> where V <: Equatable<V> & ToString & Hashabl
                     // TODO:  WeightedMultigraph图没有实现
                     throw Exception("WeightedMultigraph is not implemented");
                 } else {
-                    // TODO:  Multigraph图没有实现
-                    throw Exception("Multigraph is not implemented");
+                    return Multigraph<V, E>(_vertexSupplier, _edgeSupplier, false)
                 }
             } else if (_allowingSelfLoops) {
                 if (_weighted) {
