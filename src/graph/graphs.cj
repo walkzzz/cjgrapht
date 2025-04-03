@@ -1,5 +1,6 @@
 package cjgrapht.graph
 
+import cjgrapht.util.*
 import std.collection.*
 
 public class Graphs<V, E> where E <: Equatable<E> & ToString, V <: Equatable<V> & ToString & Hashable {
@@ -207,5 +208,10 @@ public class Graphs<V, E> where E <: Equatable<E> & ToString, V <: Equatable<V> 
         return !graph.incomingEdgesOf(vertex).isEmpty()
     }
 
-    // TODO 函数：AsUndirectedGraph、VertexToIntegerMapping类以及predicate接口相关的方法
+    public static func getVertexToIntegerMapping(graph:Graph<V, E>):VertexToIntegerMapping<V>
+    {
+        return  VertexToIntegerMapping<V>(graph.vertexSet())
+    }
+    
+    // TODO 函数：AsUndirectedGraph以及predicate接口相关的方法
 }
