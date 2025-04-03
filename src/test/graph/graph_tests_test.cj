@@ -333,7 +333,6 @@ public class GraphTestsTest {
         expectedEdges.put("1,3")
         expectedEdges.put("2,3")
 
-        let expectedVertex = HashSet<String>()
         let actualEdges = HashSet<String>()
 
         for (edge in graph.edgeSet()) {

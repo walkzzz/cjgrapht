@@ -87,13 +87,13 @@ public class GraphGeneratorTest {
         //TODO: 判断图的连通性类 ConnectivityInspector 涉及Listener组件 暂未实现
 
         try {
-            let generator01: ScaleFreeGraphGenerator<Int, DefaultEdge<String>> 
+            let _: ScaleFreeGraphGenerator<Int, DefaultEdge<String>> 
                 = ScaleFreeGraphGenerator<Int, DefaultEdge<String>>(-50)
             @Fail("IllegalArgumentException expected")
         }catch (e: IllegalArgumentException){}
 
         try {
-            let generator02: ScaleFreeGraphGenerator<Int, DefaultEdge<String>> 
+            let _: ScaleFreeGraphGenerator<Int, DefaultEdge<String>> 
                 = ScaleFreeGraphGenerator<Int, DefaultEdge<String>>(-50, 31337)
             @Fail("IllegalArgumentException expected")
         }catch (e: IllegalArgumentException){}
