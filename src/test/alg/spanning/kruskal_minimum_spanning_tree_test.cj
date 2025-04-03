@@ -1,9 +1,12 @@
 package cjgrapht.test.alg.spanning
 
-import cjgrapht.graph.*
 import cjgrapht.alg.spanning.*
 import cjgrapht.alg.interfaces.*
+import cjgrapht.generate.*
+import cjgrapht.graph.*
 import std.collection.*
+import std.math.*
+import std.random.*
 import std.unittest.*
 import std.unittest.testmacro.*
 
@@ -57,9 +60,32 @@ public class KruskalMinimumSpanningTreeTest {
         )
     }
 
-    // TODO: 由于该测试方法中需要用到PrimMinimumSpanningTree等暂未实现的类，所以暂时未完成
     @TestCase
     public func testRandomInstances() {
+        let rng: Random = Random(33)
+        let edgeProbability: Float64 = 0.5
+        let numberVertices: Int64 = 200
+        let repeat: Int64 = 100
+        let gg: GraphGenerator<Int64, DefaultWeightedEdge<Int64>, Int64> = GnpRandomGraphGenerator(numberVertices,
+            edgeProbability, rng, false)
+
+        for (_ in 0..repeat) {
+            let g = WeightedPseudograph<Int64, DefaultWeightedEdge<Int64>>(
+                SupplierUtil<String>.createIntegerSupplier(),
+                SupplierUtil<Int64>.DEFAULT_WEIGHTED_EDGE_SUPPLIER
+            )
+            gg.generateGraph(g)
+
+            for (e in g.edgeSet()) {
+                g.setEdgeWeight(e, rng.nextFloat64())
+            }
+
+            let alg1: SpanningTreeAlgorithm<DefaultWeightedEdge<Int64>> = createSolver(g)
+            let alg2: SpanningTreeAlgorithm<DefaultWeightedEdge<Int64>> = PrimMinimumSpanningTree(g)
+
+            let result: Bool = compareSpanningTreeWeights(alg1, alg2, 1e-9)
+            @Expect(result, true)
+        }
     }
 
     public static func testMinimumSpanningTreeBuilding(mst: SpanningTree<DefaultWeightedEdge<Int64>>,
@@ -115,5 +141,14 @@ public class KruskalMinimumSpanningTreeTest {
         Graphs.addEdge(g, A, E, bias * 100.0)
 
         return g
+    }
+
+    public static func compareSpanningTreeWeights(
+        alg1: SpanningTreeAlgorithm<DefaultWeightedEdge<Int64>>,
+        alg2: SpanningTreeAlgorithm<DefaultWeightedEdge<Int64>>,
+        tolerance: Float64
+    ): Bool {
+        // 比较两种最小生成树的结果是否相等，容差为 tolerance
+        return abs(alg1.getSpanningTree().getWeight() - alg2.getSpanningTree().getWeight()) <= tolerance
     }
 }

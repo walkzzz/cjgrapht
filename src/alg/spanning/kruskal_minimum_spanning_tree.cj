@@ -1,8 +1,8 @@
 package cjgrapht.alg.spanning
 
+import cjgrapht.alg.interfaces.*
 import cjgrapht.graph.*
 import cjgrapht.util.*
-import cjgrapht.alg.interfaces.*
 import std.collection.*
 
 public class KruskalMinimumSpanningTree<V, E> <: SpanningTreeAlgorithm<E> where E <: Equatable<E> & ToString & Hashable,

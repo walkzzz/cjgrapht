@@ -179,4 +179,23 @@ public class MinimumHeap<T> {
     public func clear() {
         heap.clear()
     }
+
+    //  decreaseKey()函数
+    public func decreaseKey(value: T): Bool {
+        var index: ?Int64 = None
+
+        for (i in 0..heap.size) {
+            if (comparator(heap[i], value) == 0) {
+                index = i
+                break
+            }
+        }
+
+        if (index.isNone()) {
+            return false
+        }
+
+        siftUp(index.getOrThrow())
+        return true
+    }
 }
