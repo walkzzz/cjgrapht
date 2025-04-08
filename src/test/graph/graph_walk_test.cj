@@ -57,7 +57,7 @@ public class GraphWalkTest {
 
         Graphs.addAllVertices(graph, ArrayList<Int64>([0, 1, 2, 3]))
 
-        graph.addEdge(0, 1)
+        let e1 = graph.addEdge(0, 1)
         graph.addEdge(1, 2)
         graph.addEdge(2, 3)
 
@@ -210,7 +210,7 @@ public class GraphWalkTest {
 
         // Walk cannot be reversed since reverse arcs do not exist
         @AssertThrows[InvalidGraphWalkException]({
-            gw1.reverse({gw => gw.edgeList.getOrThrow() |> map {p: DefaultEdge<String> => gw1.graph.getEdgeWeight(p)} |> fold (0.0) {p, q => p + q}})
+            gw1.reverse({gw => gw.edgeList.getOrThrow() |> map {p: DefaultEdge<String> => gw.graph.getEdgeWeight(p)} |> fold (0.0) {p, q => p + q}})
         })
     }
 
@@ -229,6 +229,150 @@ public class GraphWalkTest {
 
     @TestCase
     public func testReversePathDirected(): Unit {
-        // TODO: 所有与SimpleDirectedWeightedGraph类相关的测试,该类暂未实现
+        let graph = SimpleDirectedWeightedGraph<Int64, DefaultWeightedEdge<String>>({=> DefaultWeightedEdge<String>()})
+
+        Graphs.addAllVertices(graph, ArrayList<Int>([0, 1, 2, 3]))
+        Graphs.addEdge(graph, 0, 1, 1.0)
+        Graphs.addEdge(graph, 1, 2, 2.0)
+        Graphs.addEdge(graph, 2, 3, 3.0)
+
+        let e1 = Graphs.addEdge(graph, 3, 2, 4.0).getOrThrow()
+        let e2 = Graphs.addEdge(graph, 2, 1, 5.0).getOrThrow()
+        let e3 = Graphs.addEdge(graph, 1, 0, 6.0).getOrThrow()
+
+        let gw1 = GraphWalk<Int64, DefaultWeightedEdge<String>>(graph, 0, 3, ArrayList([0, 1, 2, 3]), None, 0.0)
+        let rev1 = gw1.reverse(
+            {
+                gw => gw.getEdgeList() |> map {p: DefaultWeightedEdge<String> => gw.graph.getEdgeWeight(p)} |>
+                    fold(0.0) {p, q => p + q}
+            })
+
+        rev1.verify()
+        let revPath = GraphWalk<Int64, DefaultWeightedEdge<String>>(graph, 3, 0, None, ArrayList([e1, e2, e3]), 15.0)
+
+        @Expect(revPath, rev1)
+        @Expect(15.0+0.00000001 >= rev1.getWeight())
+        @Expect(15.0-0.00000001 <= rev1.getWeight())
+
+        let rev2 = gw1.reverse()
+        @Expect(15.0+0.00000001 >= rev2.getWeight())
+        @Expect(15.0-0.00000001 <= rev2.getWeight())
+    }
+
+    @TestCase
+    public func testIllegalConcatPath1(): Unit {
+        let graph = SimpleDirectedWeightedGraph<Int64, DefaultWeightedEdge<String>>({=> DefaultWeightedEdge<String>()})
+        graph.addVertex(0)
+
+        let gw1 = GraphWalk<Int64, DefaultWeightedEdge<String>>.emptyWalk(graph)
+        let gw2 = GraphWalk<Int64, DefaultWeightedEdge<String>>.singletonWalk(graph, 0, 10.0)
+        @ExpectThrows[IllegalArgumentException](gw1.concat(gw2, {gw=> gw1.getWeight() + gw2.getWeight()}))
+    }
+
+    @TestCase
+    public func testIllegalConcatPath2(): Unit {
+        let graph = SimpleDirectedWeightedGraph<Int64, DefaultWeightedEdge<String>>({=> DefaultWeightedEdge<String>()})
+
+        graph.addVertex(0)
+        graph.addVertex(1)
+
+        let gw1 = GraphWalk<Int64, DefaultWeightedEdge<String>>.singletonWalk(graph, 0, 10.0)
+        let gw2 = GraphWalk<Int64, DefaultWeightedEdge<String>>.singletonWalk(graph, 1, 12.0)
+        @ExpectThrows[IllegalArgumentException](gw1.concat(gw2, {gw=> gw1.getWeight() + gw2.getWeight()}))
+    }
+
+    @TestCase
+    public func testConcatPath1(): Unit {
+        let graph = SimpleDirectedWeightedGraph<Int64, DefaultEdge<String>>({=> DefaultEdge<String>()})
+
+        Graphs.addAllVertices(graph, ArrayList<Int>([0, 1, 2, 3]))
+        graph.addEdge(0, 1)
+        graph.addEdge(1, 2)
+        let e3 = graph.addEdge(2, 3).getOrThrow()
+        let e4 = graph.addEdge(3, 1).getOrThrow()
+
+        let gw1 = GraphWalk<Int64, DefaultEdge<String>>(graph, 0, 2, ArrayList<Int>([0, 1, 2]), None, 5.0)
+        let gw2 = GraphWalk<Int64, DefaultEdge<String>>(graph, 2, 1, None, ArrayList([e3, e4]), 7.0)
+        let gw3 = gw1.concat(gw2, {gw => gw1.getWeight() + gw2.getWeight()})
+
+        gw3.verify()
+
+        let expected = GraphWalk<Int64, DefaultEdge<String>>(graph, 0, 1, ArrayList<Int>([0, 1, 2, 3, 1]), None, 12.0)
+
+        @Expect(expected, gw3)
+
+        @Expect(12.0+0.00000001 >= gw3.getWeight())
+        @Expect(12.0-0.00000001 <= gw3.getWeight())
+    }
+
+    @TestCase
+    public func testConcatPathWithSingleton(): Unit {
+        let graph = SimpleDirectedWeightedGraph<Int64, DefaultEdge<String>>({=> DefaultEdge<String>()})
+
+        Graphs.addAllVertices(graph, ArrayList<Int>([0, 1]))
+        graph.addEdge(0, 1)
+
+        let gw1 = GraphWalk<Int64, DefaultEdge<String>>(graph, 0, 1, ArrayList<Int>([0, 1]), None, 5.0)
+        let gw2 = GraphWalk<Int64, DefaultEdge<String>>.singletonWalk(graph, 1, 10.0)
+        let gw3 = gw1.concat(gw2, {gw => gw1.getWeight() + gw2.getWeight()})
+
+        gw3.verify()
+        // Concatenation with singleton shouldn't result in a different path.
+        @Expect(gw1, gw3)
+    }
+
+    @TestCase
+    public func testHashCode_Empty(): Unit {
+        let graph: Graph<Int64, DefaultEdge<String>> = SimpleGraph<Int64, DefaultEdge<String>>(
+            {=> DefaultEdge<String>()})
+
+        graph.addVertex(0)
+
+        // empty path
+        let gw1 = GraphWalk<Int64, DefaultEdge<String>>(graph, None, None, ArrayList<Int64>(),
+            ArrayList<DefaultEdge<String>>(), 0.0)
+        @Expect(gw1.hashCode(),1)
+    }
+
+    @TestCase
+    public func testHashCode_01(): Unit {
+        let graph1 = SimpleDirectedWeightedGraph<Int64, DefaultEdge<String>>({=> DefaultEdge<String>()})
+
+        Graphs.addAllVertices(graph1, ArrayList<Int>([0, 1, 2]))
+        graph1.addEdge(0, 1)
+        graph1.addEdge(1, 2)
+
+        let gw1 = GraphWalk<Int64, DefaultEdge<String>>(graph1, 0, 2, ArrayList<Int>([0, 1, 2]), None, 5.0)
+        let gw2 = GraphWalk<Int64, DefaultEdge<String>>(graph1, 0, 2, ArrayList<Int>([0, 1, 2]), None, 5.0)
+        @Expect(gw1.hashCode() == gw2.hashCode())
+
+        let graph2 = SimpleDirectedWeightedGraph<Int64, DefaultEdge<String>>({=> DefaultEdge<String>()})
+
+        Graphs.addAllVertices(graph2, ArrayList<Int>([0, 1]))
+        graph2.addEdge(0, 1)
+
+        let gw3 = GraphWalk<Int64, DefaultEdge<String>>(graph2, 0, 1, ArrayList<Int>([0, 1]), None, 2.0)
+        @Expect(gw1.hashCode() != gw3.hashCode())
+    }
+
+    @TestCase
+    public func testHashCode_02(): Unit {
+        let graph1 = SimpleDirectedWeightedGraph<Int64, DefaultEdge<String>>({=> DefaultEdge<String>()})
+
+        Graphs.addAllVertices(graph1, ArrayList<Int>([0, 1, 2, 3]))
+        graph1.addEdge(0, 1)
+        graph1.addEdge(1, 2)
+        let e3 = graph1.addEdge(2, 3).getOrThrow()
+        let e4 = graph1.addEdge(3, 1).getOrThrow()
+
+        let gw1 = GraphWalk<Int64, DefaultEdge<String>>(graph1, 2, 1, None, ArrayList([e3, e4]), 7.0)
+        let gw2 = GraphWalk<Int64, DefaultEdge<String>>(graph1, 2, 1, None, ArrayList([e3, e4]), 7.0)
+        @Expect(gw1.hashCode() == gw2.hashCode())
+
+        let graph2 = SimpleDirectedWeightedGraph<Int64, DefaultEdge<String>>({=> DefaultEdge<String>()})
+        graph1.addEdge(0, 3)
+
+        let gw3 = GraphWalk<Int64, DefaultEdge<String>>(graph1, 2, 1, None, ArrayList([e3]), 7.0)
+        @Expect(gw1.hashCode() != gw3.hashCode())
     }
 }

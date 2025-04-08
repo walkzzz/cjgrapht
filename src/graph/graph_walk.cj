@@ -404,5 +404,25 @@ public class GraphWalk<V, E> <: GraphPath<V, E> & Equatable<GraphWalk<V, E>> whe
         return GraphWalk<V, E>(graph, v, v, ArrayList<V>([v]), ArrayList<E>(), weight)
     }
 
-    // TODO函数：hashCode相关方法
+    public func hashCode(): Int64 {
+        if (isEmpty()) {
+            // Empty path
+            return 1;
+        }
+        
+        var hasher = DefaultHasher()
+        hasher.write(startVertex.hashCode())
+        hasher.write(endVertex.hashCode())
+
+        if (!edgeList.isNone()) {
+            for (e in edgeList.getOrThrow()) {
+                hasher.write(e.hashCode())
+            }
+        } else {
+            for (v in vertexList.getOrThrow()) {
+                hasher.write(v.hashCode())
+            }
+        }
+        return hasher.finish()
+    }
 }
