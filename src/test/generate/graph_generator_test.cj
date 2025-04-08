@@ -106,7 +106,23 @@ public class GraphGeneratorTest {
         @Expect(empty.vertexSet().isEmpty(), true)
 
     }
-    // TODO: testCompleteBipartiteGraphGenerator, testCompleteBipartiteGraphGeneratorWithPreexistingVertices
+
+    @TestCase
+    public func testCompleteBipartiteGraphGenerator(){
+        let completeBipartiteGraph: Graph<Int, DefaultEdge<String>> = SimpleGraph<Int, DefaultEdge<String>>(
+            SupplierUtil<String>.createIntegerSupplier(), SupplierUtil<String>.DEFAULT_EDGE_SUPPLIER, false
+        )
+
+        let completeBipartiteGenerator:CompleteBipartiteGraphGenerator<Int, DefaultEdge<String>> = 
+            CompleteBipartiteGraphGenerator<Int,DefaultEdge<String>>(10, 4)
+
+        completeBipartiteGenerator.generateGraph(completeBipartiteGraph)
+        
+        @Expect(14, completeBipartiteGraph.vertexSet().size)
+        @Expect(40, completeBipartiteGraph.edgeSet().size)
+
+    }
+    // TODO: testCompleteBipartiteGraphGeneratorWithPreexistingVertices
     // TODO: testHyperCubeGraphGenerator, testStarGraphGenerator, testGridGraphGenerator, validateGridGraphGenerator
 
 }
