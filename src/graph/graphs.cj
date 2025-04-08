@@ -208,10 +208,9 @@ public class Graphs<V, E> where E <: Equatable<E> & ToString, V <: Equatable<V> 
         return !graph.incomingEdgesOf(vertex).isEmpty()
     }
 
-    public static func getVertexToIntegerMapping(graph:Graph<V, E>):VertexToIntegerMapping<V>
-    {
-        return  VertexToIntegerMapping<V>(graph.vertexSet())
+    public static func getVertexToIntegerMapping(graph: Graph<V, E>): VertexToIntegerMapping<V> {
+        return VertexToIntegerMapping<V>(graph.vertexSet())
     }
-    
+
     // TODO 函数：AsUndirectedGraph以及predicate接口相关的方法
 }

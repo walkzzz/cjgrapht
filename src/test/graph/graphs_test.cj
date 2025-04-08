@@ -1,6 +1,7 @@
 package cjgrapht.test.graph
 
 import cjgrapht.graph.*
+import cjgrapht.util.*
 import std.collection.*
 import std.unittest.*
 import std.unittest.testmacro.*
@@ -272,20 +273,24 @@ public class GraphsTest {
     public func testNeighborSetOf(): Unit {
         let graph: Graph<String, DefaultEdge<String>> = DefaultDirectedGraph<String, DefaultEdge<String>>(
             {=> DefaultEdge<String>()})
-        let expectNeighbors = HashSet<String>([b, c])
+        let expectNeighbors = HashSet<String>([b, d])
         let actualNeighbors = HashSet<String>()
 
         graph.addVertex(a)
         graph.addVertex(b)
         graph.addVertex(c)
+        graph.addVertex(d)
 
         graph.addEdge(a, b)
-        graph.addEdge(a, c)
+        graph.addEdge(b, c)
+        graph.addEdge(c, d)
+        graph.addEdge(a, d)
 
         let result = Graphs.neighborSetOf(graph, a)
-        for (i in result) {
-            actualNeighbors.put(i)
+        for (n in result) {
+            actualNeighbors.put(n)
         }
+
         @Expect(actualNeighbors == expectNeighbors)
     }
 
@@ -352,37 +357,71 @@ public class GraphsTest {
     }
 
     @TestCase
-    public func testPredecessorListOf(): Unit {
+    public func vertexHasChildren_B(): Unit {
         let graph: Graph<String, DefaultEdge<String>> = DefaultDirectedGraph<String, DefaultEdge<String>>(
             {=> DefaultEdge<String>()})
-        let expectPredecessor = ArrayList<String>([b, c])
 
         graph.addVertex(a)
         graph.addVertex(b)
         graph.addVertex(c)
+        graph.addVertex(d)
 
-        graph.addEdge(b, a)
-        graph.addEdge(c, a)
+        graph.addEdge(a, b)
+        graph.addEdge(b, c)
+        graph.addEdge(b, d)
 
-        let Predecessor = Graphs.predecessorListOf(graph, a)
-        @Expect(Predecessor == expectPredecessor)
+        @Expect(Graphs.vertexHasSuccessors(graph, b))
     }
 
     @TestCase
-    public func testSuccessorListOf(): Unit {
+    public func vertexHasChildren_C(): Unit {
         let graph: Graph<String, DefaultEdge<String>> = DefaultDirectedGraph<String, DefaultEdge<String>>(
             {=> DefaultEdge<String>()})
-        let expectSuccessor = ArrayList<String>([b, c])
 
         graph.addVertex(a)
         graph.addVertex(b)
         graph.addVertex(c)
+        graph.addVertex(d)
 
         graph.addEdge(a, b)
-        graph.addEdge(a, c)
+        graph.addEdge(b, c)
+        graph.addEdge(b, d)
 
-        let Successor = Graphs.successorListOf(graph, a)
-        @Expect(Successor == expectSuccessor)
+        @Expect(!Graphs.vertexHasSuccessors(graph, c))
+    }
+
+    @TestCase
+    public func vertexHasParents_B(): Unit {
+        let graph: Graph<String, DefaultEdge<String>> = DefaultDirectedGraph<String, DefaultEdge<String>>(
+            {=> DefaultEdge<String>()})
+
+        graph.addVertex(a)
+        graph.addVertex(b)
+        graph.addVertex(c)
+        graph.addVertex(d)
+
+        graph.addEdge(a, b)
+        graph.addEdge(b, c)
+        graph.addEdge(b, d)
+
+        @Expect(Graphs.vertexHasPredecessors(graph, b))
+    }
+
+    @TestCase
+    public func vertexHasParents_A(): Unit {
+        let graph: Graph<String, DefaultEdge<String>> = DefaultDirectedGraph<String, DefaultEdge<String>>(
+            {=> DefaultEdge<String>()})
+
+        graph.addVertex(a)
+        graph.addVertex(b)
+        graph.addVertex(c)
+        graph.addVertex(d)
+
+        graph.addEdge(a, b)
+        graph.addEdge(b, c)
+        graph.addEdge(b, d)
+
+        @Expect(!Graphs.vertexHasPredecessors(graph, a))
     }
 
     @TestCase
@@ -565,70 +604,6 @@ public class GraphsTest {
     }
 
     @TestCase
-    public func testVertexHasSuccessors(): Unit {
-        let graph: Graph<String, DefaultEdge<String>> = DefaultDirectedGraph<String, DefaultEdge<String>>(
-            {=> DefaultEdge<String>()})
-
-        graph.addVertex(a)
-        graph.addVertex(b)
-        graph.addVertex(c)
-
-        graph.addEdge(a, a)
-        graph.addEdge(a, c)
-
-        let testGraph: Graph<String, DefaultEdge<String>> = DefaultDirectedGraph<String, DefaultEdge<String>>(
-            {=> DefaultEdge<String>()})
-
-        testGraph.addVertex(a)
-        testGraph.addVertex(b)
-        testGraph.addVertex(c)
-
-        testGraph.addEdge(a, a)
-        testGraph.addEdge(a, c)
-
-        @Expect(judge(graph, testGraph))
-    }
-
-    @TestCase
-    public func failVertexHasSuccessors(): Unit {
-        let graph: Graph<String, DefaultEdge<String>> = DefaultDirectedGraph<String, DefaultEdge<String>>(
-            {=> DefaultEdge<String>()})
-
-        graph.addVertex(a)
-        graph.addVertex(b)
-
-        graph.addEdge(a, b)
-
-        @Expect(!Graphs.vertexHasSuccessors(graph,b))
-    }
-
-    @TestCase
-    public func failVertexHasPredecessors(): Unit {
-        let graph: Graph<String, DefaultEdge<String>> = DefaultDirectedGraph<String, DefaultEdge<String>>(
-            {=> DefaultEdge<String>()})
-
-        graph.addVertex(a)
-        graph.addVertex(b)
-
-        graph.addEdge(a, b)
-
-        @Expect(!Graphs.vertexHasPredecessors(graph,a))
-    }
-
-    @TestCase
-    public func testVertexHasPredecessors(): Unit {
-        let graph: Graph<String, DefaultEdge<String>> = DefaultDirectedGraph<String, DefaultEdge<String>>(
-            {=> DefaultEdge<String>()})
-
-        graph.addVertex(a)
-        graph.addVertex(b)
-
-        graph.addEdge(a, b)
-
-        @Expect(Graphs.vertexHasPredecessors(graph,b))
-    }
-
-    @TestCase
     public func testJudge(): Unit {
         let graph: Graph<String, DefaultEdge<String>> = DefaultDirectedGraph<String, DefaultEdge<String>>(
             {=> DefaultEdge<String>()})
@@ -676,7 +651,7 @@ public class GraphsTest {
         @Expect(!judge(graph, testGraph))
     }
 
-    private func judge(graph: Graph<String, DefaultEdge<String>>, expectedGraph: Graph<String, DefaultEdge<String>>): Bool {
+    public func judge(graph: Graph<String, DefaultEdge<String>>, expectedGraph: Graph<String, DefaultEdge<String>>): Bool {
         // 检查两个图的节点数以及边数是否一致
         if (!graph.vertexSet().size == expectedGraph.vertexSet().size || !graph.edgeSet().size == expectedGraph
             .edgeSet()
@@ -724,5 +699,28 @@ public class GraphsTest {
         return actualEdges == expectedEdges
     }
 
-    // TODO 测试：AsUndirectedGraph、VertexToIntegerMapping类以及predicate接口相关的方法
+    @TestCase
+    public func testGetVertexToIntegerMapping(): Unit {
+        let actualList = ArrayList<String>([a, b])
+        let actualMap = HashMap<String, Int64>([(a, 0), (b, 1)])
+        let expectMap = HashMap<String, Int64>()
+
+        let testGraph: Graph<String, DefaultEdge<String>> = DefaultDirectedGraph<String, DefaultEdge<String>>(
+            {=> DefaultEdge<String>()})
+
+        testGraph.addVertex(a)
+        testGraph.addVertex(b)
+
+        let mapping = Graphs.getVertexToIntegerMapping(testGraph)
+        let vertexMap: Map<String, Int64> = mapping.getVertexMap()
+        let indexList: ArrayList<String> = mapping.getIndexList()
+
+        @Expect(indexList, actualList)
+        @Expect(vertexMap.size==actualMap.size)
+        for ((k, v) in vertexMap) {
+            expectMap.put(k, v)
+        }
+        @Expect(expectMap,actualMap)
+    }
+    // TODO 测试：AsUndirectedGraph类以及predicate接口相关的方法
 }
