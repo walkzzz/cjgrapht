@@ -90,8 +90,7 @@ public abstract class AbstractBaseGraph<V, E> <: AbstractGraph<V, E> & Graph<V, 
         }
 
         if (!`type`.isAllowingMultipleEdges()) {
-            let e = specifics.createEdgeToTouchingVerticesIfAbsent(sourceVertex, targetVertex, edgeSupplier.getOrThrow()
-            )
+            let e = specifics.createEdgeToTouchingVerticesIfAbsent(sourceVertex, targetVertex, edgeSupplier.getOrThrow())
             if (e.isSome()) {
                 var edgeAdded = false
                 try {

@@ -8,7 +8,7 @@ import std.collection.*
 public abstract class BaseKDisjointShortestPathsAlgorithm<V, E> <: KShortestPathAlgorithm<V, E> where E <: Equatable<E> & ToString & Hashable,
 V <: Equatable<V> & ToString & Hashable {
     protected var workingGraph: Graph<V, E>
-    protected let pathList: ArrayList<ArrayList<E>> 
+    protected var pathList: ArrayList<ArrayList<E>> 
     protected let originalGraph: Graph<V, E>
     private var validEdges: Set<E>
 
@@ -43,6 +43,8 @@ V <: Equatable<V> & ToString & Hashable {
                 this.originalGraph.getVertexSupplier(), this.originalGraph.getEdgeSupplier()),
             HashMap<E, Float64>(), false)
         Graphs.addGraph(workingGraph, this.originalGraph)
+
+        this.pathList = ArrayList<ArrayList<E>>()
 
         var currentPath = match (calculateShortestPath(startVertex, endVertex)) {
             case None => return ArrayList<GraphPath<V, E>>()

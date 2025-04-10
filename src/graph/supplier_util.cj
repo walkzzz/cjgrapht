@@ -31,8 +31,7 @@ public class SupplierUtil<T> where T <: Hashable & ToString & Equatable<T> {
     }
 
     public static func createDefaultWeightedEdgeSupplier(): () -> DefaultWeightedEdge<T> {
-        // TODO
-        throw Exception("Not implemented yet")
+        return DEFAULT_WEIGHTED_EDGE_SUPPLIER.getOrThrow()
     }
 
     public static func createLongSupplier(): () -> Int64 {
