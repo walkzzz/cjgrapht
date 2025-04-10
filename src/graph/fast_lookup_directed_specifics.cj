@@ -58,7 +58,7 @@ public class FastLookupDirectedSpecifics<V, E> <: DirectedSpecifics<V, E> where 
     public override func createEdgeToTouchingVerticesIfAbsent(sourceVertex: V, targetVertex: V, edgeSupplier: () -> E): ?E {
         let edge = getEdge(sourceVertex, targetVertex)
         if (edge.isSome()) {
-            return edge
+            return None
         }
 
         let e = edgeSupplier()
