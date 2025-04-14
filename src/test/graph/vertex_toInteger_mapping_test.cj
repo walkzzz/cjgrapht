@@ -28,7 +28,7 @@ public class VertexToIntegerMappingTest {
         let numTests: Int64 = 1024
         let supplier: () -> String = SupplierUtil<String>.createStringSupplier(random.nextInt64(100))
 
-        for (test in 0..numTests) {
+        for (_ in 0..numTests) {
             var n: Int64 = 10 + random.nextInt64(1024)
             var vertices = HashSet<String>()
 
