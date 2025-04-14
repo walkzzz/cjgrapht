@@ -57,7 +57,7 @@ public class GraphWalkTest {
 
         Graphs.addAllVertices(graph, ArrayList<Int64>([0, 1, 2, 3]))
 
-        let e1 = graph.addEdge(0, 1)
+        graph.addEdge(0, 1)
         graph.addEdge(1, 2)
         graph.addEdge(2, 3)
 
@@ -266,7 +266,7 @@ public class GraphWalkTest {
 
         let gw1 = GraphWalk<Int64, DefaultWeightedEdge<String>>.emptyWalk(graph)
         let gw2 = GraphWalk<Int64, DefaultWeightedEdge<String>>.singletonWalk(graph, 0, 10.0)
-        @ExpectThrows[IllegalArgumentException](gw1.concat(gw2, {gw=> gw1.getWeight() + gw2.getWeight()}))
+        let _ = @ExpectThrows[IllegalArgumentException](gw1.concat(gw2, {_=> gw1.getWeight() + gw2.getWeight()}))
     }
 
     @TestCase
@@ -278,7 +278,7 @@ public class GraphWalkTest {
 
         let gw1 = GraphWalk<Int64, DefaultWeightedEdge<String>>.singletonWalk(graph, 0, 10.0)
         let gw2 = GraphWalk<Int64, DefaultWeightedEdge<String>>.singletonWalk(graph, 1, 12.0)
-        @ExpectThrows[IllegalArgumentException](gw1.concat(gw2, {gw=> gw1.getWeight() + gw2.getWeight()}))
+        let _ = @ExpectThrows[IllegalArgumentException](gw1.concat(gw2, {_=> gw1.getWeight() + gw2.getWeight()}))
     }
 
     @TestCase
@@ -293,7 +293,7 @@ public class GraphWalkTest {
 
         let gw1 = GraphWalk<Int64, DefaultEdge<String>>(graph, 0, 2, ArrayList<Int>([0, 1, 2]), None, 5.0)
         let gw2 = GraphWalk<Int64, DefaultEdge<String>>(graph, 2, 1, None, ArrayList([e3, e4]), 7.0)
-        let gw3 = gw1.concat(gw2, {gw => gw1.getWeight() + gw2.getWeight()})
+        let gw3 = gw1.concat(gw2, {_ => gw1.getWeight() + gw2.getWeight()})
 
         gw3.verify()
 
@@ -314,7 +314,7 @@ public class GraphWalkTest {
 
         let gw1 = GraphWalk<Int64, DefaultEdge<String>>(graph, 0, 1, ArrayList<Int>([0, 1]), None, 5.0)
         let gw2 = GraphWalk<Int64, DefaultEdge<String>>.singletonWalk(graph, 1, 10.0)
-        let gw3 = gw1.concat(gw2, {gw => gw1.getWeight() + gw2.getWeight()})
+        let gw3 = gw1.concat(gw2, {_ => gw1.getWeight() + gw2.getWeight()})
 
         gw3.verify()
         // Concatenation with singleton shouldn't result in a different path.

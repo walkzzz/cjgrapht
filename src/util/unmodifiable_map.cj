@@ -44,7 +44,9 @@ public class MapAsUnmodifiableMap<K, V> <: UnmodifiableMap<K, V> where K <: Equa
         return map[k]
     }
 
-    public operator func [](_: K, value!: V): Unit {}
+    public operator func [](_: K, value!: V): Unit {
+        let _ = value // avoid warning
+    }
 
     public func get(k: K): Option<V> {
         return map[k]
