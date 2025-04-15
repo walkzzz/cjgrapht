@@ -64,7 +64,7 @@ public class ZhangShashaTreeEditDistance<V, E> where E <: Equatable<E> & ToStrin
         this.insertCost = insertCost
         this.removeCost = removeCost
         this.changeCost = changeCost
-        //TODO isTree方法待实现
+        // isTree方法待实现
         // if (!GraphTests<V, E>.isTree(tree1)) {
         //     throw IllegalArgumentException("The first graph must be a tree!")
         // }

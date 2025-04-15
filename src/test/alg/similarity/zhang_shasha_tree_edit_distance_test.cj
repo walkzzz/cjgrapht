@@ -13,7 +13,7 @@ import std.unittest.testmacro.*
 
 @Test
 public class ZhangShashaTreeEditDistanceTest {
-    //图
+    // 部分测试用图
     let articleTree1 = ArrayList<ArrayList<Int64>>([ArrayList<Int64>([1, 2]), ArrayList<Int64>([1, 3]),
         ArrayList<Int64>([2, 4]), ArrayList<Int64>([2, 5]), ArrayList<Int64>([5, 6])])
     let articleTree2 = ArrayList<ArrayList<Int64>>([ArrayList<Int64>([1, 5]), ArrayList<Int64>([1, 3]), 
@@ -149,8 +149,8 @@ public class ZhangShashaTreeEditDistanceTest {
         )
     }
     
-    //测试 ZhangShashaTreeEditDistance 算法在 tree1 和 tree2 实例上的效果。
-    //此方法期望获得的编辑距离值等于 expectedDistance，且编辑操作列表等于   expectedEditOperations
+    // 测试 ZhangShashaTreeEditDistance 算法在 tree1 和 tree2 实例上的效果。
+    // 此方法期望获得的编辑距离值等于 expectedDistance，且编辑操作列表等于 expectedEditOperations
     private static func testOnTrees(
         tree1: Graph<Int64, DefaultEdge<Int64>>, root1: Int64, tree2: Graph<Int64, DefaultEdge<Int64>>, root2: Int64, 
         expectedDistance: Float64, expectedEditOperations: HashSet<EditOperation<Int64>>) {
@@ -162,7 +162,7 @@ public class ZhangShashaTreeEditDistanceTest {
             @Expect(expectedEditOperations, HashSet(actualEditOperations))
         }
 
-    //读取以 representation 格式提供的图
+    // 读取以 representation 格式提供的图
     private static func readGraph(representation: ArrayList<ArrayList<Int64>>): Graph<Int64, DefaultEdge<Int64>> {
         let graph = SimpleGraph<Int64, DefaultEdge<Int64>>({ => DefaultEdge<Int64>()})
         for (ints in representation) {
@@ -173,7 +173,7 @@ public class ZhangShashaTreeEditDistanceTest {
         return graph
     }
 
-    //返回一个有一个节点的图
+    // 返回一个有一个节点的图
     private static func getGraphWithOneVertex(): Graph<Int64, DefaultEdge<Int64>> {
         let graph = SimpleGraph<Int64, DefaultEdge<Int64>>({ => DefaultEdge<Int64>()})
         graph.addVertex(1)
