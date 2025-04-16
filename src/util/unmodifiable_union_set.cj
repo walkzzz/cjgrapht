@@ -35,7 +35,7 @@ public interface UnmodifiableUnionSet<T> <: Set<T> where T <: Equatable<T> {
         throw UnsupportedException("This operation is currently unsuppored")
     }
 
-    func subsetOf(_: Set<T>) {  //TODO
+    func subsetOf(_: Set<T>) { //TODO
         throw UnsupportedException("This operation is currently unsuppored")
     }
 
@@ -94,6 +94,8 @@ public class SetAsUnmodifiableUnionSet<T> <: UnmodifiableUnionSet<T> where T <: 
         }
     }
 }
+
+//TODO EquatableCollectionAsUnmodifiableUnionSet
 
 private class SetSizeOrdering<T> where T <: Equatable<T> {
     let bigger: Set<T>
