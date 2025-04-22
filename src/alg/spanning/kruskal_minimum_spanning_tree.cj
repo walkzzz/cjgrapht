@@ -13,22 +13,13 @@ public class KruskalMinimumSpanningTree<V, E> <: SpanningTreeAlgorithm<E> where 
         this.graph = graph
     }
 
-    public func compareEdge(edge1: E, edge2: E): Ordering {
-        let weight1: Float64 = graph.getEdgeWeight(edge1)
-        let weight2: Float64 = graph.getEdgeWeight(edge2)
-        if (weight1 <= weight2) {
-            return Ordering.LT
-        }
-        return Ordering.GT
-    }
-
     public func getSpanningTree(): SpanningTree<E> {
         let forest: UnionFind<V> = UnionFind<V>(graph.vertexSet())
         let allEdges: ArrayList<E> = ArrayList<E>(graph.edgeSet())
         let edgeList: Set<E> = HashSet<E>()
         var spanningTreeCost: Float64 = 0.0
 
-        allEdges.sortBy(stable: false, comparator: compareEdge)
+        allEdges.sortBy(stable: false, comparator: {e1: E, e2: E => graph.getEdgeWeight(e1).compare(graph.getEdgeWeight(e2))})
 
         for (edge in allEdges) {
             let source: V = graph.getEdgeSource(edge)

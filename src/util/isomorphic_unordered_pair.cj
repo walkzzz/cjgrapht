@@ -26,4 +26,8 @@ public class IsomorphicUnorderedPair<T> <: IsomorphicPair<T> & Equatable<Isomorp
         }
         return hasher.finish()
     }
+
+    public static func of(first: T, second: T): IsomorphicUnorderedPair<T> {
+        return IsomorphicUnorderedPair<T>(first, second)
+    }
 }

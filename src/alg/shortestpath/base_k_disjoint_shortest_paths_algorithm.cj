@@ -130,13 +130,13 @@ V <: Equatable<V> & ToString & Hashable {
     }
 
     private func findValidEdges() {
-        let validEdgesMap = HashMap<UnorderedPair<V>, E>()
-        let insertionOrder = ArrayList<UnorderedPair<V>>()
+        let validEdgesMap = HashMap<IsomorphicUnorderedPair<V>, E>()
+        let insertionOrder = ArrayList<IsomorphicUnorderedPair<V>>()
         for (path in pathList) {
             for (e in path) {
                 let v = getEdgeSource(e)
                 let u = getEdgeTarget(e)
-                let edgePair = UnorderedPair<V>(v, u)
+                let edgePair = IsomorphicUnorderedPair<V>(v, u)
                 // 如果边对之前没有出现过，记录插入顺序
                 if (!validEdgesMap.contains(edgePair)) {
                     insertionOrder.append(edgePair)
