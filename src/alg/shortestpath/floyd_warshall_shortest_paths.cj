@@ -24,14 +24,7 @@ public class FloydWarshallShortestPaths<V, E> <: BaseShortestPathAlgorithm<V, E>
 
         vertices = ArrayList<V>(graph.vertexSet())
         // 使用Lambda表达式作为comparator对vertices排序
-        let compareVertex = {
-            v1: V, v2: V => if (graph.degreeOf(v1) <= graph.degreeOf(v2)) {
-                return Ordering.LT;
-            } else {
-                return Ordering.GT;
-            }
-        }
-        vertices.sortBy(stable: true, comparator: compareVertex)
+        vertices.sortBy(stable: true, comparator: {v1: V, v2: V => graph.degreeOf(v1).compare(graph.degreeOf(v2))})
 
         degrees = ArrayList<Int64>()
         vertexIndices = HashMap<V, Int64>(vertices.size)
