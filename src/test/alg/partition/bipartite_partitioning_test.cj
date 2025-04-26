@@ -154,7 +154,7 @@ public class BipartitePartitoningTest {
     public func testBipartite2(): Unit {
         let random = Random(0x88)
 
-        for (i in 0..100) {
+        for (_ in 0..100) {
             let graph: Graph<Int, DefaultEdge<String>> = SimpleGraph<Int, DefaultEdge<String>>(
                 SupplierUtil<Int>.createIntegerSupplier(), SupplierUtil<String>.DEFAULT_EDGE_SUPPLIER, false)
             let n1: Int = 1 + random.nextInt64(100)
@@ -182,7 +182,7 @@ public class BipartitePartitoningTest {
     @TestCase
     func testForest(): Unit {
         var random: Random = Random(0x88)
-        for (i in 0..100) {
+        for (_ in 0..100) {
             let graph: Graph<Int, DefaultEdge<String>> = SimpleGraph<Int, DefaultEdge<String>>(
                 SupplierUtil<Int>.createIntegerSupplier(), SupplierUtil<String>.DEFAULT_EDGE_SUPPLIER, false)
             let t: Int = 10 + random.nextInt64(50)

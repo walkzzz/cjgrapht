@@ -13,7 +13,7 @@ public class KatzCentrality<V, E> <: VertexScoringAlgorithm<V, Float64> where E 
     private static let DAMPING_FACTOR_DEFAULT: Float64 = 0.01
 
     private static func exogenousFactorDefaultFunction<V>(): (V) -> Float64 {
-        return { x => Float64(1) }
+        return { _ => Float64(1) }
     }
 
     protected let g: Graph<V, E>
