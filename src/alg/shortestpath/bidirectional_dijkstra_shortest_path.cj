@@ -33,7 +33,8 @@ public class BidirectionalDijkstraShortestPath<V, E> <: BaseBidirectionalShortes
     }
 
     public static func findPathBetween<V, E>(graph: Graph<V, E>, source: V, sink: V): ?GraphPath<V, E>
-        where E <: Equatable<E> & ToString & Hashable, V <: Equatable<V> & ToString & Hashable {
+        where E <: Equatable<E> & ToString & Hashable, 
+              V <: Equatable<V> & ToString & Hashable {
         let dijkstra = BidirectionalDijkstraShortestPath<V, E>(graph, Float64.Inf)
         return dijkstra.getPath(source, sink)
     }
@@ -79,8 +80,7 @@ public class BidirectionalDijkstraShortestPath<V, E> <: BaseBidirectionalShortes
                 break
             }
 
-            let node = frontier.heap.extractMin().getOrThrow()
-            let (v, vDistance) = node
+            let (v, vDistance) = frontier.heap.extractMin().getOrThrow()
 
             for (e in frontier.graph.outgoingEdgesOf(v)) {
                 let u = Graphs.getOppositeVertex(frontier.graph, e, v)
@@ -104,17 +104,16 @@ public class BidirectionalDijkstraShortestPath<V, E> <: BaseBidirectionalShortes
             otherFrontier = tmp
         }
 
-        if (bestPath < Float64.Inf && bestPath > -Float64.Inf) {
-            if (bestPath <= radius) {
-                return createPath(graph, forwardFrontier, backwardFrontier, bestPath, source, bestPathCommonVertex.getOrThrow(), sink)
-            } else {
+        if (bestPath != Float64.Inf && bestPath <= radius) {
+            if (bestPathCommonVertex.isNone()) {
                 return createEmptyPath(source, sink)
             }
+            let commonVertex = bestPathCommonVertex.getOrThrow()
+            return createPath(graph, forwardFrontier, backwardFrontier, bestPath, source, commonVertex, sink)
         } else {
             return createEmptyPath(source, sink)
         }
     }
-
 }
 
 
@@ -155,7 +154,7 @@ public class DijkstraSearchFrontier<V, E> <: BaseSearchFrontier<V, E>
         }
 
         if (shouldUpdate) {
-            seen.put(v, (newDistance, e))
+            seen[v] =  (newDistance, e)
 
             var indexToRemove: ?Int64 = None
 
@@ -176,21 +175,19 @@ public class DijkstraSearchFrontier<V, E> <: BaseSearchFrontier<V, E>
     }
 
     public override func getDistance(v: V): Float64 {
-        let node = seen.get(v)
-        if (node.isNone())  {
+        if (!seen.contains(v))  {
             return Float64.Inf
         } else {
-            let (dist, _) = node.getOrThrow()
+            let (dist, _) = seen[v]
             return dist
         }
     }
 
     public override func getTreeEdge(v: V): ?E {
-        let node = seen.get(v)
-        if (node.isNone())  {
+        if (!seen.contains(v))  {
             return None
         } else {
-            let (_, edge) = node.getOrThrow()
+            let (_, edge) = seen[v]
             return edge
         }
     }
