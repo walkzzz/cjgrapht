@@ -23,24 +23,35 @@ public abstract class BaseBidirectionalShortestPathAlgorithm<V, E>
         sink: V
     ): GraphPath<V, E>
         where E <: Equatable<E> & ToString & Hashable,
-            V <: Equatable<V> & ToString & Hashable {
+              V <: Equatable<V> & ToString & Hashable {
 
         let edgeList = ArrayList<E>()
+        let vertexList = ArrayList<V>()
 
         // traverse forward path
         var v = common
-        while (v != source) {
-            let e: E = forwardFrontier.getTreeEdge(v).getOrThrow()
-            edgeList.insert(0, e)
-            v = graph.getEdgeSource(e)
+        while (true) {
+            let e = forwardFrontier.getTreeEdge(v)
+            if (e.isNone()) {
+                break
+            }
+
+            edgeList.insert(0, e.getOrThrow())
+            v = Graphs.getOppositeVertex(graph, e.getOrThrow(), v)
+            vertexList.insert(0, v)
         }
 
         // traverse reverse path
         v = common
-        while (v != sink) {
-            let e: E = backwardFrontier.getTreeEdge(v).getOrThrow()
-            edgeList.insert(edgeList.size, e)
-            v = graph.getEdgeTarget(e)
+        while (true) {
+            let e = backwardFrontier.getTreeEdge(v)
+            if (e.isNone()) {
+                break
+            }
+
+            edgeList.append(e.getOrThrow())
+            v = Graphs.getOppositeVertex(graph, e.getOrThrow(), v)
+            vertexList.append(v)
         }
 
         return GraphWalk<V, E>(graph, source, sink, edgeList, weight)
