@@ -26,7 +26,7 @@ public class PalmerHamiltonianCycleTest {
         graph.addEdge("B", "D")
         graph.addEdge("C", "D")
 
-        let tour = PalmerHamiltonianCycle<String, DefaultEdge<String>>().getTour(graph)
+        let tour = PalmerHamiltonianCycle<String, DefaultEdge<String>>().getTour(graph).getOrThrow()
         assertHamiltonian(graph, tour)
     }
 
@@ -43,7 +43,7 @@ public class PalmerHamiltonianCycleTest {
                 graph.addEdge(i, (i + 1)%10)
             }
 
-            let tour = PalmerHamiltonianCycle<Int64, DefaultEdge<String>>().getTour(graph)
+            let tour = PalmerHamiltonianCycle<Int64, DefaultEdge<String>>().getTour(graph).getOrThrow()
 
             assertHamiltonian(graph, tour)
         })
@@ -83,7 +83,7 @@ public class PalmerHamiltonianCycleTest {
                 }
             }
 
-            let tour = PalmerHamiltonianCycle<Int64, DefaultEdge<Int64>>().getTour(graph)
+            let tour = PalmerHamiltonianCycle<Int64, DefaultEdge<Int64>>().getTour(graph).getOrThrow()
             assertHamiltonian(graph, tour)
         }
     }
@@ -124,7 +124,7 @@ public class PalmerHamiltonianCycleTest {
                 }
             } while (changed)
 
-            let tour = PalmerHamiltonianCycle<Int64, DefaultEdge<Int64>>().getTour(graph)
+            let tour = PalmerHamiltonianCycle<Int64, DefaultEdge<Int64>>().getTour(graph).getOrThrow()
 
             assertHamiltonian(graph, tour)
         }
@@ -177,7 +177,7 @@ public class PalmerHamiltonianCycleTest {
     // @Tag("slow")
     public func testBigGraph() {
         generateBigGraph()
-        let tour = PalmerHamiltonianCycle<Int64, DefaultEdge<Int64>>().getTour(bigGraph)
+        let tour = PalmerHamiltonianCycle<Int64, DefaultEdge<Int64>>().getTour(bigGraph).getOrThrow()
 
         assertHamiltonian(bigGraph, tour)
     }
