@@ -17,7 +17,7 @@ public class RandomTourTSP<V, E> <: HamiltonianCycleAlgorithmBase<V, E> where E 
         this.rng = rng
     }
 
-    public func getTour(graph: Graph<V, E>): GraphPath<V, E> {
+    public func getTour(graph: Graph<V, E>): ?GraphPath<V, E> {
         checkGraph(graph)
         let vertices: ArrayList<V> = ArrayList<V>(graph.vertexSet())
         if (vertices.size == 1) {

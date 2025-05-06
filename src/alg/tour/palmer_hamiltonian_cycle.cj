@@ -6,7 +6,7 @@ import std.collection.*
 
 public class PalmerHamiltonianCycle<V, E> <: HamiltonianCycleAlgorithmBase<V, E> where E <: Equatable<E> & ToString & Hashable,
     V <: Equatable<V> & ToString & Hashable {
-    public func getTour(graph: Graph<V, E>): GraphPath<V, E> {
+    public func getTour(graph: Graph<V, E>): ?GraphPath<V, E> {
         if (!GraphTests.hasOreProperty(graph)) {
             throw Exception("Graph does not have Ore property")
         }
