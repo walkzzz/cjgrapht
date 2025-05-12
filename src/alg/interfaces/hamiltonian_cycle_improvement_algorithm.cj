@@ -5,5 +5,5 @@ import cjgrapht.graph.*
 public interface HamiltonianCycleImprovementAlgorithm<V, E> where E<: Equatable<E> & ToString & Hashable,
     V <: Equatable<V> & ToString & Hashable {
     
-    func improveTour(graph: Graph<V, E>): Graph<V, E>
+    func improveTour(tour: GraphPath<V, E>): GraphPath<V, E>
 }
