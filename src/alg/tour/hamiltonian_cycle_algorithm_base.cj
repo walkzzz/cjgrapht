@@ -36,7 +36,7 @@ public abstract class HamiltonianCycleAlgorithmBase<V, E> <: HamiltonianCycleAlg
 
     protected func getSingletonTour(graph: Graph<V, E>): GraphPath<V, E> {
         if (graph.vertexSet().size != 1) {
-            throw Exception("Graph has more than one vertex")
+            throw IllegalArgumentException("Graph has more than one vertex")
         }
         let start = graph.vertexSet().iterator().next().getOrThrow()
         return GraphWalk<V, E>(graph, start, start, ArrayList<V>([start]), ArrayList<E>(), 0.0)
@@ -48,13 +48,13 @@ public abstract class HamiltonianCycleAlgorithmBase<V, E> <: HamiltonianCycleAlg
         requireNotEmpty(graph);
 
         if (!GraphTests.isComplete(graph)) {
-            throw Exception("Graph is not complete");
+            throw IllegalArgumentException("Graph is not complete");
         }
     }
 
     protected func requireNotEmpty(graph: Graph<V, E>) {
         if (graph.vertexSet().isEmpty()) {
-            throw Exception("Graph contains no vertices")
+            throw IllegalArgumentException("Graph contains no vertices")
         }
     }
 }
