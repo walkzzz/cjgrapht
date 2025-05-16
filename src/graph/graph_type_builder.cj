@@ -126,8 +126,7 @@ public class GraphTypeBuilder<V, E> where V <: Equatable<V> & ToString & Hashabl
                     // TODO:  DirectedWeightedMultigraph图没有实现
                     throw Exception("DirectedWeightedMultigraph is not implemented");
                 } else {
-                    // TODO:  DirectedMultigraph图没有实现
-                    throw Exception("DirectedMultigraph is not implemented");
+                    return DirectedMultigraph<V, E>(_vertexSupplier.getOrThrow(), _edgeSupplier.getOrThrow(), false)
                 }
             } else if (_allowingSelfLoops) {
                 if (_weighted) {
