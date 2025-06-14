@@ -6,18 +6,18 @@ public class FixedSizeIntegerQueue {
     private var n: Int = 0
 
     public FixedSizeIntegerQueue(capacity: Int) {
-        if (capacity <= 0) {
-            throw IllegalArgumentException("Capacity must be positive")
+        if (capacity <= 1) {
+            throw IllegalArgumentException("Capacity must be greater than 1")
         }
         vs = Array<Int>(capacity, item: 0)
     }
 
     public func enqueue(e: Int): Unit {
-        if (n >= vs.size) {
-            throw IndexOutOfBoundsException("Index out of range")
+        if ((n + 1) % vs.size == i) {
+            throw IndexOutOfBoundsException("Queue is full")
         }
         vs[n] = e
-        n += 1
+        n = (n + 1) % vs.size
     }
 
     public func isEmpty(): Bool {
@@ -29,12 +29,16 @@ public class FixedSizeIntegerQueue {
             throw IllegalStateException("Container is empty")
         }
         let num = vs[i]
-        i++
+        i = (i + 1) % vs.size
         return num
     }
 
     public func size(): Int {
-        return n - i
+       if (n >= i) {
+            return n - i
+        } else {
+            return vs.size - i + n
+        }
     }
 
     public func clear(): Unit {
@@ -44,9 +48,12 @@ public class FixedSizeIntegerQueue {
 
     public func toString(): String {
         let s = StringBuilder()
-        for (j in i..n) {
+        var j = i
+        while (j != n) {
             s.append(vs[j], " ")
+            j = (j + 1) % vs.size
         }
         return s.toString()
     }
 }
+

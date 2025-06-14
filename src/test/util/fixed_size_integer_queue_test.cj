@@ -31,9 +31,14 @@ public class FixedSizeIntegerQueueTest {
         @Expect(true, queue.isEmpty())
 
         let _ = @ExpectThrows[IndexOutOfBoundsException]({
-            let queue1=FixedSizeIntegerQueue(1)
+            let queue1=FixedSizeIntegerQueue(2)
             queue1.enqueue(1)
             queue1.enqueue(2)
+            queue1.enqueue(3)
+        })
+
+        let _ = @ExpectThrows[IllegalArgumentException]({
+            let queue2=FixedSizeIntegerQueue(0)
         })
     }
 }
